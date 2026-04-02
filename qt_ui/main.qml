@@ -3,8 +3,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Window
 import QtQuick.Layouts
-import SixteenBPP
-import SixteenBPP.Views
+import SixteenBPP 1.0
+import SixteenBPP.Views 1.0
 
 
 Window {

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import SixteenBPP
+import SixteenBPP 1.0
 
 /**
  * PanZoom is a control that's used to provide a way for the user to zoom in/out on

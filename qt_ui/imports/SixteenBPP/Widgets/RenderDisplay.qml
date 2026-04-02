@@ -1,8 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
 
 
 Rectangle {

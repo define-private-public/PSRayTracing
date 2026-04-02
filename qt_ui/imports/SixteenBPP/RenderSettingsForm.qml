@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
+import SixteenBPP.Widgets 1.0
 
 
 // This is a form were the user can adjust the settings for a render

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
+import SixteenBPP.Widgets 1.0
 
 // This is also the "main view" of the application.  It's where we can perform a render,
 // adjust settings, and go into other views from

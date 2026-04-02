@@ -1,4 +1,4 @@
 module SixteenBPP.Views
 
-AboutView AboutView.qml
-RenderView RenderView.qml
+AboutView 1.0 AboutView.qml
+RenderView 1.0 RenderView.qml

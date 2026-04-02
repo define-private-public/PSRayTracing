@@ -1,5 +1,5 @@
 module SixteenBPP.Widgets
 
-IntegerOnlyTextField IntegerOnlyTextField.qml
-PanZoom PanZoom.qml
-RenderDisplay RenderDisplay.qml
+IntegerOnlyTextField 1.0 IntegerOnlyTextField.qml
+PanZoom 1.0 PanZoom.qml
+RenderDisplay 1.0 RenderDisplay.qml

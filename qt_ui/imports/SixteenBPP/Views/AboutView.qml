@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
+import SixteenBPP.Widgets 1.0
 
 
 // The "About Page" for the app.  We explain whaqt this is for and
