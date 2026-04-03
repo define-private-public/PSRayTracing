@@ -71,6 +71,16 @@ Item {
       icon.height: 24
       icon.color: UITheme.main_text_color
 
+      background: Rectangle {
+        implicitWidth: 40
+        implicitHeight: 40
+        color: settings_button.down ? UITheme.divider_color :
+               (settings_button.hovered ? UITheme.secondary_background_color : "transparent")
+        border.color: UITheme.divider_color
+        border.width: 1
+        radius: 8
+      }
+
       onClicked: root.open_render_settings_clicked()
     }
 
@@ -94,6 +104,59 @@ Item {
       anchors.top: parent.top
 
       model: g_renderer.available_scene_ids();
+
+      delegate: ItemDelegate {
+        width: scene_select_dropdown.width
+        contentItem: Text {
+          text: modelData
+          color: UITheme.main_text_color
+          font: scene_select_dropdown.font
+          elide: Text.ElideRight
+          verticalAlignment: Text.AlignVCenter
+        }
+        highlighted: scene_select_dropdown.highlightedIndex === index
+      }
+
+      contentItem: Text {
+        leftPadding: 12
+        rightPadding: scene_select_dropdown.indicator.width + scene_select_dropdown.spacing
+        text: scene_select_dropdown.displayText
+        font: scene_select_dropdown.font
+        color: UITheme.main_text_color
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+      }
+
+      background: Rectangle {
+        implicitWidth: 120
+        implicitHeight: 40
+        color: UITheme.main_background_color
+        border.color: UITheme.divider_color
+        border.width: 1
+        radius: 12
+      }
+
+      popup: Popup {
+        y: scene_select_dropdown.height + 1
+        width: scene_select_dropdown.width
+        implicitHeight: contentItem.implicitHeight
+        padding: 1
+
+        contentItem: ListView {
+          clip: true
+          implicitHeight: contentHeight
+          model: scene_select_dropdown.popup.visible ? scene_select_dropdown.delegateModel : null
+          currentIndex: scene_select_dropdown.highlightedIndex
+
+          ScrollIndicator.vertical: ScrollIndicator { }
+        }
+
+        background: Rectangle {
+          color: UITheme.secondary_background_color
+          border.color: UITheme.divider_color
+          radius: 12
+        }
+      }
 
       onActivated: {
         // Save the selected scene to the settings store
@@ -146,6 +209,28 @@ Item {
       icon.height: 24
       icon.color: UITheme.main_text_color
       display: AbstractButton.TextBesideIcon
+
+      background: Rectangle {
+        implicitWidth: 120
+        implicitHeight: 40
+        color: !render_button.enabled ? UITheme.divider_color :
+               (render_button.down ? UITheme.divider_color :
+               (render_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color))
+        border.color: UITheme.divider_color
+        border.width: 1
+        radius: 12
+
+        // Elevation effect
+        Rectangle {
+          anchors.fill: parent
+          anchors.bottomMargin: -1
+          z: -1
+          color: UITheme.divider_color
+          opacity: render_button.enabled ? 0.3 : 0.0
+          radius: 12
+          visible: !render_button.down
+        }
+      }
 
       onClicked: root.render_button_clicked()
     }
