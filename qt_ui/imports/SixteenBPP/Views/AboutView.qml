@@ -114,43 +114,16 @@ Item {
 
   // Pressing this button should go back to the Render View
   // Note that this adjusts its location (via anchors) if the screen width is too small
-  Button {
+  ModernButton {
     id: close_button
 
     text: Messages.close
+    width: 100
+    height: 40
 
     anchors.margins: UITheme.screen_padding
     anchors.rightMargin: (__p.place_close_button_bellow_scroller ? 0 : UITheme.screen_padding)
     anchors.right: (__p.place_close_button_bellow_scroller ? scroller.right : parent.right);
     anchors.bottom: parent.bottom
-
-    contentItem: Text {
-      text: close_button.text
-      font: close_button.font
-      color: UITheme.main_text_color
-      horizontalAlignment: Text.AlignHCenter
-      verticalAlignment: Text.AlignVCenter
-    }
-
-    background: Rectangle {
-      implicitWidth: 100
-      implicitHeight: 40
-      color: close_button.down ? UITheme.divider_color :
-             (close_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color)
-      border.color: UITheme.divider_color
-      border.width: 1
-      radius: 12
-
-      // Elevation effect
-      Rectangle {
-        anchors.fill: parent
-        anchors.bottomMargin: -1
-        z: -1
-        color: UITheme.divider_color
-        opacity: 0.3
-        radius: 12
-        visible: !close_button.down
-      }
-    }
   }
 }

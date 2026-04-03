@@ -16,6 +16,8 @@
 
     <file>imports/SixteenBPP/Widgets/qmldir</file>
     <file>imports/SixteenBPP/Widgets/IntegerOnlyTextField.qml</file>
+    <file>imports/SixteenBPP/Widgets/ModernButton.qml</file>
+    <file>imports/SixteenBPP/Widgets/ModernComboBox.qml</file>
     <file>imports/SixteenBPP/Widgets/PanZoom.qml</file>
     <file>imports/SixteenBPP/Widgets/RenderDisplay.qml</file>
 

@@ -166,41 +166,12 @@ Item {
           }
 
           // This button will set it to the detected screen resolution
-          Button {
+          ModernButton {
             id: use_device_resolution_button
             Layout.fillWidth: true
 
             readonly property string __device_resolution_str: '%1x%2'.arg(__p.true_screen_width).arg(__p.true_screen_height);
             text: Messages.use_device_resolution_fmt.arg(__device_resolution_str)
-
-            contentItem: Text {
-              text: use_device_resolution_button.text
-              font: use_device_resolution_button.font
-              color: UITheme.main_text_color
-              horizontalAlignment: Text.AlignHCenter
-              verticalAlignment: Text.AlignVCenter
-              elide: Text.ElideRight
-            }
-
-            background: Rectangle {
-              implicitHeight: 48
-              color: use_device_resolution_button.down ? UITheme.divider_color :
-                     (use_device_resolution_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color)
-              border.color: UITheme.divider_color
-              border.width: 1
-              radius: 12
-
-              // Subtle shadow-like effect for dimensionality
-              Rectangle {
-                anchors.fill: parent
-                anchors.bottomMargin: -1
-                z: -1
-                color: UITheme.divider_color
-                opacity: 0.3
-                radius: 12
-                visible: !use_device_resolution_button.down
-              }
-            }
 
             onClicked: {
               width_field.text = __p.true_screen_width;
@@ -250,29 +221,10 @@ Item {
             Keys.onReturnPressed: Qt.inputMethod.hide();
           }
 
-          Button {
+          ModernButton {
             id: use_recommended_threads_button
             Layout.fillWidth: true
             text: Messages.use_recommended_value_fmt.arg(g_renderer.num_concurrent_threads_supported())
-
-            contentItem: Text {
-              text: use_recommended_threads_button.text
-              font: use_recommended_threads_button.font
-              color: UITheme.main_text_color
-              horizontalAlignment: Text.AlignHCenter
-              verticalAlignment: Text.AlignVCenter
-              elide: Text.ElideRight
-            }
-
-            background: Rectangle {
-              implicitHeight: 48
-              color: use_recommended_threads_button.down ? UITheme.divider_color :
-                     (use_recommended_threads_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color)
-              border.color: UITheme.divider_color
-              border.width: 1
-              radius: 12
-            }
-
             onClicked: { num_threads_field.text = g_renderer.num_concurrent_threads_supported(); }
           }
         }
@@ -296,27 +248,12 @@ Item {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
 
-        Button {
+        ModernButton {
           id: reset_to_default_button
           Layout.fillWidth: true
           text: Messages.reset_to_default
-
-          contentItem: Text {
-            text: reset_to_default_button.text
-            font: reset_to_default_button.font
-            color: UITheme.main_text_color
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-          }
-
-          background: Rectangle {
-            implicitHeight: 40
-            color: reset_to_default_button.down ? UITheme.divider_color :
-                   (reset_to_default_button.hovered ? UITheme.secondary_background_color : "transparent")
-            border.color: UITheme.divider_color
-            border.width: 1
-            radius: 8
-          }
+          cornerRadius: 8
+          showElevation: false // Match original flat-ish look for reset
 
           onClicked: {
             g_settings.reset_render_settings_to_default();
@@ -326,38 +263,11 @@ Item {
 
         Item { Layout.fillWidth: true; height: 20 } // Spacer
 
-        Button {
+        ModernButton {
           id: about_button
           Layout.fillWidth: true
           text: Messages.about_ps_raytracing
-
-          contentItem: Text {
-            text: about_button.text
-            color: UITheme.main_text_color
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            font.bold: true
-          }
-
-          background: Rectangle {
-            implicitHeight: 48
-            color: about_button.down ? UITheme.divider_color :
-                   (about_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color)
-            border.color: UITheme.divider_color
-            border.width: 1
-            radius: 12
-
-            // Elevation effect
-            Rectangle {
-              anchors.fill: parent
-              anchors.bottomMargin: -1
-              z: -1
-              color: UITheme.divider_color
-              opacity: 0.3
-              radius: 12
-              visible: !about_button.down
-            }
-          }
+          bold: true
 
           onClicked: {
             root.about_button_clicked();
@@ -370,7 +280,7 @@ Item {
   }
 
   // This button is used to confirm the input and dismiss the popup
-  Button {
+  ModernButton {
     id: ok_button
 
     readonly property bool is_input_valid: width_field.acceptableInput &&
@@ -386,36 +296,10 @@ Item {
     anchors.margins: __p.padding_amount_2x
 
     height: 54
-    text: (ok_button.is_input_valid ? Messages.ok : Messages.valid_input_please)
-
-    contentItem: Text {
-      text: ok_button.text
-      color: UITheme.main_text_color
-      horizontalAlignment: Text.AlignHCenter
-      verticalAlignment: Text.AlignVCenter
-      font.bold: true
-      font.pointSize: 14
-    }
-
-    background: Rectangle {
-      color: !ok_button.enabled ? UITheme.divider_color :
-             (ok_button.down ? UITheme.divider_color :
-             (ok_button.hovered ? UITheme.secondary_background_color : UITheme.main_background_color))
-      border.color: UITheme.divider_color
-      border.width: 1
-      radius: 16
-
-      // Stronger elevation for the primary action button
-      Rectangle {
-        anchors.fill: parent
-        anchors.bottomMargin: -2
-        z: -1
-        color: UITheme.divider_color
-        opacity: ok_button.enabled ? 0.4 : 0.0
-        radius: 16
-        visible: !ok_button.down
-      }
-    }
+    text: Messages.save_settings
+    cornerRadius: 16
+    bold: true
+    font.pointSize: 14
 
     enabled: ok_button.is_input_valid
 
