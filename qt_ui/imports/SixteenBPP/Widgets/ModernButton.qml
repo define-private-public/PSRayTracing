@@ -8,7 +8,7 @@ import SixteenBPP 1.0
 Button {
     id: control
 
-    property int cornerRadius: 12
+    property int cornerRadius: 6
     property bool showElevation: true
     property bool bold: false
 
@@ -18,11 +18,26 @@ Button {
     icon.color: UITheme.main_text_color
 
     background: Rectangle {
+        id: bg
         implicitWidth: 100
         implicitHeight: 40
-        color: !control.enabled ? UITheme.divider_color :
-               (control.down ? UITheme.divider_color :
-               (control.hovered ? UITheme.secondary_background_color : UITheme.main_background_color))
+        readonly property color baseColor: !control.enabled ? UITheme.divider_color :
+                                           (control.down ? UITheme.divider_color :
+                                           (control.hovered ? UITheme.secondary_background_color : UITheme.main_background_color))
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: !control.enabled ? bg.baseColor :
+                       (control.down ? Qt.darker(bg.baseColor, 1.06) :
+                       (UITheme.is_dark_mode ? Qt.tint(bg.baseColor, '#10FFFFFF') : bg.baseColor))
+            }
+            GradientStop {
+                position: 1.0
+                color: !control.enabled ? bg.baseColor :
+                       (control.down ? bg.baseColor :
+                       (UITheme.is_dark_mode ? bg.baseColor : Qt.darker(bg.baseColor, 1.06)))
+            }
+        }
         border.color: UITheme.divider_color
         border.width: 1
         radius: control.cornerRadius

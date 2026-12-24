@@ -67,7 +67,7 @@ Item {
       anchors.bottom: parent.bottom
       width: 40
       height: 40
-      cornerRadius: 8
+      cornerRadius: 4
 
       icon.source: UITheme.settings_icon
       icon.width:  24

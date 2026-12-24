@@ -252,7 +252,7 @@ Item {
           id: undo_changes_button
           Layout.fillWidth: true
           text: Messages.undo_changes
-          cornerRadius: 8
+          cornerRadius: 4
           showElevation: false
 
           // Reloads from g_settings; does not undo "Reset To Default" since reset persists immediately
@@ -263,7 +263,7 @@ Item {
           id: reset_to_default_button
           Layout.fillWidth: true
           text: Messages.reset_to_default
-          cornerRadius: 8
+          cornerRadius: 4
           showElevation: false // Match original flat-ish look for reset
 
           onClicked: {
@@ -308,7 +308,7 @@ Item {
 
     height: 54
     text: Messages.save_settings
-    cornerRadius: 16
+    cornerRadius: 8
     bold: true
     font.pointSize: 14
 
