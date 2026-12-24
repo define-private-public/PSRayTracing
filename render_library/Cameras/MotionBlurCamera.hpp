@@ -8,7 +8,7 @@
 class MotionBlurCamera FINAL : public Camera {
 private:
     // Data
-    rreal _time0, _time1;        // Shutter open/close times
+    rreal m_time0, m_time1;        // Shutter open/close times
 
 public:
     explicit MotionBlurCamera(

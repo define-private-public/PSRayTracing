@@ -30,16 +30,16 @@ BVHNode::BVHNode(
     // Split up objects
     const size_t object_span = end - start;
     if (object_span == 1)
-        _left = _right = objects[start];
+        m_left = m_right = objects[start];
     else if (object_span == 2) {
         shared_ptr<IHittable> a = objects[start];
         shared_ptr<IHittable> b = objects[start + 1];
         if (comparator(a, b)) {
-            _left = a;
-            _right = b;
+            m_left = a;
+            m_right = b;
         } else {
-            _left = b;
-            _right = a;
+            m_left = b;
+            m_right = a;
         }
     } else {
         sort(
@@ -49,24 +49,24 @@ BVHNode::BVHNode(
         );
 
         const size_t mid = start + (object_span / 2);
-        _left = make_shared<BVHNode>(rng, objects, start, mid, time0, time1);
-        _right = make_shared<BVHNode>(rng, objects, mid, end, time0, time1);
+        m_left = make_shared<BVHNode>(rng, objects, start, mid, time0, time1);
+        m_right = make_shared<BVHNode>(rng, objects, mid, end, time0, time1);
     }
 
     AABB box_left, box_right;
 
-    const bool not_box_left = !_left->bounding_box(time0, time1, box_left);
-    const bool not_box_right = !_right->bounding_box(time0, time1, box_right);
+    const bool not_box_left = !m_left->bounding_box(time0, time1, box_left);
+    const bool not_box_right = !m_right->bounding_box(time0, time1, box_right);
     if (not_box_left || not_box_right)
         throw runtime_error("No bounding box in BVHNode constructor");
 
-    _box = AABB::surrounding(box_left, box_right);
+    m_box = AABB::surrounding(box_left, box_right);
 }
 
 shared_ptr<IHittable> BVHNode::deep_copy() const NOEXCEPT {
     auto node = make_shared<BVHNode>(*this);
-    node->_left = _left->deep_copy();
-    node->_right = _right->deep_copy();
+    node->m_left = m_left->deep_copy();
+    node->m_right = m_right->deep_copy();
 
     return node;
 }
@@ -79,11 +79,11 @@ bool BVHNode::hit(
     HitRecord &rec
 ) const NOEXCEPT {
     // If it didn't hit our box, then it didn't hit any children
-    if (!_box.hit(r, t_min, t_max))
+    if (!m_box.hit(r, t_min, t_max))
         return false;
 
-    const bool hit_left = _left->hit(rng, r, t_min, t_max, rec);
-    const bool hit_right = _right->hit(rng, r, t_min, (hit_left ? rec.t : t_max), rec);
+    const bool hit_left = m_left->hit(rng, r, t_min, t_max, rec);
+    const bool hit_right = m_right->hit(rng, r, t_min, (hit_left ? rec.t : t_max), rec);
 
     return (hit_left || hit_right);
 }
@@ -93,7 +93,7 @@ bool BVHNode::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    output_box = _box;
+    output_box = m_box;
     return true;
 }
 

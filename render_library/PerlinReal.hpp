@@ -24,19 +24,19 @@ public:
 
 private:
     // Data
-    InterpolationType _interp_method;
+    InterpolationType m_interp_method;
 
     #ifdef USE_BOOK_PERLIN
         // The book uses dynamic memory for these objects
-        rreal *_ranreal;
-        int *_perm_x;
-        int *_perm_y;
-        int *_perm_z;
+        rreal *m_ranreal;
+        int *m_perm_x;
+        int *m_perm_y;
+        int *m_perm_z;
     #else  // USE_BOOK_PERLIN
-        std::array<rreal, _PerlinRealPointCount> _ranreal;
-        std::array<int, _PerlinRealPointCount> _perm_x;
-        std::array<int, _PerlinRealPointCount> _perm_y;
-        std::array<int, _PerlinRealPointCount> _perm_z;
+        std::array<rreal, _PerlinRealPointCount> m_ranreal;
+        std::array<int, _PerlinRealPointCount> m_perm_x;
+        std::array<int, _PerlinRealPointCount> m_perm_y;
+        std::array<int, _PerlinRealPointCount> m_perm_z;
     #endif // USE_BOOK_PERLIN
 
 public:
@@ -67,9 +67,9 @@ private:
 public:
     inline rreal noise(const Vec3 &p) const NOEXCEPT {
         // Figure out which interpolation method should be used
-        if (_interp_method == InterpolationType::TriLinear)
+        if (m_interp_method == InterpolationType::TriLinear)
             return _noise_trilinear_interp(p);
-        else if (_interp_method == InterpolationType::TriLinearHermiteCubic)
+        else if (m_interp_method == InterpolationType::TriLinearHermiteCubic)
             return _noise_trilinear_interp_smooth(p);
 
         return _noise_no_interp(p);     // Default do no interpolation

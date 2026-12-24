@@ -28,35 +28,35 @@ const IPDF *maybe_get_pdf_ptr(const PDFVariant &pdf) NOEXCEPT;
 
 
 RenderThread::RenderThread(const RenderContext &render_context) NOEXCEPT :
-    _r_ctx(render_context)
+    m_r_ctx(render_context)
 {
-    _running.store(false);
-    _stop_requested.store(false);
-    _completed_task_count.store(0);
+    m_running.store(false);
+    m_stop_requested.store(false);
+    m_completed_task_count.store(0);
 
-    _total_queued_pixels.store(0);
-    _pixels_completed.store(0);
+    m_total_queued_pixels.store(0);
+    m_pixels_completed.store(0);
 }
 
 RenderThread::RenderThread(RenderThread &&other) NOEXCEPT :
-    _r_ctx(std::move(other._r_ctx)),
-    _thread(std::move(other._thread)),
-    _task_queue(std::move(other._task_queue)),
-    _result_queue(std::move(other._result_queue))
+    m_r_ctx(std::move(other.m_r_ctx)),
+    m_thread(std::move(other.m_thread)),
+    m_task_queue(std::move(other.m_task_queue)),
+    m_result_queue(std::move(other.m_result_queue))
 {
     // Can't move the atmoics
-    _running.store(other._running.load());
-    _stop_requested.store(other._stop_requested.load());
-    _completed_task_count.store(other._completed_task_count.load());
-    _total_queued_pixels.store(other._total_queued_pixels.load());
-    _pixels_completed.store(other._pixels_completed.load());
+    m_running.store(other.m_running.load());
+    m_stop_requested.store(other.m_stop_requested.load());
+    m_completed_task_count.store(other.m_completed_task_count.load());
+    m_total_queued_pixels.store(other.m_total_queued_pixels.load());
+    m_pixels_completed.store(other.m_pixels_completed.load());
 }
 
 // Returns true if the thread was successfuly created and starts running
 bool RenderThread::run() NOEXCEPT {
     try {
         // Create the thread object
-        _thread = thread(&RenderThread::_thread_main_loop, this);
+        m_thread = thread(&RenderThread::_thread_main_loop, this);
     } catch (...) {
         return false;
     }
@@ -68,12 +68,12 @@ bool RenderThread::add_task(const Task &task) NOEXCEPT {
     try {
         {
             // Put the task on
-            lock_guard guard(_task_queue_mutex);
-            _task_queue.push(task);
+            lock_guard guard(m_task_queue_mutex);
+            m_task_queue.push(task);
         }
 
         // Store how many pixels need to be completed in total
-        _total_queued_pixels.store(_total_queued_pixels.load() + _r_ctx.width);
+        m_total_queued_pixels.store(m_total_queued_pixels.load() + m_r_ctx.width);
 
         return true;
     } catch (...) {
@@ -82,35 +82,35 @@ bool RenderThread::add_task(const Task &task) NOEXCEPT {
 }
 
 bool RenderThread::retrive_result(Result &result) NOEXCEPT {
-    lock_guard guard(_result_queue_mutex);
+    lock_guard guard(m_result_queue_mutex);
 
     // Nothing?
-    if (_result_queue.empty())
+    if (m_result_queue.empty())
         return false;
 
     // Else, got something, grab it and place it
-    result = _result_queue.front();
-    _result_queue.pop();
+    result = m_result_queue.front();
+    m_result_queue.pop();
     return true;
 }
 
 void RenderThread::_thread_main_loop() NOEXCEPT {
-    _running.store(true);
-    _stop_requested.store(false);
+    m_running.store(true);
+    m_stop_requested.store(false);
 
     // Deep copy the scene, that way each thread has it's own local version to use
-    if (_r_ctx.deep_copy_per_thread) {
-        _r_ctx.camera = _r_ctx.camera->deep_copy();
-        _r_ctx.scene = _r_ctx.scene->deep_copy();
+    if (m_r_ctx.deep_copy_per_thread) {
+        m_r_ctx.camera = m_r_ctx.camera->deep_copy();
+        m_r_ctx.scene = m_r_ctx.scene->deep_copy();
 
-        if (_r_ctx.lights)
-            _r_ctx.lights = _r_ctx.lights->deep_copy();
+        if (m_r_ctx.lights)
+            m_r_ctx.lights = m_r_ctx.lights->deep_copy();
     }
 
     Task task;
     bool got_task = false;
 
-    while (_stop_requested.load() != true) {
+    while (m_stop_requested.load() != true) {
         try {
             // Do render here
 
@@ -125,49 +125,49 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
         }
     }
 
-    _running.store(false);
+    m_running.store(false);
 }
 
 vector<ColorRGBA> RenderThread::_render_scanline(const Task &task) NOEXCEPT {
     const auto scanline_num = static_cast<rreal>(task.scanline);
-    vector<ColorRGBA> scanline(static_cast<size_t>(_r_ctx.width));
+    vector<ColorRGBA> scanline(static_cast<size_t>(m_r_ctx.width));
     RandomGenerator rng(task.rng_seed);
 
-    for (uint16_t x = 0; x < _r_ctx.width; ++x) {
+    for (uint16_t x = 0; x < m_r_ctx.width; ++x) {
         // Put the pixel into the scanline
-        scanline[x] = _pixel_color(_r_ctx, rng, task.samples_per_pixel, x, scanline_num, task.max_ray_depth);
+        scanline[x] = _pixel_color(m_r_ctx, rng, task.samples_per_pixel, x, scanline_num, task.max_ray_depth);
 
         // Metering
-        _pixels_completed.store(_pixels_completed.load() + 1);
+        m_pixels_completed.store(m_pixels_completed.load() + 1);
     }
 
     return scanline;
 }
 
 bool RenderThread::_get_next_task(Task &task) NOEXCEPT {
-    lock_guard guard(_task_queue_mutex);
+    lock_guard guard(m_task_queue_mutex);
 
     // Nothing?
-    if (_task_queue.empty())
+    if (m_task_queue.empty())
         return false;
 
     // There's something, grab it and place it
-    task = _task_queue.front();
-    _task_queue.pop();
+    task = m_task_queue.front();
+    m_task_queue.pop();
     return true;
 }
 
 bool RenderThread::_store_result(const uint16_t scanline, const std::vector<ColorRGBA> &data) NOEXCEPT {
     try {
-        const uint16_t num_completed_now = _completed_task_count.load() + 1;
+        const uint16_t num_completed_now = m_completed_task_count.load() + 1;
         Result rr;
         rr.scanline = scanline;
         rr.data = data;
 
         // Put it onto the result queue (and notify)
-        lock_guard guard(_result_queue_mutex);
-        _result_queue.push(rr);
-        _completed_task_count.store(num_completed_now);
+        lock_guard guard(m_result_queue_mutex);
+        m_result_queue.push(rr);
+        m_completed_task_count.store(num_completed_now);
 
         return true;
     } catch (...) {

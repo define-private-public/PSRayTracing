@@ -14,23 +14,23 @@ constexpr size_t Right = 5;
 
 
 Box::Box(const Vec3 &point_min, const Vec3 &point_max, const shared_ptr<IMaterial> &mat) NOEXCEPT :
-    _box_min(point_min),
-    _box_max(point_max)
+    m_box_min(point_min),
+    m_box_max(point_max)
 {
 #ifdef USE_BOOK_BOX
     // Using the book's Box, we need to add all of the sides as children
-    _sides.add(make_shared<XYRect>(point_min.x, point_max.x, point_min.y, point_max.y, point_max.z, mat));
-    _sides.add(make_shared<XYRect>(point_min.x, point_max.x, point_min.y, point_max.y, point_min.z, mat));
+    m_sides.add(make_shared<XYRect>(point_min.x, point_max.x, point_min.y, point_max.y, point_max.z, mat));
+    m_sides.add(make_shared<XYRect>(point_min.x, point_max.x, point_min.y, point_max.y, point_min.z, mat));
 
-    _sides.add(make_shared<XZRect>(point_min.x, point_max.x, point_min.z, point_max.z, point_max.y, mat));
-    _sides.add(make_shared<XZRect>(point_min.x, point_max.x, point_min.z, point_max.z, point_min.y, mat));
+    m_sides.add(make_shared<XZRect>(point_min.x, point_max.x, point_min.z, point_max.z, point_max.y, mat));
+    m_sides.add(make_shared<XZRect>(point_min.x, point_max.x, point_min.z, point_max.z, point_min.y, mat));
 
-    _sides.add(make_shared<YZRect>(point_min.y, point_max.y, point_min.z, point_max.z, point_max.x, mat));
-    _sides.add(make_shared<YZRect>(point_min.y, point_max.y, point_min.z, point_max.z, point_min.x, mat));
+    m_sides.add(make_shared<YZRect>(point_min.y, point_max.y, point_min.z, point_max.z, point_max.x, mat));
+    m_sides.add(make_shared<YZRect>(point_min.y, point_max.y, point_min.z, point_max.z, point_min.x, mat));
 #else
     // This should really be in the initializer list, but I don't want to add extra #ifdefs...
-    _mat = mat;
-    bounding_box(0, 1, _aabb);
+    m_mat = mat;
+    bounding_box(0, 1, m_aabb);
 #endif  // USE_BOOK_BOX
 }
 
@@ -40,9 +40,9 @@ shared_ptr<IHittable> Box::deep_copy() const NOEXCEPT {
 #ifdef USE_BOOK_BOX
     // This nasty line creates a deep copy of all the sides (doing a deep copy of all the elements in the list)
     // then we have to cast it up to `HittableList`, and then finally do a copy-assignment into the deep copied Box
-    box->_sides = *(dynamic_pointer_cast<HittableList>(_sides.deep_copy()));
+    box->m_sides = *(dynamic_pointer_cast<HittableList>(m_sides.deep_copy()));
 #else
-    box->_mat = _mat->deep_copy();
+    box->m_mat = m_mat->deep_copy();
 #endif
 
     return box;
@@ -57,7 +57,7 @@ bool Box::hit(
 ) const NOEXCEPT {
 #ifdef USE_BOOK_BOX
     // Book code uses the `HittableList` for hit detection (slower)
-    return _sides.hit(rng, r, t_min, t_max, rec);
+    return m_sides.hit(rng, r, t_min, t_max, rec);
 #else
     // This is faster than the book's code because:
     // - We're using stack memory (instead of dynamic)
@@ -65,17 +65,17 @@ bool Box::hit(
     // - Less (possible) pointer chasing
     // - More cache friendly
     // - SIMD/Vectorized instructions
-    if (!_aabb.hit(r, t_min, t_max))
+    if (!m_aabb.hit(r, t_min, t_max))
         return false;
 
     // The `k` values that are used for `Rect` construction
     const rreal k[6] {
-        _box_max.z,         // Back
-        _box_min.z,         // Front
-        _box_max.y,         // Top
-        _box_min.y,         // Bottom
-        _box_max.x,         // Left
-        _box_min.x          // Right
+        m_box_max.z,         // Back
+        m_box_min.z,         // Front
+        m_box_max.y,         // Top
+        m_box_min.y,         // Bottom
+        m_box_max.x,         // Left
+        m_box_min.x          // Right
     };
 
     const rreal t[6] {
@@ -115,12 +115,12 @@ bool Box::hit(
     };
 
     const bool did_hit[6] {
-        (t[Back]   > t_min) && (t[Back]   < t_max) && (x[Back]   > _box_min.x) && (x[Back]   < _box_max.x) && (y[Back]   > _box_min.y) && (y[Back]   < _box_max.y),
-        (t[Front]  > t_min) && (t[Front]  < t_max) && (x[Front]  > _box_min.x) && (x[Front]  < _box_max.x) && (y[Front]  > _box_min.y) && (y[Front]  < _box_max.y),
-        (t[Top]    > t_min) && (t[Top]    < t_max) && (x[Top]    > _box_min.x) && (x[Top]    < _box_max.x) && (z[Top]    > _box_min.z) && (z[Top]    < _box_max.z),
-        (t[Bottom] > t_min) && (t[Bottom] < t_max) && (x[Bottom] > _box_min.x) && (x[Bottom] < _box_max.x) && (z[Bottom] > _box_min.z) && (z[Bottom] < _box_max.z),
-        (t[Left]   > t_min) && (t[Left]   < t_max) && (y[Left]   > _box_min.y) && (y[Left]   < _box_max.y) && (z[Left]   > _box_min.z) && (z[Left]   < _box_max.z),
-        (t[Right]  > t_min) && (t[Right]  < t_max) && (y[Right]  > _box_min.y) && (y[Right]  < _box_max.y) && (z[Right]  > _box_min.z) && (z[Right]  < _box_max.z),
+        (t[Back]   > t_min) && (t[Back]   < t_max) && (x[Back]   > m_box_min.x) && (x[Back]   < m_box_max.x) && (y[Back]   > m_box_min.y) && (y[Back]   < m_box_max.y),
+        (t[Front]  > t_min) && (t[Front]  < t_max) && (x[Front]  > m_box_min.x) && (x[Front]  < m_box_max.x) && (y[Front]  > m_box_min.y) && (y[Front]  < m_box_max.y),
+        (t[Top]    > t_min) && (t[Top]    < t_max) && (x[Top]    > m_box_min.x) && (x[Top]    < m_box_max.x) && (z[Top]    > m_box_min.z) && (z[Top]    < m_box_max.z),
+        (t[Bottom] > t_min) && (t[Bottom] < t_max) && (x[Bottom] > m_box_min.x) && (x[Bottom] < m_box_max.x) && (z[Bottom] > m_box_min.z) && (z[Bottom] < m_box_max.z),
+        (t[Left]   > t_min) && (t[Left]   < t_max) && (y[Left]   > m_box_min.y) && (y[Left]   < m_box_max.y) && (z[Left]   > m_box_min.z) && (z[Left]   < m_box_max.z),
+        (t[Right]  > t_min) && (t[Right]  < t_max) && (y[Right]  > m_box_min.y) && (y[Right]  < m_box_max.y) && (z[Right]  > m_box_min.z) && (z[Right]  < m_box_max.z),
     };
 
     // First see if any of them hit
@@ -147,21 +147,21 @@ bool Box::hit(
 
     // Texturing coordinates
     const rreal u[6] {
-        (x[Back]   - _box_min.x) / (_box_max.x - _box_min.x),
-        (x[Front]  - _box_min.x) / (_box_max.x - _box_min.x),
-        (x[Top]    - _box_min.x) / (_box_max.x - _box_min.x),
-        (x[Bottom] - _box_min.x) / (_box_max.x - _box_min.x),
-        (y[Left]   - _box_min.y) / (_box_max.y - _box_min.y),
-        (y[Right]  - _box_min.y) / (_box_max.y - _box_min.y)
+        (x[Back]   - m_box_min.x) / (m_box_max.x - m_box_min.x),
+        (x[Front]  - m_box_min.x) / (m_box_max.x - m_box_min.x),
+        (x[Top]    - m_box_min.x) / (m_box_max.x - m_box_min.x),
+        (x[Bottom] - m_box_min.x) / (m_box_max.x - m_box_min.x),
+        (y[Left]   - m_box_min.y) / (m_box_max.y - m_box_min.y),
+        (y[Right]  - m_box_min.y) / (m_box_max.y - m_box_min.y)
     };
 
     const rreal v[6] {
-        (z[Back]   - _box_min.y) / (_box_max.y - _box_min.y),
-        (z[Front]  - _box_min.y) / (_box_max.y - _box_min.y),
-        (z[Top]    - _box_min.z) / (_box_max.z - _box_min.z),
-        (z[Bottom] - _box_min.z) / (_box_max.z - _box_min.z),
-        (z[Left]   - _box_min.z) / (_box_max.z - _box_min.z),
-        (z[Right]  - _box_min.z) / (_box_max.z - _box_min.z)
+        (z[Back]   - m_box_min.y) / (m_box_max.y - m_box_min.y),
+        (z[Front]  - m_box_min.y) / (m_box_max.y - m_box_min.y),
+        (z[Top]    - m_box_min.z) / (m_box_max.z - m_box_min.z),
+        (z[Bottom] - m_box_min.z) / (m_box_max.z - m_box_min.z),
+        (z[Left]   - m_box_min.z) / (m_box_max.z - m_box_min.z),
+        (z[Right]  - m_box_min.z) / (m_box_max.z - m_box_min.z)
     };
 
     constexpr Vec3 face_normals[6] {
@@ -176,7 +176,7 @@ bool Box::hit(
     rec.t = nearest_t;
     rec.p = r.at(nearest_t);
     rec.set_face_normal(r, face_normals[nearest_i]);
-    rec.set_mat_ptr(_mat);
+    rec.set_mat_ptr(m_mat);
 
     return true;
 #endif // USE_BOOK_BOX (else clause)
@@ -187,6 +187,6 @@ bool Box::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    output_box = AABB(_box_min, _box_max);
+    output_box = AABB(m_box_min, m_box_max);
     return true;
 }

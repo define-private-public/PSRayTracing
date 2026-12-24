@@ -52,25 +52,25 @@ public:
 
 private:
     /*== Data ==*/
-    RenderContext _r_ctx;
+    RenderContext m_r_ctx;
 
     // Threading
-    std::thread _thread;
-    std::atomic_bool _running;
-    std::atomic_bool _stop_requested;
+    std::thread m_thread;
+    std::atomic_bool m_running;
+    std::atomic_bool m_stop_requested;
 
     // Work queuing
-    std::mutex _task_queue_mutex;
-    std::queue<Task> _task_queue;
+    std::mutex m_task_queue_mutex;
+    std::queue<Task> m_task_queue;
 
     // Results
-    std::mutex _result_queue_mutex;
-    std::queue<Result> _result_queue;
-    std::atomic_uint16_t _completed_task_count;
+    std::mutex m_result_queue_mutex;
+    std::queue<Result> m_result_queue;
+    std::atomic_uint16_t m_completed_task_count;
 
     // Metering
-    std::atomic_uint64_t _total_queued_pixels;  // How many pixels in total will be worked on
-    std::atomic_uint64_t _pixels_completed;     // How many pixels have been completed thus far
+    std::atomic_uint64_t m_total_queued_pixels;  // How many pixels in total will be worked on
+    std::atomic_uint64_t m_pixels_completed;     // How many pixels have been completed thus far
 
 public:
     explicit RenderThread(const RenderContext &render_context) NOEXCEPT;
@@ -85,29 +85,29 @@ public:
     bool retrive_result(Result &result) NOEXCEPT;
 
     inline uint16_t num_tasks_completed() const NOEXCEPT {
-       return _completed_task_count.load();
+       return m_completed_task_count.load();
     }
 
     inline uint64_t total_pixel_count() const NOEXCEPT {
-        return _total_queued_pixels.load();
+        return m_total_queued_pixels.load();
     }
 
     inline uint64_t num_pixels_completed() const NOEXCEPT {
-        return _pixels_completed.load();
+        return m_pixels_completed.load();
     }
 
     inline bool running() const NOEXCEPT {
-        return _running.load();
+        return m_running.load();
     }
 
     inline void request_stop() NOEXCEPT {
-        _stop_requested.store(true);
+        m_stop_requested.store(true);
     }
 
     inline void stop_and_try_join() NOEXCEPT {
         request_stop();
-        if (_thread.joinable())
-            _thread.join();
+        if (m_thread.joinable())
+            m_thread.join();
     }
 
 private:

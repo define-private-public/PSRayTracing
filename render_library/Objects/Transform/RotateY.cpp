@@ -5,12 +5,12 @@ using namespace std;
 
 
 RotateY::RotateY(const shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT :
-    _obj(obj)
+    m_obj(obj)
 {
     const rreal radians = util::degrees_to_radians(angle);
-    _sin_theta = util::sin(radians);
-    _cos_theta = util::cos(radians);
-    _has_box = _obj->bounding_box(0, 1, _bbox);
+    m_sin_theta = util::sin(radians);
+    m_cos_theta = util::cos(radians);
+    m_has_box = m_obj->bounding_box(0, 1, m_bbox);
 
     Vec3 lower(Infinity);
     Vec3 upper(-Infinity);
@@ -22,12 +22,12 @@ RotateY::RotateY(const shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT :
                 const auto rj = static_cast<rreal>(j);
                 const auto rk = static_cast<rreal>(k);
 
-                const rreal x = (ri * _bbox.max.x) + ((1 - ri) * _bbox.min.x);
-                const rreal y = (rj * _bbox.max.y) + ((1 - rj) * _bbox.min.y);
-                const rreal z = (rk * _bbox.max.z) + ((1 - rk) * _bbox.min.z);
+                const rreal x = (ri * m_bbox.max.x) + ((1 - ri) * m_bbox.min.x);
+                const rreal y = (rj * m_bbox.max.y) + ((1 - rj) * m_bbox.min.y);
+                const rreal z = (rk * m_bbox.max.z) + ((1 - rk) * m_bbox.min.z);
 
-                const rreal x_prime =  (_cos_theta * x) + (_sin_theta * z);
-                const rreal z_prime = (-_sin_theta * x) + (_cos_theta * z);
+                const rreal x_prime =  (m_cos_theta * x) + (m_sin_theta * z);
+                const rreal z_prime = (-m_sin_theta * x) + (m_cos_theta * z);
 
                 const Vec3 tester(x_prime, y, z_prime);
 
@@ -42,12 +42,12 @@ RotateY::RotateY(const shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT :
         }
     }
 
-    _bbox = AABB(lower, upper);
+    m_bbox = AABB(lower, upper);
 }
 
 std::shared_ptr<IHittable> RotateY::deep_copy() const NOEXCEPT {
     auto trans = make_shared<RotateY>(*this);
-    trans->_obj = _obj->deep_copy();
+    trans->m_obj = m_obj->deep_copy();
 
     return trans;
 }
@@ -56,34 +56,34 @@ bool RotateY::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const r
     // Need to modify the direction and orientation of the ray
 
     Vec3 o_prime(
-        (_cos_theta * r.origin.x) - (_sin_theta * r.origin.z),
+        (m_cos_theta * r.origin.x) - (m_sin_theta * r.origin.z),
         r.origin.y,
-        (_sin_theta * r.origin.x) + (_cos_theta * r.origin.z)
+        (m_sin_theta * r.origin.x) + (m_cos_theta * r.origin.z)
     );
 
     Vec3 d_prime(
-        (_cos_theta * r.direction.x) - (_sin_theta * r.direction.z),
+        (m_cos_theta * r.direction.x) - (m_sin_theta * r.direction.z),
         r.direction.y,
-        (_sin_theta * r.direction.x) + (_cos_theta * r.direction.z)
+        (m_sin_theta * r.direction.x) + (m_cos_theta * r.direction.z)
     );
 
     Ray r_rotated(o_prime, d_prime, r.time);
 
     // Hit check
-    if (!_obj->hit(rng, r_rotated, t_min, t_max, rec))
+    if (!m_obj->hit(rng, r_rotated, t_min, t_max, rec))
         return false;
 
     // Now need to rotate the hit record
     Vec3 p_prime(
-        ( _cos_theta * rec.p.x) + (_sin_theta * rec.p.z),
+        ( m_cos_theta * rec.p.x) + (m_sin_theta * rec.p.z),
         rec.p.y,
-        (-_sin_theta * rec.p.x) + (_cos_theta * rec.p.z)
+        (-m_sin_theta * rec.p.x) + (m_cos_theta * rec.p.z)
     );
 
     Vec3 n_prime(
-        ( _cos_theta * rec.normal.x) + (_sin_theta * rec.normal.z),
+        ( m_cos_theta * rec.normal.x) + (m_sin_theta * rec.normal.z),
         rec.normal.y,
-        (-_sin_theta * rec.normal.x) + (_cos_theta * rec.normal.z)
+        (-m_sin_theta * rec.normal.x) + (m_cos_theta * rec.normal.z)
     );
 
     rec.p = p_prime;
@@ -97,6 +97,6 @@ bool RotateY::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    output_box = _bbox;
-    return _has_box;
+    output_box = m_bbox;
+    return m_has_box;
 }

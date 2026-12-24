@@ -5,16 +5,16 @@ using namespace std;
 
 
 Quad::Quad(const Vec3 &origin, const Vec3 &u, const Vec3 &v, const shared_ptr<IMaterial> &material) NOEXCEPT :
-    _Q(origin),
-    _u(u),
-    _v(v),
-    _mat_ptr(material)
+    m_Q(origin),
+    m_u(u),
+    m_v(v),
+    m_mat_ptr(material)
 {
-    const Vec3 n = _u.cross(_v);
-    _area = n.length();
-    _normal = n.unit_vector();
-    _D = _normal.dot(_Q);
-    _w = n / n.dot(n);
+    const Vec3 n = m_u.cross(m_v);
+    m_area = n.length();
+    m_normal = n.unit_vector();
+    m_D = m_normal.dot(m_Q);
+    m_w = n / n.dot(n);
 
     _set_bounding_box();
 }
@@ -23,7 +23,7 @@ Quad::Quad(const Vec3 &origin, const Vec3 &u, const Vec3 &v, const shared_ptr<IM
 shared_ptr<IHittable> Quad::deep_copy() const NOEXCEPT
 {
     auto r = make_shared<Quad>(*this);
-    r->_mat_ptr = _mat_ptr->deep_copy();
+    r->m_mat_ptr = m_mat_ptr->deep_copy();
 
     return r;
 }
@@ -36,7 +36,7 @@ bool Quad::hit(
     const rreal t_max,
     HitRecord &rec
 ) const NOEXCEPT {
-    const rreal denom = _normal.dot(r.direction);
+    const rreal denom = m_normal.dot(r.direction);
 
     // No ray hit if it's parallel to the plane
     if (std::fabs(denom) < 1e-8)
@@ -45,7 +45,7 @@ bool Quad::hit(
     }
 
     // Return false if the hit point parameter t is outside the interval
-    const rreal t = (_D - _normal.dot(r.origin)) / denom;
+    const rreal t = (m_D - m_normal.dot(r.origin)) / denom;
     const bool t_in_range = (t_min <= t) && (t <= t_max);
     if (!t_in_range)
     {
@@ -54,11 +54,11 @@ bool Quad::hit(
 
     // Determine if the hit point lies within the planar shape using its plane coordinates
     const Vec3 intersection = r.at(t);
-    const Vec3 planar_hitpt_vector = intersection - _Q;
-    const Vec3 p_cross_v = planar_hitpt_vector.cross(_v);
-    const Vec3 u_cross_p = _u.cross(planar_hitpt_vector);
-    const rreal alpha = _w.dot(p_cross_v);
-    const rreal beta = _w.dot(u_cross_p);
+    const Vec3 planar_hitpt_vector = intersection - m_Q;
+    const Vec3 p_cross_v = planar_hitpt_vector.cross(m_v);
+    const Vec3 u_cross_p = m_u.cross(planar_hitpt_vector);
+    const rreal alpha = m_w.dot(p_cross_v);
+    const rreal beta = m_w.dot(u_cross_p);
 
     if (!_is_interior(alpha, beta, rec))
     {
@@ -68,8 +68,8 @@ bool Quad::hit(
     // Ray hits a 2D shape
     rec.t = t;
     rec.p = intersection;
-    rec.set_mat_ptr(_mat_ptr);
-    rec.set_face_normal(r, _normal);
+    rec.set_mat_ptr(m_mat_ptr);
+    rec.set_face_normal(r, m_normal);
 
     return true;
 }
@@ -80,7 +80,7 @@ bool Quad::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    output_box = _bounding_box;
+    output_box = m_bounding_box;
     return true;
 }
 
@@ -97,13 +97,13 @@ rreal Quad::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) c
     const rreal distance_squared = rec.t * rec.t * v.length_squared();
     const rreal cosine = std::fabs(v.dot(rec.normal)) / v.length();
 
-    return distance_squared / (cosine * _area);
+    return distance_squared / (cosine * m_area);
 }
 
 
 Vec3 Quad::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
 {
-    const Vec3 p = _Q + (rng.get_real() * _u) + (rng.get_real() * _v);
+    const Vec3 p = m_Q + (rng.get_real() * m_u) + (rng.get_real() * m_v);
     return p - origin;
 }
 
@@ -111,9 +111,9 @@ Vec3 Quad::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
 void Quad::_set_bounding_box()
 {
     // Compute the bounding box of all four vertices
-    const auto diagonal_1 = AABB(_Q, (_Q + _u + _v));
-    const auto diagonal_2 = AABB((_Q + _u), (_Q + _v));
-    _bounding_box = AABB::surrounding(diagonal_1, diagonal_2);
+    const auto diagonal_1 = AABB(m_Q, (m_Q + m_u + m_v));
+    const auto diagonal_2 = AABB((m_Q + m_u), (m_Q + m_v));
+    m_bounding_box = AABB::surrounding(diagonal_1, diagonal_2);
 }
 
 

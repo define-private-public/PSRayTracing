@@ -6,11 +6,11 @@
 class FlipFace FINAL : public IHittable {
 private:
     // Data
-    std::shared_ptr<IHittable> _obj;
+    std::shared_ptr<IHittable> m_obj;
 
 public:
     explicit FlipFace(const std::shared_ptr<IHittable> &obj) NOEXCEPT :
-        _obj(obj)
+        m_obj(obj)
     { }
 
     std::shared_ptr<IHittable> deep_copy() const NOEXCEPT override;

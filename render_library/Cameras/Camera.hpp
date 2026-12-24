@@ -8,12 +8,12 @@
 class Camera : public ICamera {
 protected:
     // Data
-    Vec3 _origin;
-    Vec3 _lower_left_corner;
-    Vec3 _horizontal;
-    Vec3 _vertical;
-    Vec3 _u, _v, _w;      // Used for camera's local coordinates and determine the focal planes
-    rreal _lens_radius;
+    Vec3 m_origin;
+    Vec3 m_lower_left_corner;
+    Vec3 m_horizontal;
+    Vec3 m_vertical;
+    Vec3 m_u, m_v, m_w;      // Used for camera's local coordinates and determine the focal planes
+    rreal m_lens_radius;
 
 public:
     explicit Camera(

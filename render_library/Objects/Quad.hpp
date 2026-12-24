@@ -7,15 +7,15 @@
 class Quad FINAL : public IHittable
 {
 private:
-    Vec3 _Q = Vec3();       // Acts as a point of origin for the quad
-    Vec3 _u = Vec3();
-    Vec3 _v = Vec3();
-    Vec3 _w = Vec3();
-    Vec3 _normal = Vec3();
-    rreal _area = 0;
-    rreal _D = 0;
-    AABB _bounding_box = AABB();
-    std::shared_ptr<IMaterial> _mat_ptr = nullptr;
+    Vec3 m_Q = Vec3();       // Acts as a point of origin for the quad
+    Vec3 m_u = Vec3();
+    Vec3 m_v = Vec3();
+    Vec3 m_w = Vec3();
+    Vec3 m_normal = Vec3();
+    rreal m_area = 0;
+    rreal m_D = 0;
+    AABB m_bounding_box = AABB();
+    std::shared_ptr<IMaterial> m_mat_ptr = nullptr;
 
 public:
     explicit Quad(const Vec3 &origin, const Vec3 &u, const Vec3 &v, const std::shared_ptr<IMaterial> &material) NOEXCEPT;

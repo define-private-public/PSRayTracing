@@ -7,13 +7,13 @@
 class HittablePDF FINAL : public IPDF {
 private:
     // Data
-    Vec3 _origin;
-    std::shared_ptr<IHittable> _obj;
+    Vec3 m_origin;
+    std::shared_ptr<IHittable> m_obj;
 
 public:
     explicit HittablePDF(const std::shared_ptr<IHittable> &object, Vec3 &origin) NOEXCEPT :
-        _origin(origin),
-        _obj(object)
+        m_origin(origin),
+        m_obj(object)
     { }
 
     rreal value(RandomGenerator &rng, const Vec3 &direction) const NOEXCEPT override;

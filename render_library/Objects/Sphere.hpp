@@ -6,9 +6,9 @@
 class Sphere FINAL : public IHittable {
 private:
     // Data
-    Vec3 _center = Vec3();
-    rreal _radius = 0;
-    std::shared_ptr<IMaterial> _mat_ptr = nullptr;
+    Vec3 m_center = Vec3();
+    rreal m_radius = 0;
+    std::shared_ptr<IMaterial> m_mat_ptr = nullptr;
 
 public:
     explicit Sphere() NOEXCEPT = default;

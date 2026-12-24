@@ -8,9 +8,9 @@ class ITexture;
 class ConstantMedium FINAL : public IHittable {
 private:
     // Data
-    std::shared_ptr<IHittable> _boundary = nullptr;
-    std::shared_ptr<IMaterial> _phase_function = nullptr;
-    rreal _neg_inv_intensity = 0;
+    std::shared_ptr<IHittable> m_boundary = nullptr;
+    std::shared_ptr<IMaterial> m_phase_function = nullptr;
+    rreal m_neg_inv_intensity = 0;
 
 public:
     explicit ConstantMedium(

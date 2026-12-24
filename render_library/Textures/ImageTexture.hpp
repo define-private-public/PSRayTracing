@@ -8,9 +8,9 @@
 class ImageTexture FINAL : public ITexture {
 private:
     // Data
-    std::vector<uint8_t> _img_data;
-    int _width = 0, _height = 0;
-    int _bytes_per_scanline = 0;
+    std::vector<uint8_t> m_img_data;
+    int m_width = 0, m_height = 0;
+    int m_bytes_per_scanline = 0;
 
 public:
     /** Creates an image texture with the raw pixel data passed into \a image_data. */

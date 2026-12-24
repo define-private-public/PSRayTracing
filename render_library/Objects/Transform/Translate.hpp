@@ -6,8 +6,8 @@
 class Translate FINAL : public IHittable {
 private:
     // Data
-    std::shared_ptr<IHittable> _obj = nullptr;
-    Vec3 _offset = Vec3(0);
+    std::shared_ptr<IHittable> m_obj = nullptr;
+    Vec3 m_offset = Vec3(0);
 
 public:
     explicit Translate(const std::shared_ptr<IHittable> &obj, const Vec3 &displacement) NOEXCEPT;

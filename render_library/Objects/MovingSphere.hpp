@@ -6,10 +6,10 @@
 class MovingSphere FINAL : public IHittable {
 private:
     // Data
-    Vec3 _center0 = Vec3(), _center1 = Vec3();
-    rreal _time0 = 0, _time1 = 0;
-    rreal _radius = 0;
-    std::shared_ptr<IMaterial> _mat_ptr = nullptr;
+    Vec3 m_center0 = Vec3(), m_center1 = Vec3();
+    rreal m_time0 = 0, m_time1 = 0;
+    rreal m_radius = 0;
+    std::shared_ptr<IMaterial> m_mat_ptr = nullptr;
 
 public:
     explicit MovingSphere() NOEXCEPT = default;

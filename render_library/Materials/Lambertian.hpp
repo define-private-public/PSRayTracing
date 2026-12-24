@@ -8,7 +8,7 @@ class ITexture;
 class Lambertian FINAL : public IMaterial {
 private:
     // Data
-    std::shared_ptr<ITexture> _albedo;
+    std::shared_ptr<ITexture> m_albedo;
 
 public:
     explicit Lambertian(const Vec3 &solid_color) NOEXCEPT;

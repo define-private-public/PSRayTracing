@@ -12,9 +12,9 @@ ConstantMedium::ConstantMedium(
     const rreal density,
     const shared_ptr<ITexture> &phase
 ) NOEXCEPT :
-    _boundary(boundary),
-    _phase_function(make_shared<Isotropic>(phase)),
-    _neg_inv_intensity(static_cast<rreal>(-1) / density)
+    m_boundary(boundary),
+    m_phase_function(make_shared<Isotropic>(phase)),
+    m_neg_inv_intensity(static_cast<rreal>(-1) / density)
 { }
 
 ConstantMedium::ConstantMedium(
@@ -22,15 +22,15 @@ ConstantMedium::ConstantMedium(
     const rreal density,
     const Vec3 &clr
 ) NOEXCEPT :
-    _boundary(boundary),
-    _phase_function(make_shared<Isotropic>(clr)),
-    _neg_inv_intensity(static_cast<rreal>(-1) / density)
+    m_boundary(boundary),
+    m_phase_function(make_shared<Isotropic>(clr)),
+    m_neg_inv_intensity(static_cast<rreal>(-1) / density)
 { }
 
 std::shared_ptr<IHittable> ConstantMedium::deep_copy() const NOEXCEPT {
     auto cm = make_shared<ConstantMedium>(*this);
-    cm->_boundary = _boundary->deep_copy();
-    cm->_phase_function = _phase_function->deep_copy();
+    cm->m_boundary = m_boundary->deep_copy();
+    cm->m_phase_function = m_phase_function->deep_copy();
 
     return cm;
 }
@@ -38,10 +38,10 @@ std::shared_ptr<IHittable> ConstantMedium::deep_copy() const NOEXCEPT {
 bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT {
     HitRecord rec1, rec2;
 
-    if (!_boundary->hit(rng, r, -Infinity, Infinity, rec1))
+    if (!m_boundary->hit(rng, r, -Infinity, Infinity, rec1))
         return false;
 
-    if (!_boundary->hit(rng, r, rec1.t + static_cast<rreal>(0.0001), Infinity, rec2))
+    if (!m_boundary->hit(rng, r, rec1.t + static_cast<rreal>(0.0001), Infinity, rec2))
         return false;
 
     rec1.t = max(rec1.t, t_min);
@@ -54,7 +54,7 @@ bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, 
 
     const rreal ray_length = r.direction.length();
     const rreal distance_inside_boundary = (rec2.t - rec1.t) * ray_length;
-    const rreal hit_distance = _neg_inv_intensity * log(rng.get_real());
+    const rreal hit_distance = m_neg_inv_intensity * log(rng.get_real());
 
     if (hit_distance > distance_inside_boundary)
         return false;
@@ -64,11 +64,11 @@ bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, 
 
     rec.normal = Vec3(1, 0, 0); // Arbitrary
     rec.front_face = true;      // Also arbitrary
-    rec.set_mat_ptr(_phase_function);
+    rec.set_mat_ptr(m_phase_function);
 
     return true;
 }
 
 bool ConstantMedium::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
-    return _boundary->bounding_box(t0, t1, output_box);
+    return m_boundary->bounding_box(t0, t1, output_box);
 }

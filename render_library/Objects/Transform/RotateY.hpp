@@ -7,10 +7,10 @@
 class RotateY FINAL : public IHittable {
 private:
     // Data
-    std::shared_ptr<IHittable> _obj = nullptr;
-    rreal _sin_theta = 0, _cos_theta = 0;
-    bool _has_box = false;
-    AABB _bbox{};
+    std::shared_ptr<IHittable> m_obj = nullptr;
+    rreal m_sin_theta = 0, m_cos_theta = 0;
+    bool m_has_box = false;
+    AABB m_bbox{};
 
 public:
     explicit RotateY(const std::shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT;

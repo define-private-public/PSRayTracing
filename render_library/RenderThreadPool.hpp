@@ -11,8 +11,8 @@ class RenderThreadPool
 {
 private:
     // Data
-    RenderContext _r_ctx;
-    std::vector<RenderThread> _threads;
+    RenderContext m_r_ctx;
+    std::vector<RenderThread> m_threads;
 
 public:
     explicit RenderThreadPool(const RenderContext &render_context, const uint16_t num_threads) NOEXCEPT;

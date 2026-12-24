@@ -6,11 +6,11 @@
 class SolidColor FINAL : public ITexture {
 private:
     // Data
-    Vec3 _colour_value = Vec3(0);   // Default is black
+    Vec3 m_colour_value = Vec3(0);   // Default is black
 
 public:
     explicit SolidColor(const Vec3 &c) NOEXCEPT :
-        _colour_value(c)
+        m_colour_value(c)
     { }
 
     explicit SolidColor(const rreal red, const rreal green, const rreal blue) NOEXCEPT :

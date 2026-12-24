@@ -19,14 +19,14 @@ inline void sphere_get_uv(const Vec3 &p, rreal &u, rreal &v) NOEXCEPT {
 
 
 Sphere::Sphere(const Vec3 &cen, const rreal r, const shared_ptr<IMaterial> &mat) NOEXCEPT :
-    _center(cen),
-    _radius(r),
-    _mat_ptr(mat)
+    m_center(cen),
+    m_radius(r),
+    m_mat_ptr(mat)
 { }
 
 shared_ptr<IHittable> Sphere::deep_copy() const NOEXCEPT {
     auto s = make_shared<Sphere>(*this);
-    s->_mat_ptr = _mat_ptr->deep_copy();
+    s->m_mat_ptr = m_mat_ptr->deep_copy();
 
     return s;
 }
@@ -38,11 +38,11 @@ bool Sphere::hit(
     const rreal t_max,
     HitRecord &rec
 ) const NOEXCEPT {
-    const Vec3 oc = r.origin - _center;
+    const Vec3 oc = r.origin - m_center;
     const Vec3 ray_dir = r.direction;
     const rreal a = ray_dir.length_squared();
     const rreal half_b = oc.dot(ray_dir);
-    const rreal c = oc.length_squared() - (_radius * _radius);
+    const rreal c = oc.length_squared() - (m_radius * m_radius);
     const rreal discriminant = (half_b * half_b) - (a * c);
 
 #ifdef USE_BOOK_SPHERE_HIT
@@ -53,10 +53,10 @@ bool Sphere::hit(
         if ((temp < t_max) && (temp > t_min)) {
             rec.t = temp;
             rec.p = r.at(rec.t);
-            const Vec3 outward_normal = (rec.p - _center) / _radius;
+            const Vec3 outward_normal = (rec.p - m_center) / m_radius;
             rec.set_face_normal(r, outward_normal);
-            rec.set_mat_ptr(_mat_ptr);
-            sphere_get_uv((rec.p - _center) / _radius, rec.u, rec.v);
+            rec.set_mat_ptr(m_mat_ptr);
+            sphere_get_uv((rec.p - m_center) / m_radius, rec.u, rec.v);
             return true;
         }
 
@@ -64,10 +64,10 @@ bool Sphere::hit(
         if ((temp < t_max) && (temp > t_min)) {
             rec.t = temp;
             rec.p = r.at(rec.t);
-            const Vec3 outward_normal = (rec.p - _center) / _radius;
+            const Vec3 outward_normal = (rec.p - m_center) / m_radius;
             rec.set_face_normal(r, outward_normal);
-            rec.set_mat_ptr(_mat_ptr);
-            sphere_get_uv((rec.p - _center) / _radius, rec.u, rec.v);
+            rec.set_mat_ptr(m_mat_ptr);
+            sphere_get_uv((rec.p - m_center) / m_radius, rec.u, rec.v);
             return true;
         }
     }
@@ -88,25 +88,25 @@ bool Sphere::hit(
 
         if (hit1) {
             const Vec3 p1 = r.at(temp1);
-            const Vec3 on1 = (p1 - _center) / _radius;      // on = outward normal
+            const Vec3 on1 = (p1 - m_center) / m_radius;      // on = outward normal
             sphere_get_uv(on1, rec.u, rec.v);
 
             rec.t = temp1;
             rec.p = p1;
             rec.set_face_normal(r, on1);
-            rec.set_mat_ptr(_mat_ptr);
+            rec.set_mat_ptr(m_mat_ptr);
             return true;
         }
 
         if (hit2) {
             const Vec3 p2 = r.at(temp2);
-            const Vec3 on2 = (p2 - _center) / _radius;
+            const Vec3 on2 = (p2 - m_center) / m_radius;
             sphere_get_uv(on2, rec.u, rec.v);
 
             rec.t = temp2;
             rec.p = p2;
             rec.set_face_normal(r, on2);
-            rec.set_mat_ptr(_mat_ptr);
+            rec.set_mat_ptr(m_mat_ptr);
             return true;
         }
     }
@@ -120,8 +120,8 @@ bool Sphere::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    const Vec3 r(abs(_radius));
-    output_box = AABB(_center - r, _center + r);
+    const Vec3 r(abs(m_radius));
+    output_box = AABB(m_center - r, m_center + r);
     return true;
 }
 
@@ -132,8 +132,8 @@ rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v)
     if (!did_hit)
         return 0;
 
-    const rreal dist_sq = (_center - origin).length_squared();
-    const rreal cos_theta_max = util::sqrt(1.0 - (_radius * _radius / dist_sq));
+    const rreal dist_sq = (m_center - origin).length_squared();
+    const rreal cos_theta_max = util::sqrt(1.0 - (m_radius * m_radius / dist_sq));
     const rreal solid_angle = 2 * Pi * (1 - cos_theta_max);
 
     return 1.0 / solid_angle;
@@ -141,10 +141,10 @@ rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v)
 
 Vec3 Sphere::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT {
     ONB uvw;
-    const Vec3 direction = _center - origin;
+    const Vec3 direction = m_center - origin;
     const rreal dist_sq = direction.length_squared();
 
     uvw.build_from_w(direction);
 
-    return uvw.local(rng.get_to_sphere(_radius, dist_sq));
+    return uvw.local(rng.get_to_sphere(m_radius, dist_sq));
 }

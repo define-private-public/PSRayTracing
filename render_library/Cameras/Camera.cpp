@@ -19,16 +19,16 @@ Camera::Camera(
     const rreal viewport_height = 2 * h;
     const rreal viewport_width = aspect_ratio * viewport_height;
 
-    _w = (look_from - look_at).unit_vector();
-    _u = v_up.cross(_w).unit_vector();
-    _v = _w.cross(_u);
+    m_w = (look_from - look_at).unit_vector();
+    m_u = v_up.cross(m_w).unit_vector();
+    m_v = m_w.cross(m_u);
 
-    _origin = look_from;
-    _horizontal = focus_dist * viewport_width * _u;
-    _vertical = focus_dist * viewport_height * _v;
-    _lower_left_corner = _origin - (_horizontal / static_cast<rreal>(2)) - (_vertical / static_cast<rreal>(2)) - (focus_dist *_w);
+    m_origin = look_from;
+    m_horizontal = focus_dist * viewport_width * m_u;
+    m_vertical = focus_dist * viewport_height * m_v;
+    m_lower_left_corner = m_origin - (m_horizontal / static_cast<rreal>(2)) - (m_vertical / static_cast<rreal>(2)) - (focus_dist * m_w);
 
-    _lens_radius = aperature / 2;
+    m_lens_radius = aperature / 2;
 }
 
 shared_ptr<ICamera> Camera::deep_copy() const NOEXCEPT {
@@ -36,13 +36,13 @@ shared_ptr<ICamera> Camera::deep_copy() const NOEXCEPT {
 }
 
 Ray Camera::get_ray(RandomGenerator &rng, const rreal s, const rreal t) const NOEXCEPT {
-    const Vec3 rd = _lens_radius * rng.get_in_unit_disk();
-    const Vec3 offset = (_u * rd.x) + (_v * rd.y);
+    const Vec3 rd = m_lens_radius * rng.get_in_unit_disk();
+    const Vec3 offset = (m_u * rd.x) + (m_v * rd.y);
 
-    const Vec3 ray_dir = _lower_left_corner
-                       + (s * _horizontal)
-                       + (t * _vertical)
-                       - _origin - offset;
+    const Vec3 ray_dir = m_lower_left_corner
+                       + (s * m_horizontal)
+                       + (t * m_vertical)
+                       - m_origin - offset;
 
-    return Ray(_origin + offset, ray_dir);
+    return Ray(m_origin + offset, ray_dir);
 }

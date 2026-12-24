@@ -82,9 +82,9 @@ private:
 
 
     // Data
-    std::vector<std::shared_ptr<IHittable>> _objects;       // All of the objects that are contained in the BVH Tree
-    std::vector<_Node> _tree;                               // Our faux tree
-    mutable std::vector<size_t> _to_visit;                  // This is used in the `hit()` function as a list of nodes that need to be visited.  It's place here to save on memory allocations/reallocations
+    std::vector<std::shared_ptr<IHittable>> m_objects;       // All of the objects that are contained in the BVH Tree
+    std::vector<_Node> m_tree;                               // Our faux tree
+    mutable std::vector<size_t> m_to_visit;                  // This is used in the `hit()` function as a list of nodes that need to be visited.  It's place here to save on memory allocations/reallocations
 
 public:
     // Constructors

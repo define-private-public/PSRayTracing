@@ -18,18 +18,18 @@
 class ProgressBar {
 private:
     // Data
-    uint64_t _ticks = 0;
-    std::chrono::steady_clock::time_point _start_time{};
+    uint64_t m_ticks = 0;
+    std::chrono::steady_clock::time_point m_start_time{};
 
-    const uint64_t _total_ticks;
-    const size_t _bar_width = 0;
-    const std::string _prefix = "";
-    const char _fill_char = '=';
-    const char _empty_char = ' ';
-    const char _left_bracket_char = '[';
-    const char _right_bracket_char = ']';
+    const uint64_t m_total_ticks;
+    const size_t m_bar_width = 0;
+    const std::string m_prefix = "";
+    const char m_fill_char = '=';
+    const char m_empty_char = ' ';
+    const char m_left_bracket_char = '[';
+    const char m_right_bracket_char = ']';
 
-    std::string _cache = "";        // Used to test if we need to actually update stdout
+    std::string m_cache = "";        // Used to test if we need to actually update stdout
 
 public:
 
@@ -38,17 +38,17 @@ public:
     // Start the process (start time keeping too)
     // Will put  everything on a new line first
     inline void start() {
-        _start_time = std::chrono::steady_clock::now();
+        m_start_time = std::chrono::steady_clock::now();
     }
 
     // Increment by `ticks` ticks
     inline void inc(const uint64_t ticks=1) {
-        _ticks += ticks;
+        m_ticks += ticks;
     }
 
     // Set ticks to specific amount
     inline void set_to(const uint64_t ticks) {
-        _ticks = ticks;
+        m_ticks = ticks;
     }
 
     // `out` should most likley be standard output

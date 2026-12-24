@@ -8,7 +8,7 @@
 class DiffuseLight FINAL : public IMaterial {
 private:
     // Data
-    std::shared_ptr<ITexture> _emit;
+    std::shared_ptr<ITexture> m_emit;
 
 public:
     explicit DiffuseLight(const std::shared_ptr<ITexture> &a) NOEXCEPT;

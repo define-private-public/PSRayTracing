@@ -7,11 +7,11 @@
 class CosinePDF FINAL : public IPDF {
 private:
     // Data
-    ONB _uvw;
+    ONB m_uvw;
 
 public:
     explicit CosinePDF(const Vec3 &w) NOEXCEPT {
-        _uvw.build_from_w(w);
+        m_uvw.build_from_w(w);
     }
 
     rreal value(RandomGenerator &rng, const Vec3 &direction) const NOEXCEPT override;

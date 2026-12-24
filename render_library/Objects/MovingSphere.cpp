@@ -17,15 +17,15 @@ MovingSphere::MovingSphere(
     const rreal r,
     const shared_ptr<IMaterial> &mat_ptr
 ) NOEXCEPT :
-    _center0(center0), _center1(center1),
-    _time0(time0), _time1(time1),
-    _radius(r),
-    _mat_ptr(mat_ptr)
+    m_center0(center0), m_center1(center1),
+    m_time0(time0), m_time1(time1),
+    m_radius(r),
+    m_mat_ptr(mat_ptr)
 { }
 
 std::shared_ptr<IHittable> MovingSphere::deep_copy() const NOEXCEPT {
     auto ms = make_shared<MovingSphere>(*this);
-    ms->_mat_ptr = _mat_ptr->deep_copy();
+    ms->m_mat_ptr = m_mat_ptr->deep_copy();
 
     return ms;
 }
@@ -41,7 +41,7 @@ bool MovingSphere::hit(
     const Vec3 ray_dir = r.direction;
     const rreal a = ray_dir.length_squared();
     const rreal half_b = oc.dot(ray_dir);
-    const rreal c = oc.length_squared() - (_radius * _radius);
+    const rreal c = oc.length_squared() - (m_radius * m_radius);
     const rreal discriminant = (half_b * half_b) - (a * c);
 
 #ifdef USE_BOOK_SPHERE_HIT
@@ -52,9 +52,9 @@ bool MovingSphere::hit(
         if ((temp < t_max) && (temp > t_min)) {
             rec.t = temp;
             rec.p = r.at(rec.t);
-            const Vec3 outward_normal = (rec.p - center(r.time)) / _radius;
+            const Vec3 outward_normal = (rec.p - center(r.time)) / m_radius;
             rec.set_face_normal(r, outward_normal);
-            rec.mat_ptr = _mat_ptr;
+            rec.mat_ptr = m_mat_ptr;
             return true;
         }
 
@@ -62,9 +62,9 @@ bool MovingSphere::hit(
         if ((temp < t_max) && (temp > t_min)) {
             rec.t = temp;
             rec.p = r.at(rec.t);
-            const Vec3 outward_normal = (rec.p - center(r.time)) / _radius;
+            const Vec3 outward_normal = (rec.p - center(r.time)) / m_radius;
             rec.set_face_normal(r, outward_normal);
-            rec.mat_ptr = _mat_ptr;
+            rec.mat_ptr = m_mat_ptr;
             return true;
         }
     }
@@ -78,25 +78,25 @@ bool MovingSphere::hit(
 
         if (hit1) {
             const Vec3 p1 = r.at(temp1);
-            const Vec3 on1 = (p1 - center(r.time)) / _radius;      // on = outward normal
+            const Vec3 on1 = (p1 - center(r.time)) / m_radius;      // on = outward normal
 //            sphere_get_uv(on1, rec.u, rec.v);
 
             rec.t = temp1;
             rec.p = p1;
             rec.set_face_normal(r, on1);
-            rec.set_mat_ptr(_mat_ptr);
+            rec.set_mat_ptr(m_mat_ptr);
             return true;
         }
 
         if (hit2) {
             const Vec3 p2 = r.at(temp2);
-            const Vec3 on2 = (p2 - center(r.time)) / _radius;
+            const Vec3 on2 = (p2 - center(r.time)) / m_radius;
  //           sphere_get_uv(on2, rec.u, rec.v);
 
             rec.t = temp2;
             rec.p = p2;
             rec.set_face_normal(r, on2);
-            rec.set_mat_ptr(_mat_ptr);
+            rec.set_mat_ptr(m_mat_ptr);
             return true;
         }
     }
@@ -106,7 +106,7 @@ bool MovingSphere::hit(
 }
 
 bool MovingSphere::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
-    const Vec3 r(abs(_radius));
+    const Vec3 r(abs(m_radius));
     const Vec3 c0 = center(t0);
     const Vec3 c1 = center(t1);
 
@@ -118,5 +118,5 @@ bool MovingSphere::bounding_box(const rreal t0, const rreal t1, AABB &output_box
 }
 
 Vec3 MovingSphere::center(const rreal time) const NOEXCEPT {
-    return _center0 + (((time - _time0) / (_time1 - _time0)) * (_center1 - _center0));
+    return m_center0 + (((time - m_time0) / (m_time1 - m_time0)) * (m_center1 - m_center0));
 }

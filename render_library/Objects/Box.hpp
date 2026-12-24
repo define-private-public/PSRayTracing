@@ -10,16 +10,16 @@ class RandomGenerator;
 class Box FINAL : public IHittable {
 private:
     // Data
-    Vec3 _box_min = Vec3(0);
-    Vec3 _box_max = Vec3(0);
+    Vec3 m_box_min = Vec3(0);
+    Vec3 m_box_max = Vec3(0);
 
 #ifdef USE_BOOK_BOX
     // The book's implementation uses a `HittableList` to store objects
-    HittableList _sides{};
+    HittableList m_sides{};
 #else
     // In out implementation, we need to store an AABB and the material pointer ourselves
-    AABB _aabb;
-    std::shared_ptr<IMaterial> _mat;
+    AABB m_aabb;
+    std::shared_ptr<IMaterial> m_mat;
 #endif // USE_BOOK_BOX
 
 public:

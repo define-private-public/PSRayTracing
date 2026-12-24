@@ -14,13 +14,13 @@ Lambertian::Lambertian(const Vec3 &solid_color) NOEXCEPT :
 { }
 
 Lambertian::Lambertian(const shared_ptr<ITexture> &tex) NOEXCEPT :
-    _albedo(tex)
+    m_albedo(tex)
 { }
 
 shared_ptr<IMaterial> Lambertian::deep_copy() const NOEXCEPT {
     // Do deep copy
     auto lamb = make_shared<Lambertian>(*this);
-    lamb->_albedo = _albedo->deep_copy();
+    lamb->m_albedo = m_albedo->deep_copy();
 
     return lamb;
 }
@@ -49,7 +49,7 @@ bool Lambertian::scatter(
         #endif
     }
 
-    s_rec.attenuation = _albedo->value(h_rec.u, h_rec.v, h_rec.p);
+    s_rec.attenuation = m_albedo->value(h_rec.u, h_rec.v, h_rec.p);
 
     return true;
 }

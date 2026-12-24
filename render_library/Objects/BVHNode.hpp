@@ -9,9 +9,9 @@ class HittableList;
 class BVHNode FINAL : public IHittable {
 private:
     // Data
-    std::shared_ptr<IHittable> _left = nullptr;
-    std::shared_ptr<IHittable> _right = nullptr;
-    AABB _box;
+    std::shared_ptr<IHittable> m_left = nullptr;
+    std::shared_ptr<IHittable> m_right = nullptr;
+    AABB m_box;
 
 public:
     explicit BVHNode() = default;

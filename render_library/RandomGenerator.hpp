@@ -25,22 +25,22 @@ const std::string DefaultRNGSeed = "ASDF";
 template<template<class> class Distributor, class Type, class RNG>
 class _GeneralizedRandomGenerator {
 private:
-    const std::string _RandomStringChars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const std::string m_RandomStringChars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     // Data
-    Distributor<Type> _rng_distribution;
-    std::seed_seq _seed;
-    RNG _rng;
+    Distributor<Type> m_rng_distribution;
+    std::seed_seq m_seed;
+    RNG m_rng;
 
 public:
     explicit _GeneralizedRandomGenerator(const std::string &rng_seed) NOEXCEPT :
-        _rng_distribution(0, 1),
-        _seed(rng_seed.begin(), rng_seed.end()),
-        _rng(_seed)
+        m_rng_distribution(0, 1),
+        m_seed(rng_seed.begin(), rng_seed.end()),
+        m_rng(m_seed)
     { }
 
     inline Type get_real() NOEXCEPT {
-        return _rng_distribution(_rng);
+        return m_rng_distribution(m_rng);
     }
 
     inline Type get_real(const Type min, const Type max) NOEXCEPT {
@@ -166,11 +166,11 @@ public:
     // Will be populated with [0-9a-zA-Z]
     std::string get_random_string(const size_t num) NOEXCEPT {
         std::string str(num, '0');
-        const int max = static_cast<int>(_RandomStringChars.size()) - 1;
+        const int max = static_cast<int>(m_RandomStringChars.size()) - 1;
 
         // Pick out the characters
         for (auto &s : str)
-            s = _RandomStringChars[static_cast<size_t>(get_int(0, max))];
+            s = m_RandomStringChars[static_cast<size_t>(get_int(0, max))];
 
         return str;
     }

@@ -7,35 +7,35 @@ using namespace std;
 
 Perlin::Perlin(RandomGenerator &rng) NOEXCEPT {
     #ifdef USE_BOOK_PERLIN
-        _ranvec = new Vec3[_PerlinPointCount];
+        m_ranvec = new Vec3[_PerlinPointCount];
         for (int i = 0; i < _PerlinPointCount; ++i)
-            _ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
+            m_ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
 
-        _perm_x = _perlin_generate_perm(rng);
-        _perm_y = _perlin_generate_perm(rng);
-        _perm_z = _perlin_generate_perm(rng);
+        m_perm_x = _perlin_generate_perm(rng);
+        m_perm_y = _perlin_generate_perm(rng);
+        m_perm_z = _perlin_generate_perm(rng);
     #else  // USE_BOOK_PERLIN
         // Initilize
-        for (size_t i = 0; i < _ranvec.size(); i++) {
-            _ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
-            _perm_x[i] = static_cast<int>(i);
-            _perm_y[i] = static_cast<int>(i);
-            _perm_z[i] = static_cast<int>(i);
+        for (size_t i = 0; i < m_ranvec.size(); i++) {
+            m_ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
+            m_perm_x[i] = static_cast<int>(i);
+            m_perm_y[i] = static_cast<int>(i);
+            m_perm_z[i] = static_cast<int>(i);
         }
 
-        _permute(rng, _perm_x.data(), static_cast<int>(_perm_x.size()));
-        _permute(rng, _perm_y.data(), static_cast<int>(_perm_y.size()));
-        _permute(rng, _perm_z.data(), static_cast<int>(_perm_z.size()));
+        _permute(rng, m_perm_x.data(), static_cast<int>(m_perm_x.size()));
+        _permute(rng, m_perm_y.data(), static_cast<int>(m_perm_y.size()));
+        _permute(rng, m_perm_z.data(), static_cast<int>(m_perm_z.size()));
     #endif // USE_BOOK_PERLIN
 }
 
 #ifdef USE_BOOK_PERLIN
 Perlin::~Perlin() NOEXCEPT {
     // Cleanup memory
-    delete[] _ranvec;
-    delete[] _perm_x;
-    delete[] _perm_x;
-    delete[] _perm_y;
+    delete[] m_ranvec;
+    delete[] m_perm_x;
+    delete[] m_perm_x;
+    delete[] m_perm_y;
 }
 
 int *Perlin::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT {
@@ -99,17 +99,17 @@ rreal Perlin::noise(const Vec3 &p) const NOEXCEPT {
         for (int dj = 0; dj < 2; dj++) {
             for (int dk = 0; dk < 2; dk++) {
                 #ifdef USE_BOOK_PERLIN
-                    c[di][dj][dk] =_ranvec[
-                        _perm_x[(i + di) & 0xFF] ^
-                        _perm_y[(j + dj) & 0xFF] ^
-                        _perm_z[(k + dk) & 0xFF]
+                    c[di][dj][dk] =m_ranvec[
+                        m_perm_x[(i + di) & 0xFF] ^
+                        m_perm_y[(j + dj) & 0xFF] ^
+                        m_perm_z[(k + dk) & 0xFF]
                     ];
                 #else
                     // (Need to supress a bunch of compiler warnings)
-                    c[di][dj][dk] =_ranvec[static_cast<size_t>(
-                        _perm_x[static_cast<size_t>((i + di) & 0xFF)] ^
-                        _perm_y[static_cast<size_t>((j + dj) & 0xFF)] ^
-                        _perm_z[static_cast<size_t>((k + dk) & 0xFF)]
+                    c[di][dj][dk] =m_ranvec[static_cast<size_t>(
+                        m_perm_x[static_cast<size_t>((i + di) & 0xFF)] ^
+                        m_perm_y[static_cast<size_t>((j + dj) & 0xFF)] ^
+                        m_perm_z[static_cast<size_t>((k + dk) & 0xFF)]
                     )];
                 #endif
             }

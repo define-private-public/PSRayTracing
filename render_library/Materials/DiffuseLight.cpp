@@ -7,17 +7,17 @@ using namespace std;
 
 
 DiffuseLight::DiffuseLight(const shared_ptr<ITexture> &a) NOEXCEPT :
-    _emit(a)
+    m_emit(a)
 { }
 
 DiffuseLight::DiffuseLight(const Vec3 &clr) NOEXCEPT :
-    _emit(make_shared<SolidColor>(clr))
+    m_emit(make_shared<SolidColor>(clr))
 { }
 
 shared_ptr<IMaterial> DiffuseLight::deep_copy() const NOEXCEPT {
     // Do deep copy
     auto dl = make_shared<DiffuseLight>(*this);
-    dl->_emit = _emit->deep_copy();
+    dl->m_emit = m_emit->deep_copy();
 
     return dl;
 }
@@ -51,13 +51,13 @@ Vec3 DiffuseLight::emitted(
 
     if (method == RenderMethod::Books1And2)
     {
-        emission = _emit->value(u, v, p);
+        emission = m_emit->value(u, v, p);
     }
     else
     {
         // Book 3
         if (h_rec.front_face)
-            emission = _emit->value(u, v, p);
+            emission = m_emit->value(u, v, p);
     }
 
     return emission;

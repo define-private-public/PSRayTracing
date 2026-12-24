@@ -8,7 +8,7 @@ class ITexture;
 class Isotropic FINAL : public IMaterial {
 private:
     // Data
-    std::shared_ptr<ITexture> _albedo;
+    std::shared_ptr<ITexture> m_albedo;
 
 public:
     explicit Isotropic(const Vec3 &clr) NOEXCEPT;

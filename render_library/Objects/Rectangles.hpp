@@ -10,10 +10,10 @@ class IMaterial;
 class XYRect FINAL : public IHittable {
 private:
     // Data
-    rreal _x0, _x1;
-    rreal _y0, _y1;
-    rreal _k;
-    std::shared_ptr<IMaterial> _mat_ptr;
+    rreal m_x0, m_x1;
+    rreal m_y0, m_y1;
+    rreal m_k;
+    std::shared_ptr<IMaterial> m_mat_ptr;
 
 public:
     explicit XYRect(
@@ -37,10 +37,10 @@ public:
 class XZRect FINAL : public IHittable {
 private:
     // Data
-    rreal _x0, _x1;
-    rreal _z0, _z1;
-    rreal _k;
-    std::shared_ptr<IMaterial> _mat_ptr;
+    rreal m_x0, m_x1;
+    rreal m_z0, m_z1;
+    rreal m_k;
+    std::shared_ptr<IMaterial> m_mat_ptr;
 
 public:
     explicit XZRect(
@@ -64,10 +64,10 @@ public:
 class YZRect FINAL : public IHittable {
 private:
     // Data
-    rreal _y0, _y1;
-    rreal _z0, _z1;
-    rreal _k;
-    std::shared_ptr<IMaterial> _mat_ptr;
+    rreal m_y0, m_y1;
+    rreal m_z0, m_z1;
+    rreal m_k;
+    std::shared_ptr<IMaterial> m_mat_ptr;
 
 public:
     explicit YZRect(

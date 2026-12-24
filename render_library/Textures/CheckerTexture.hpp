@@ -7,8 +7,8 @@
 class CheckerTexture FINAL : public ITexture {
 private:
     // Data
-    std::shared_ptr<ITexture> _even = nullptr;
-    std::shared_ptr<ITexture> _odd = nullptr;
+    std::shared_ptr<ITexture> m_even = nullptr;
+    std::shared_ptr<ITexture> m_odd = nullptr;
 
 public:
     // Added by my so the user can tweak the fequency

@@ -5,13 +5,13 @@ using namespace std;
 
 
 Translate::Translate(const shared_ptr<IHittable> &obj, const Vec3 &displacement) NOEXCEPT :
-    _obj(obj),
-    _offset(displacement)
+    m_obj(obj),
+    m_offset(displacement)
 { }
 
 std::shared_ptr<IHittable> Translate::deep_copy() const NOEXCEPT {
     auto trans = make_shared<Translate>(*this);
-    trans->_obj = _obj->deep_copy();
+    trans->m_obj = m_obj->deep_copy();
 
     return trans;
 }
@@ -23,23 +23,23 @@ bool Translate::hit(
     const rreal t_max,
     HitRecord &rec
 ) const NOEXCEPT {
-    const Ray moved_r(r.origin - _offset, r.direction, r.time);
-    if (!_obj->hit(rng, moved_r, t_min, t_max, rec))
+    const Ray moved_r(r.origin - m_offset, r.direction, r.time);
+    if (!m_obj->hit(rng, moved_r, t_min, t_max, rec))
         return false;
 
-    rec.p += _offset;
+    rec.p += m_offset;
     rec.set_face_normal(moved_r, rec.normal);
 
     return true;
 }
 
 bool Translate::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
-    if (!_obj->bounding_box(t0, t1, output_box))
+    if (!m_obj->bounding_box(t0, t1, output_box))
         return false;
 
     output_box = AABB(
-        output_box.min + _offset,
-        output_box.max + _offset
+        output_box.min + m_offset,
+        output_box.max + m_offset
     );
 
     return true;

@@ -7,17 +7,17 @@ using namespace std;
 
 
 Isotropic::Isotropic(const Vec3 &clr) NOEXCEPT :
-    _albedo(make_shared<SolidColor>(clr))
+    m_albedo(make_shared<SolidColor>(clr))
 { }
 
 Isotropic::Isotropic(const shared_ptr<ITexture> &albedo) NOEXCEPT :
-    _albedo(albedo)
+    m_albedo(albedo)
 { }
 
 shared_ptr<IMaterial> Isotropic::deep_copy() const NOEXCEPT {
     // Do deep copy
     auto iso = make_shared<Isotropic>(*this);
-    iso->_albedo = _albedo->deep_copy();
+    iso->m_albedo = m_albedo->deep_copy();
 
     return iso;
 }
@@ -30,7 +30,7 @@ bool Isotropic::scatter(
     const RenderMethod method
 ) const NOEXCEPT {
     s_rec.ray = Ray(h_rec.p, rng.get_in_unit_sphere(), r_in.time);
-    s_rec.attenuation = _albedo->value(h_rec.u, h_rec.v, h_rec.p);
+    s_rec.attenuation = m_albedo->value(h_rec.u, h_rec.v, h_rec.p);
 
     if (method == RenderMethod::Book3)
     {

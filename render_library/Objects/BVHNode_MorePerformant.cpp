@@ -20,10 +20,10 @@ size_t BVHNode_MorePerformant::_Node::add_object_to_tree(BVHNode_MorePerformant 
     node.set_object_index(iaabb.object_index);
 
     // Put it the node into the virtual tree
-    bvh_tree->_tree.emplace_back(node);
+    bvh_tree->m_tree.emplace_back(node);
 
     // Since we guarentee that the object is placed at the back, get it's insertion index by looking at the (size - 1)
-    return (bvh_tree->_tree.size() - 1);
+    return (bvh_tree->m_tree.size() - 1);
 }
 
 /**
@@ -34,18 +34,18 @@ size_t BVHNode_MorePerformant::_Node::add_empty_node_to_tree(BVHNode_MorePerform
     _Node node;
 
     // Put the node into the virtula tree
-    bvh_tree->_tree.emplace_back(node);
+    bvh_tree->m_tree.emplace_back(node);
 
     // Since we guartentee that the object is placed at the back, get it's insersion index (by looking at the (size - 1))
-    return (bvh_tree->_tree.size() - 1);
+    return (bvh_tree->m_tree.size() - 1);
 }
 
 
 
 BVHNode_MorePerformant::BVHNode_MorePerformant(RandomGenerator &rng, const HittableList &list, const rreal time0, const rreal time1) :
-    _objects(list._objects)
+    m_objects(list._objects)
 {
-    const size_t num_objs = _objects.size();
+    const size_t num_objs = m_objects.size();
 
     // First figure out all of the AABB for the objects
     vector<_IndexedAABB> all_boxes;
@@ -55,20 +55,20 @@ BVHNode_MorePerformant::BVHNode_MorePerformant(RandomGenerator &rng, const Hitta
         // Create the AABB (with object index)
         _IndexedAABB iaabb;
         iaabb.object_index = i;
-        _objects[i]->bounding_box(time0, time1, iaabb.box);
+        m_objects[i]->bounding_box(time0, time1, iaabb.box);
 
         // Plop it in
         all_boxes.emplace_back(iaabb);
     }
 
     // Pre-alloc tree storage; With checking a few runs, this is what the tree size comes out to be
-    _tree.reserve((2 * num_objs) - 1);
+    m_tree.reserve((2 * num_objs) - 1);
 
     // Build the tree
     _build_tree(rng, all_boxes, 0, all_boxes.size());
 
     // Pre-alloc the space for our visiting list, that used in the hit() method
-    _to_visit.reserve(_tree.size());
+    m_to_visit.reserve(m_tree.size());
 }
 
 shared_ptr<IHittable> BVHNode_MorePerformant::deep_copy() const NOEXCEPT {
@@ -76,9 +76,9 @@ shared_ptr<IHittable> BVHNode_MorePerformant::deep_copy() const NOEXCEPT {
     auto node = make_shared<BVHNode_MorePerformant>(*this);
 
     // Need to clear out the list and then do a deep copy on all objects
-    node->_objects.clear();
-    for (const auto &obj : _objects)
-        node->_objects.emplace_back(obj->deep_copy());
+    node->m_objects.clear();
+    for (const auto &obj : m_objects)
+        node->m_objects.emplace_back(obj->deep_copy());
 
     return node;
 }
@@ -94,21 +94,21 @@ bool BVHNode_MorePerformant::hit(
     rreal cur_t_max = t_max;
 
     // Clear out our hit visiting list (memory still should be allocated though)
-    _to_visit.clear();
-    _to_visit.emplace_back(0);      // Pop on the root of the tree to first visit it.
+    m_to_visit.clear();
+    m_to_visit.emplace_back(0);      // Pop on the root of the tree to first visit it.
 
     // Traverse the "tree-list"
-    while (_to_visit.size() > 0) {
+    while (m_to_visit.size() > 0) {
         // Pop of the last most
-        const size_t n = _to_visit.back();
-        _to_visit.pop_back();
-        const _Node *node = &_tree[n];
+        const size_t n = m_to_visit.back();
+        m_to_visit.pop_back();
+        const _Node *node = &m_tree[n];
 
         if (node->box.hit(r, t_min, cur_t_max)) {
             // Does the node contain an object?
             if (node->contains_object()) {
                 // Found an object to do a hit test
-                hit_object |= _objects[node->object_index()]->hit(
+                hit_object |= m_objects[node->object_index()]->hit(
                     rng,
                     r,
                     t_min,
@@ -120,8 +120,8 @@ bool BVHNode_MorePerformant::hit(
                     cur_t_max = rec.t;
             } else {
                 // Need to check the children next, pop on their indices
-                _to_visit.emplace_back(node->child_a_index);
-                _to_visit.emplace_back(node->child_b_index);
+                m_to_visit.emplace_back(node->child_a_index);
+                m_to_visit.emplace_back(node->child_b_index);
             }
         }
     }
@@ -134,7 +134,7 @@ bool BVHNode_MorePerformant::bounding_box(
     [[maybe_unused]] const rreal t1,
     AABB &output_box
 ) const NOEXCEPT {
-    output_box = _tree[0].box;
+    output_box = m_tree[0].box;
     return true;
 }
 
@@ -176,9 +176,9 @@ size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_Indexed
         bool less = comparator_func(box_a, box_b);
 
         // Add the surrounding box, and assign the children
-        _tree[parent_index].box = AABB::surrounding(box_a.box, box_b.box);
-        _tree[parent_index].child_a_index = (less ? child_a_index : child_b_index);
-        _tree[parent_index].child_b_index = (less ? child_b_index : child_a_index);
+        m_tree[parent_index].box = AABB::surrounding(box_a.box, box_b.box);
+        m_tree[parent_index].child_a_index = (less ? child_a_index : child_b_index);
+        m_tree[parent_index].child_b_index = (less ? child_b_index : child_a_index);
 
         return parent_index;
     }
@@ -200,9 +200,9 @@ size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_Indexed
     const size_t second_id = _build_tree(rng, boxes, mid,   end);
 
     // Set the data for the parent
-    _tree[parent_index].box = AABB::surrounding(_tree[first_id].box, _tree[second_id].box);
-    _tree[parent_index].child_a_index =  first_id;
-    _tree[parent_index].child_b_index = second_id;
+    m_tree[parent_index].box = AABB::surrounding(m_tree[first_id].box, m_tree[second_id].box);
+    m_tree[parent_index].child_a_index =  first_id;
+    m_tree[parent_index].child_b_index = second_id;
 
     return parent_index;
 }

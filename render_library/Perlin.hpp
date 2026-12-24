@@ -16,16 +16,16 @@ private:
     // Data
     #ifdef USE_BOOK_PERLIN
         // The book uses dynamic memory for these objects
-        Vec3 *_ranvec;
-        int *_perm_x;
-        int *_perm_y;
-        int *_perm_z;
+        Vec3 *m_ranvec;
+        int *m_perm_x;
+        int *m_perm_y;
+        int *m_perm_z;
     #else  // USE_BOOK_PERLIN
         // Out implementation uses std::array (and stack memory)
-        std::array<Vec3, _PerlinPointCount> _ranvec;
-        std::array<int, _PerlinPointCount> _perm_x;
-        std::array<int, _PerlinPointCount> _perm_y;
-        std::array<int, _PerlinPointCount> _perm_z;
+        std::array<Vec3, _PerlinPointCount> m_ranvec;
+        std::array<int, _PerlinPointCount> m_perm_x;
+        std::array<int, _PerlinPointCount> m_perm_y;
+        std::array<int, _PerlinPointCount> m_perm_z;
     #endif // USE_BOOK_PERLIN
 
 

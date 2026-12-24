@@ -12,13 +12,13 @@ const int BytesPerPixel = 3;
 
 
 ImageTexture::ImageTexture(const uint8_t *image_data, const int width, const int height, const int num_channels) :
-    _width(width),
-    _height(height),
-    _bytes_per_scanline(num_channels * width)
+    m_width(width),
+    m_height(height),
+    m_bytes_per_scanline(num_channels * width)
 {
     // Copy the pixels into the image buffer
     const auto num_bytes = static_cast<size_t>(width * height * num_channels);
-    _img_data.assign(image_data, image_data + num_bytes);
+    m_img_data.assign(image_data, image_data + num_bytes);
 }
 
 
@@ -78,19 +78,19 @@ Vec3 ImageTexture::value(
     const rreal u2 = util::clamp(u, 0, 1);
     const rreal v2 = 1 - util::clamp(v, 0, 1);          // Flip V to image coordinates
 
-    auto i = static_cast<int>(u2 * static_cast<rreal>(_width));
-    auto j = static_cast<int>(v2 * static_cast<rreal>(_height));
+    auto i = static_cast<int>(u2 * static_cast<rreal>(m_width));
+    auto j = static_cast<int>(v2 * static_cast<rreal>(m_height));
 
     // Clamp integer mapping, since actual coordinates should be less than 1.0
-    i = std::min(i, _width - 1);
-    j = std::min(j, _height - 1);
+    i = std::min(i, m_width - 1);
+    j = std::min(j, m_height - 1);
 
     const auto colour_scale = static_cast<rreal>(1.0 / 255.0);
-    const auto offset = static_cast<size_t>((j * _bytes_per_scanline) + (i * BytesPerPixel));
+    const auto offset = static_cast<size_t>((j * m_bytes_per_scanline) + (i * BytesPerPixel));
 
     return Vec3(
-        colour_scale * _img_data[offset + 0],
-        colour_scale * _img_data[offset + 1],
-        colour_scale * _img_data[offset + 2]
+        colour_scale * m_img_data[offset + 0],
+        colour_scale * m_img_data[offset + 1],
+        colour_scale * m_img_data[offset + 2]
     );
 }

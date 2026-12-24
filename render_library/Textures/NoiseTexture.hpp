@@ -21,9 +21,9 @@ public:
 
 private:
     // Data
-    rreal _scale = 1;
-    std::shared_ptr<Perlin> _noise = nullptr;       // Can only be one of these two
-    std::shared_ptr<PerlinReal> _noise_real = nullptr;
+    rreal m_scale = 1;
+    std::shared_ptr<Perlin> m_noise = nullptr;       // Can only be one of these two
+    std::shared_ptr<PerlinReal> m_noise_real = nullptr;
 
 public:
     // options for regular `Perlin`
