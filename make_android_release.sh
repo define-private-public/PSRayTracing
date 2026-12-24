@@ -8,9 +8,12 @@ set -e
 # --- Configuration ---
 # Update these paths to match your system environment
 export ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-"/Users/ben/Library/Android/sdk"}
-export ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-"/Users/ben/Library/Android/sdk/ndk/27.2.12479018"}
+export ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-"/Users/ben/Library/Android/sdk/ndk/30.0.16248370"}
 # Path to your Qt installation (using your specific local path)
-export QT_PATH=${QT_PATH:-"/Users/ben/dev_tools/6.10.2/android_arm64_v8a"} 
+export QT_PATH=${QT_PATH:-"/Users/ben/dev_tools/6.12.1/android_arm64_v8a"}
+export QT_HOST_PATH=${QT_HOST_PATH:-"/Users/ben/dev_tools/6.12.1/macos"}
+# Use Android Studio's bundled JDK by default (Qt 6.12 / Gradle 9 requires JDK 21+)
+export JAVA_HOME=${JAVA_HOME:-"/Applications/Android Studio.app/Contents/jbr/Contents/Home"}
 
 PROJECT_ROOT=$(pwd)
 BUILD_DIR="$PROJECT_ROOT/build-android-release"
@@ -68,7 +71,7 @@ echo "--> Configuring CMake with Ninja..."
 cmake -GNinja "$PROJECT_ROOT" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="$QT_PATH/lib/cmake/Qt6/qt.toolchain.cmake" \
-    -DQT_HOST_PATH="/Users/ben/dev_tools/6.10.2/macos" \
+    -DQT_HOST_PATH="$QT_HOST_PATH" \
     -DANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
     -DANDROID_NDK_ROOT="$ANDROID_NDK_ROOT" \
     -DQT_ANDROID_ABIS="$ANDROID_ABIS" \
