@@ -169,8 +169,9 @@ Item {
         text: Messages.exit_zoom
 
         onClicked: {
-          if (root.pan_zoom_enabled)
+          if (root.pan_zoom_enabled) {
             root.double_tapped();
+          }
         }
       }
     }
@@ -252,9 +253,15 @@ Item {
       property bool _pinching: false        ///< Flag for if we're pinching or not right now
 
       onPinchStarted: function(pinch) {
-        // Zoom only works if `pan_zoom_enabled=true`
-        if (!root.pan_zoom_enabled)
-          return;
+        // Launch into zoom mode when the user pinches on a completed render
+        if (!root.pan_zoom_enabled) {
+          var initial_zoom = root.zoom;
+          root.double_tapped();
+          if (!root.pan_zoom_enabled) {
+            return;
+          }
+          __p.zoom = initial_zoom;
+        }
 
         // Mark we're pinching
         pa._pinching = true;
