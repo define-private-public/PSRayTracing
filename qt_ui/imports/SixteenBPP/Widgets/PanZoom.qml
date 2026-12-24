@@ -139,7 +139,7 @@ Item {
       spacing: controls._spacing
 
       // When clicked, this will adjust the zoom to the "fit" ratio
-      ModernButton {
+      AppButton {
         id: zoom_to_fit_button
 
         Layout.fillWidth: true
@@ -150,7 +150,7 @@ Item {
       }
 
       // When clicked, this should zoom the image to 100% (weather it fits or not)
-      ModernButton {
+      AppButton {
         id: zoom_to_100_button
 
         Layout.fillWidth: true
@@ -161,7 +161,7 @@ Item {
       }
 
       // Exits the pan/zoom view back to the main view (same toggle as double-tapping)
-      ModernButton {
+      AppButton {
         id: exit_zoom_button
 
         Layout.fillWidth: true

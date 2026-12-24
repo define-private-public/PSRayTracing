@@ -3,7 +3,7 @@ import QtQuick.Controls
 import SixteenBPP 1.0
 
 /**
- * A reusable ComboBox with a modern rounded aesthetic.
+ * A reusable app-styled ComboBox.
  */
 ComboBox {
     id: control

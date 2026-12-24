@@ -60,7 +60,7 @@ Item {
     readonly property real _small_width_height: 2 * _normal_height
 
     // Settings button to change, well, the render settings
-    ModernButton {
+    AppButton {
       id: settings_button
 
       anchors.left: parent.left
@@ -88,7 +88,7 @@ Item {
     }
 
     // Drop down the select the scene
-    ModernComboBox {
+    AppComboBox {
       id: scene_select_dropdown
 
       width: 330
@@ -137,7 +137,7 @@ Item {
     }
 
     // Button that starts/stops rendering
-    ModernButton {
+    AppButton {
       id: render_button
 
       anchors.right: parent.right

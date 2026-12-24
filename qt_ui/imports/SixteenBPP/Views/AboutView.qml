@@ -114,7 +114,7 @@ Item {
 
   // Pressing this button should go back to the Render View
   // Note that this adjusts its location (via anchors) if the screen width is too small
-  ModernButton {
+  AppButton {
     id: close_button
 
     text: Messages.close

@@ -166,7 +166,7 @@ Item {
           }
 
           // This button will set it to the detected screen resolution
-          ModernButton {
+          AppButton {
             id: use_device_resolution_button
             Layout.fillWidth: true
 
@@ -221,7 +221,7 @@ Item {
             Keys.onReturnPressed: Qt.inputMethod.hide();
           }
 
-          ModernButton {
+          AppButton {
             id: use_recommended_threads_button
             Layout.fillWidth: true
             text: Messages.use_recommended_value_fmt.arg(g_renderer.num_concurrent_threads_supported())
@@ -240,7 +240,7 @@ Item {
         RowLayout {
           Layout.fillWidth: true
           Label { text: Messages.deep_copy_per_thread; color: UITheme.main_text_color; Layout.fillWidth: true }
-          ModernSwitch {
+          AppSwitch {
             id: deep_copy_per_thread_field
             checked: true
           }
@@ -248,7 +248,7 @@ Item {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
 
-        ModernButton {
+        AppButton {
           id: undo_changes_button
           Layout.fillWidth: true
           text: Messages.undo_changes
@@ -259,7 +259,7 @@ Item {
           onClicked: __p.load_render_settings_from_settings_store();
         }
 
-        ModernButton {
+        AppButton {
           id: reset_to_default_button
           Layout.fillWidth: true
           text: Messages.reset_to_default
@@ -274,7 +274,7 @@ Item {
 
         Item { Layout.fillWidth: true; height: 20 } // Spacer
 
-        ModernButton {
+        AppButton {
           id: about_button
           Layout.fillWidth: true
           text: Messages.about_ps_raytracing
@@ -291,7 +291,7 @@ Item {
   }
 
   // This button is used to confirm the input and dismiss the popup
-  ModernButton {
+  AppButton {
     id: ok_button
 
     readonly property bool is_input_valid: width_field.acceptableInput &&

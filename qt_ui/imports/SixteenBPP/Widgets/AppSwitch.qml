@@ -3,12 +3,12 @@ import QtQuick.Controls
 import SixteenBPP 1.0
 
 /**
- * A reusable Switch with subtle dimensionality matching ModernButton.
+ * A reusable Switch with subtle dimensionality matching AppButton.
  */
 Switch {
     id: control
 
-    // Match ModernButton's subtle depth (Basic style's default switch is flat)
+    // Match AppButton's subtle depth (Basic style's default switch is flat)
     indicator: Rectangle {
         implicitWidth: 48
         implicitHeight: 26

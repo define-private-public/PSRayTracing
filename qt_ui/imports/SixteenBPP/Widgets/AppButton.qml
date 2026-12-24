@@ -3,7 +3,7 @@ import QtQuick.Controls
 import SixteenBPP 1.0
 
 /**
- * A reusable button with a modern rounded aesthetic and dimensional effects.
+ * A reusable app-styled button with rounded corners and subtle dimensionality.
  */
 Button {
     id: control
