@@ -28,6 +28,7 @@ QtObject {
   readonly property string use_recommended_value_fmt:   qsTr('Use Recommended\nValue: %1')
   readonly property string random_seed:                 qsTr('Random Seed')
   readonly property string deep_copy_per_thread:        qsTr('Deep Copy per Thread')
+  readonly property string undo_changes:                qsTr('Undo Changes')
   readonly property string reset_to_default:            qsTr('Reset To Default')
   readonly property string ok:                          qsTr('OK')
   readonly property string save_settings:               qsTr('Save Settings && Close')

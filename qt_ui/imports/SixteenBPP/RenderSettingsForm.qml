@@ -249,6 +249,17 @@ Item {
         Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
 
         ModernButton {
+          id: undo_changes_button
+          Layout.fillWidth: true
+          text: Messages.undo_changes
+          cornerRadius: 8
+          showElevation: false
+
+          // Reloads from g_settings; does not undo "Reset To Default" since reset persists immediately
+          onClicked: __p.load_render_settings_from_settings_store();
+        }
+
+        ModernButton {
           id: reset_to_default_button
           Layout.fillWidth: true
           text: Messages.reset_to_default
