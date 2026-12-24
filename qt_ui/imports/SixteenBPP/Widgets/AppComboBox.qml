@@ -43,10 +43,10 @@ ComboBox {
     }
 
     popup: Popup {
-        y: control.height + 1
+        y: control.height + UITheme.border_width
         width: control.width
-        implicitHeight: contentItem.implicitHeight > 250 ? 250 : contentItem.implicitHeight
-        padding: 1
+        implicitHeight: Math.min(contentItem.implicitHeight, UITheme.combo_box_popup_max_height)
+        padding: UITheme.border_width
 
         contentItem: ListView {
             clip: true
@@ -60,6 +60,7 @@ ComboBox {
         background: Rectangle {
             color: UITheme.secondary_background_color
             border.color: UITheme.divider_color
+            border.width: UITheme.border_width
             radius: UITheme.corner_radius_large
         }
     }

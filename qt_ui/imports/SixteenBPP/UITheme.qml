@@ -58,6 +58,7 @@ QtObject {
 
   // Borders, elevation, and opacities
   readonly property int  border_width:                         1
+  readonly property int  shadow_offset:                        1
   readonly property real button_elevation_opacity:             0.3
   readonly property real switch_knob_shadow_opacity:           0.2
   readonly property real controls_bar_opacity:                 0.95
@@ -69,10 +70,21 @@ QtObject {
   readonly property int pan_zoom_wheel_idle_ms:                500
   readonly property int switch_toggle_anim_ms:                 120
 
-  // Standard control sizing
+  // Standard control and chrome sizing
   readonly property int control_height:                        40
+  readonly property int button_min_width:                      100
   readonly property int primary_button_height:                 54
   readonly property int button_icon_size:                      24
+  readonly property int switch_width:                          48
+  readonly property int switch_height:                         26
+  readonly property int switch_knob_inset:                     2
+  readonly property int combo_box_popup_max_height:            250
+  readonly property int drawer_max_width:                      450
+  readonly property int drawer_header_height:                  64
+
+  // Shared spacing
+  readonly property int spacing_small:                         8
+  readonly property int divider_margin:                        5
 
   // Font sizes increased slightly for better visibility on high-DPI mobile devices
   // Especially on Android where users reported it feeling small.

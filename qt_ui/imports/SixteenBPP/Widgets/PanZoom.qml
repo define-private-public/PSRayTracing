@@ -116,7 +116,7 @@ Item {
     id: controls
     state: 'normal'
 
-    property real _spacing: 8
+    property real _spacing: UITheme.spacing_small
 
     visible: root.pan_zoom_enabled
 

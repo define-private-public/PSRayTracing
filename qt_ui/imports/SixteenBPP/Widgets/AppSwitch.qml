@@ -10,22 +10,25 @@ Switch {
 
     // Match AppButton's subtle depth (Basic style's default switch is flat)
     indicator: Rectangle {
-        implicitWidth: 48
-        implicitHeight: 26
+        implicitWidth: UITheme.switch_width
+        implicitHeight: UITheme.switch_height
         x: control.leftPadding
         y: parent.height / 2 - height / 2
         radius: height / 2
         color: control.checked ? UITheme.accent_color : UITheme.divider_color
         border.color: Qt.darker(color, UITheme.switch_track_border_shade_factor)
+        border.width: UITheme.border_width
 
         // Light-toned knob stays legible on both light and dark themes
         Rectangle {
-            x: 2 + control.visualPosition * (parent.width - width - 4)
+            readonly property int knobSize: parent.height - (2 * UITheme.switch_knob_inset)
+            x: UITheme.switch_knob_inset + control.visualPosition * (parent.width - width - (2 * UITheme.switch_knob_inset))
             anchors.verticalCenter: parent.verticalCenter
-            width: 22
-            height: 22
+            width: knobSize
+            height: knobSize
             radius: height / 2
             border.color: UITheme.switch_knob_border_color
+            border.width: UITheme.border_width
 
             // Subtle top-lit shading for tactile depth
             gradient: Gradient {
@@ -36,8 +39,8 @@ Switch {
             // Soft drop shadow to lift the knob off the track
             Rectangle {
                 anchors.fill: parent
-                anchors.topMargin: 1
-                anchors.bottomMargin: -1
+                anchors.topMargin: UITheme.shadow_offset
+                anchors.bottomMargin: -UITheme.shadow_offset
                 z: -1
                 radius: parent.radius
                 color: UITheme.black_color

@@ -19,7 +19,7 @@ Button {
 
     background: Rectangle {
         id: bg
-        implicitWidth: 100
+        implicitWidth: UITheme.button_min_width
         implicitHeight: UITheme.control_height
         readonly property color baseColor: !control.enabled ? UITheme.divider_color :
                                            (control.down ? UITheme.divider_color :
@@ -45,7 +45,7 @@ Button {
         // Dimensional elevation effect
         Rectangle {
             anchors.fill: parent
-            anchors.bottomMargin: -1
+            anchors.bottomMargin: -UITheme.shadow_offset
             z: -1
             color: UITheme.divider_color
             opacity: control.enabled ? UITheme.button_elevation_opacity : 0.0

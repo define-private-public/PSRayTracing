@@ -52,7 +52,7 @@ Item {
   Drawer {
     id: render_settings_popup
 
-    width: Math.min(parent.width * 0.9, 450)
+    width: Math.min(parent.width * 0.9, UITheme.drawer_max_width)
     height: root.height
 
     // Apply Material primary for background
@@ -65,7 +65,7 @@ Item {
         // Add a subtle border on the right edge to distinguish from the main view
         Rectangle {
             anchors.right: parent.right
-            width: 1
+            width: UITheme.border_width
             height: parent.height
             color: UITheme.divider_color
         }

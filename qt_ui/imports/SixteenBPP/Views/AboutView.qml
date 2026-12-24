@@ -118,7 +118,7 @@ Item {
     id: close_button
 
     text: Messages.close
-    width: 100
+    width: UITheme.button_min_width
     height: UITheme.control_height
 
     anchors.margins: UITheme.screen_padding

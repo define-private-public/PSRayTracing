@@ -63,7 +63,7 @@ Item {
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 64
+    height: UITheme.drawer_header_height
     color: UITheme.secondary_background_color
 
     // Title of the form
@@ -83,7 +83,7 @@ Item {
     Rectangle {
       anchors.bottom: parent.bottom
       width: parent.width
-      height: 1
+      height: UITheme.border_width
       color: UITheme.divider_color
     }
   }
@@ -127,7 +127,7 @@ Item {
 
         ColumnLayout {
           Layout.fillWidth: true
-          spacing: 8
+          spacing: UITheme.spacing_small
 
           // These are the two integer fields to specify resolution
           RowLayout {
@@ -180,7 +180,7 @@ Item {
           }
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
+        Rectangle { Layout.fillWidth: true; height: UITheme.border_width; color: UITheme.divider_color; Layout.topMargin: UITheme.divider_margin; Layout.bottomMargin: UITheme.divider_margin }
 
         Label { text: Messages.samples_per_pixel; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         IntegerOnlyTextField {
@@ -204,12 +204,12 @@ Item {
           Keys.onReturnPressed: Qt.inputMethod.hide();
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
+        Rectangle { Layout.fillWidth: true; height: UITheme.border_width; color: UITheme.divider_color; Layout.topMargin: UITheme.divider_margin; Layout.bottomMargin: UITheme.divider_margin }
 
         Label { text: Messages.number_of_threads; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         ColumnLayout {
           Layout.fillWidth: true
-          spacing: 8
+          spacing: UITheme.spacing_small
 
           IntegerOnlyTextField {
             id: num_threads_field
@@ -246,7 +246,7 @@ Item {
           }
         }
 
-        Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
+        Rectangle { Layout.fillWidth: true; height: UITheme.border_width; color: UITheme.divider_color; Layout.topMargin: UITheme.divider_margin; Layout.bottomMargin: UITheme.divider_margin }
 
         AppButton {
           id: undo_changes_button
