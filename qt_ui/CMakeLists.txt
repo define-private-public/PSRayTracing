@@ -143,6 +143,7 @@ elseif (ANDROID)
   set_property(TARGET PSRayTracing_QtUI APPEND PROPERTY QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}")
 
   set_target_properties(PSRayTracing_QtUI PROPERTIES
+    QT_ANDROID_PACKAGE_NAME "net.sixteenbpp.psraytracing"
     QT_ANDROID_MIN_SDK_VERSION "33"
   )
 endif()

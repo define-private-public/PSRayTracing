@@ -2,7 +2,8 @@ package net.sixteenbpp.psraytracing;
 
 import android.content.Context;
 import android.graphics.Point;
-import android.util.DisplayMetrics;
+import android.graphics.Rect;
+import android.view.WindowManager;
 
 
 public class AndroidUtils
@@ -15,11 +16,8 @@ public class AndroidUtils
      */
     public static Point get_device_resolution_in_pixels(Context context)
     {
-        // NOTE: This API is deprecated in android API 30 and above.
-        //       But I don't see any other way of getting the "real size" (easily) in the
-        //       new recommended API
-        Point dim = new Point();
-        context.getDisplay().getRealSize(dim);
-        return dim;
+        WindowManager wm = context.getSystemService(WindowManager.class);
+        Rect bounds = wm.getMaximumWindowMetrics().getBounds();
+        return new Point(bounds.width(), bounds.height());
     }
 }
