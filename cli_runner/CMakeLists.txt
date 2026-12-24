@@ -22,6 +22,7 @@ set(third_party_sources
 # Create the executable
 add_executable(PSRayTracing_CLIRunner ${sources} ${third_party_sources})
 target_include_directories(PSRayTracing_CLIRunner PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})    # Enable includes relative to the root
+target_include_directories(PSRayTracing_CLIRunner SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../third_party)    # Suppress warnings in vendored headers
 set_target_properties(PSRayTracing_CLIRunner PROPERTIES
   OUTPUT_NAME "PSRayTracing"
 )

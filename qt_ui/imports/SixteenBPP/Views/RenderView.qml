@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
+import SixteenBPP.Widgets 1.0
 
 // This is also the "main view" of the application.  It's where we can perform a render,
 // adjust settings, and go into other views from
@@ -48,36 +48,41 @@ Item {
     }
   }
 
-  // This popup start hidden off screen to transition in
+  // This drawer appears from the left as an overlay for a modern feel
   Drawer {
     id: render_settings_popup
 
-    readonly property real padding_amount: UITheme.screen_padding
-
-    width: parent.width
-    height: root.height - (2 * render_settings_popup.padding_amount)
+    width: Math.min(parent.width * 0.9, UITheme.drawer_max_width)
+    height: root.height
 
     // Apply Material primary for background
     background: Rectangle {
         color: UITheme.secondary_background_color
-        radius: 12
+        // Modern look: clean edge-to-edge look
+        radius: 0
         clip: true
+
+        // Add a subtle border on the right edge to distinguish from the main view
+        Rectangle {
+            anchors.right: parent.right
+            width: UITheme.border_width
+            height: parent.height
+            color: UITheme.divider_color
+        }
     }
 
     // We want this popup to be modal.
-    // The user must press the "OK" button (int the content item) to close it
     modal: true
     focus: true
-    interactive: false
-    closePolicy: Popup.NoAutoClose
-    edge: Qt.TopEdge
+    interactive: true
+    edge: Qt.LeftEdge
 
     // This is the actual form that shows up.  It has an "OK" button that prevents the user
     // from closing the popup until all input has been validated.
     contentItem: RenderSettingsForm {
       id: render_settings_form
 
-      anchors.centerIn: parent
+      anchors.fill: parent
 
       onOk_button_clicked: render_settings_popup.close();
       onAbout_button_clicked: render_settings_popup.close();
@@ -110,13 +115,13 @@ Item {
   function start_render() {
     // Setup the render job
     g_renderer.start_render(
-      render_settings_form.render_size,
+      render_settings_form._render_size,
       controls_bar.selected_scene_id,
-      render_settings_form.samples_per_pixel,
-      render_settings_form.max_depth,
-      render_settings_form.num_threads,
-      render_settings_form.seed_str,
-      render_settings_form.deep_copy_per_thread
+      render_settings_form._samples_per_pixel,
+      render_settings_form._max_depth,
+      render_settings_form._num_threads,
+      render_settings_form._seed_str,
+      render_settings_form._deep_copy_per_thread
     );
   }
 

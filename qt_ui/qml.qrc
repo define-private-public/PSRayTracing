@@ -15,6 +15,9 @@
     <file>imports/SixteenBPP/Views/RenderView.qml</file>
 
     <file>imports/SixteenBPP/Widgets/qmldir</file>
+    <file>imports/SixteenBPP/Widgets/AppButton.qml</file>
+    <file>imports/SixteenBPP/Widgets/AppComboBox.qml</file>
+    <file>imports/SixteenBPP/Widgets/AppSwitch.qml</file>
     <file>imports/SixteenBPP/Widgets/IntegerOnlyTextField.qml</file>
     <file>imports/SixteenBPP/Widgets/PanZoom.qml</file>
     <file>imports/SixteenBPP/Widgets/RenderDisplay.qml</file>

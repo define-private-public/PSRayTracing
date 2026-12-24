@@ -1,9 +1,9 @@
 module SixteenBPP
 
 # Constants
-singleton Messages Messages.qml
-singleton UITheme UITheme.qml
+singleton Messages 1.0 Messages.qml
+singleton UITheme 1.0 UITheme.qml
 
 # Controls/UI things
-ControlsBar ControlsBar.qml
-RenderSettingsForm RenderSettingsForm.qml
+ControlsBar 1.0 ControlsBar.qml
+RenderSettingsForm 1.0 RenderSettingsForm.qml

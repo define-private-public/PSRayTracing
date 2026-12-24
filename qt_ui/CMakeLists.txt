@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 
-project(PSRayTracing_QtUI VERSION 1.4)
+project(PSRayTracing_QtUI VERSION 1.5)
 
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -105,6 +105,16 @@ if (APPLE)
     XCODE_ATTRIBUTE_EXECUTABLE_NAME ${APPLE_EXE_NAME}                 # Makes it so that our app name shows up as "PSRayTracing", without the `_QtUI` at the nd
     XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon"      # Required to make sure our AppIcon works
   )
+
+  if (IOS)
+    # Let Xcode use its native Release archive paths so Product -> Archive bundles the .dSYM
+    set_target_properties(PSRayTracing_QtUI PROPERTIES
+      XCODE_ATTRIBUTE_CONFIGURATION_BUILD_DIR[variant=Release] "$(inherited)"
+      XCODE_ATTRIBUTE_DEBUG_INFORMATION_FORMAT[variant=Release] "dwarf-with-dsym"
+      XCODE_ATTRIBUTE_GCC_GENERATE_DEBUGGING_SYMBOLS[variant=Release] "YES"
+      XCODE_ATTRIBUTE_SKIP_INSTALL[variant=Release] "NO"
+    )
+  endif()
 elseif (ANDROID)
 
   # Because of Qt 6.2.2, we must publish single ABI builds.  Qt, in their official docs, recommends doing this:
@@ -133,6 +143,7 @@ elseif (ANDROID)
   set_property(TARGET PSRayTracing_QtUI APPEND PROPERTY QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}")
 
   set_target_properties(PSRayTracing_QtUI PROPERTIES
+    QT_ANDROID_PACKAGE_NAME "net.sixteenbpp.psraytracing"
     QT_ANDROID_MIN_SDK_VERSION "33"
   )
 endif()

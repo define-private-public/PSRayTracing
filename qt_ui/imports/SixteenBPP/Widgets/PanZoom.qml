@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import SixteenBPP
+import SixteenBPP 1.0
 
 /**
  * PanZoom is a control that's used to provide a way for the user to zoom in/out on
@@ -116,7 +116,7 @@ Item {
     id: controls
     state: 'normal'
 
-    property real _spacing: 8
+    property real _spacing: UITheme.spacing_small
 
     visible: root.pan_zoom_enabled
 
@@ -129,8 +129,8 @@ Item {
 
     color: UITheme.pan_zoom_controls_background_color
     border.color: UITheme.pan_zoom_controls_border_color
-    border.width: 1
-    radius: (controls._spacing / 2)
+    border.width: UITheme.border_width
+    radius: zoom_to_fit_button.cornerRadius
 
     ColumnLayout {
       id: controls_layout
@@ -139,7 +139,7 @@ Item {
       spacing: controls._spacing
 
       // When clicked, this will adjust the zoom to the "fit" ratio
-      Button {
+      AppButton {
         id: zoom_to_fit_button
 
         Layout.fillWidth: true
@@ -150,7 +150,7 @@ Item {
       }
 
       // When clicked, this should zoom the image to 100% (weather it fits or not)
-      Button {
+      AppButton {
         id: zoom_to_100_button
 
         Layout.fillWidth: true
@@ -158,6 +158,21 @@ Item {
         text: Messages.zoom_to_100
 
         onClicked: { root.set_zoom(1); }
+      }
+
+      // Exits the pan/zoom view back to the main view (same toggle as double-tapping)
+      AppButton {
+        id: exit_zoom_button
+
+        Layout.fillWidth: true
+
+        text: Messages.exit_zoom
+
+        onClicked: {
+          if (root.pan_zoom_enabled) {
+            root.double_tapped();
+          }
+        }
       }
     }
 
@@ -192,18 +207,16 @@ Item {
       State {
         name: 'normal'
         when: !controls._show_controls
-        PropertyChanges { target: controls;            opacity: 0.3; }
-        PropertyChanges { target: zoom_to_fit_button;  opacity: 0.0; }
-        PropertyChanges { target: zoom_to_100_button;  opacity: 0.0; }
+        PropertyChanges { target: controls;         opacity: UITheme.pan_zoom_controls_idle_opacity; }
+        PropertyChanges { target: controls_layout;  opacity: 0.0; }
       },
 
       // When the mouse is over, the controls widgets, it should be very visible
       State {
         name: 'show_controls'
         when: controls._show_controls
-        PropertyChanges { target: controls;            opacity: 0.8; }
-        PropertyChanges { target: zoom_to_fit_button;  opacity: 1.0; }
-        PropertyChanges { target: zoom_to_100_button;  opacity: 1.0; }
+        PropertyChanges { target: controls;         opacity: UITheme.pan_zoom_controls_active_opacity; }
+        PropertyChanges { target: controls_layout;  opacity: 1.0; }
       }
     ]
 
@@ -211,7 +224,7 @@ Item {
       PropertyAnimation {
         properties: 'opacity'
         easing.type: Easing.InOutQuad
-        duration: 100
+        duration: UITheme.pan_zoom_controls_fade_ms
       }
     }
   }
@@ -240,9 +253,15 @@ Item {
       property bool _pinching: false        ///< Flag for if we're pinching or not right now
 
       onPinchStarted: function(pinch) {
-        // Zoom only works if `pan_zoom_enabled=true`
-        if (!root.pan_zoom_enabled)
-          return;
+        // Launch into zoom mode when the user pinches on a completed render
+        if (!root.pan_zoom_enabled) {
+          var initial_zoom = root.zoom;
+          root.double_tapped();
+          if (!root.pan_zoom_enabled) {
+            return;
+          }
+          __p.zoom = initial_zoom;
+        }
 
         // Mark we're pinching
         pa._pinching = true;
@@ -287,7 +306,7 @@ Item {
         Timer {
           id: zooming_reset_timer
 
-          interval: 500   // 1/2th of a second
+          interval: UITheme.pan_zoom_wheel_idle_ms
           onTriggered: { mouse_wheel_handler._zooming = false; }
         }
 

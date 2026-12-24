@@ -12,6 +12,8 @@ int main(int argc, char *argv[])
     qmlRegisterType<PSRayTracingRenderer>("SixteenBPP", 1, 0, "PSRayTracingRenderer");
     qmlRegisterType<UIMathHelper>(        "SixteenBPP", 1, 0, "UIMathHelper");
     qmlRegisterType<Settings>(            "SixteenBPP", 1, 0, "Settings");
+    qmlRegisterSingletonType(QUrl("qrc:/imports/SixteenBPP/Messages.qml"), "SixteenBPP", 1, 0, "Messages");
+    qmlRegisterSingletonType(QUrl("qrc:/imports/SixteenBPP/UITheme.qml"),  "SixteenBPP", 1, 0, "UITheme");
 
 //    QLocale::setDefault(QLocale::Japanese);
 
@@ -45,7 +47,7 @@ int main(int argc, char *argv[])
         if (!obj && url == objUrl)
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
-    engine.addImportPath(":imports/");
+    engine.addImportPath("qrc:/imports/");
     engine.load(url);
 
     return app.exec();

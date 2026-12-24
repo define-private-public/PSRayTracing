@@ -26,7 +26,7 @@ public:
 
 private:
     Q_OBJECT
-    Q_PROPERTY(QStringList all_scene_ids READ available_scene_ids)
+    Q_PROPERTY(QStringList all_scene_ids READ available_scene_ids CONSTANT)
     Q_PROPERTY(qreal render_progress
         READ render_progress
         NOTIFY render_progress_changed
@@ -75,7 +75,6 @@ private:
     void _save_result_to_disk();                                ///< Saves the result of the render job to disk (if previous render was successful); Returns where it was saved to, empty if no render ready/
 
 signals:
-    void render_in_progress_changed();
     void render_progress_changed();
     void render_time_str_changed();
     void status_changed();

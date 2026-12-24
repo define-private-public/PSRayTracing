@@ -1,9 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
-import SixteenBPP
-import SixteenBPP.Widgets
+import SixteenBPP 1.0
+import SixteenBPP.Widgets 1.0
 
 
 // The "About Page" for the app.  We explain whaqt this is for and
@@ -114,10 +113,12 @@ Item {
 
   // Pressing this button should go back to the Render View
   // Note that this adjusts its location (via anchors) if the screen width is too small
-  Button {
+  AppButton {
     id: close_button
 
     text: Messages.close
+    width: UITheme.button_min_width
+    height: UITheme.control_height
 
     anchors.margins: UITheme.screen_padding
     anchors.rightMargin: (__p.place_close_button_bellow_scroller ? 0 : UITheme.screen_padding)

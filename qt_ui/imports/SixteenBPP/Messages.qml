@@ -6,7 +6,7 @@ import QtQuick
 // User facing strings
 QtObject {
   readonly property string _render_library_version:   'r9.8'
-  readonly property string _qt_ui_version:            '1.4'
+  readonly property string _qt_ui_version:            '1.5'
 
   // Render View
   readonly property string app_window_title:        qsTr('PSRayTracing (GUI Edition)')
@@ -28,9 +28,9 @@ QtObject {
   readonly property string use_recommended_value_fmt:   qsTr('Use Recommended\nValue: %1')
   readonly property string random_seed:                 qsTr('Random Seed')
   readonly property string deep_copy_per_thread:        qsTr('Deep Copy per Thread')
+  readonly property string undo_changes:                qsTr('Undo Changes')
   readonly property string reset_to_default:            qsTr('Reset To Default')
-  readonly property string ok:                          qsTr('OK')
-  readonly property string valid_input_please:          qsTr('Please give valid input for each field above.')
+  readonly property string save_settings:               qsTr('Save Settings && Close')
   readonly property string about_ps_raytracing:         qsTr('About PSRayTracing')
 
   // Render Display
@@ -41,6 +41,7 @@ QtObject {
   // PanZoom Control
   readonly property string zoom_to_fit:  qsTr('Zoom to Fit')
   readonly property string zoom_to_100:  qsTr('Zoom to 100%')
+  readonly property string exit_zoom:    qsTr('Exit Zoom')
 
   // About View
   readonly property string close:           qsTr('Close')
