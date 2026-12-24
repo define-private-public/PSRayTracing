@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 import SixteenBPP 1.0
 import SixteenBPP.Widgets 1.0
 

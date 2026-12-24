@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
-import QtQuick.Window
 import QtQuick.Layouts
 import SixteenBPP 1.0
 import SixteenBPP.Views 1.0
@@ -10,14 +8,8 @@ import SixteenBPP.Views 1.0
 Window {
   id: root
 
-  // Apply Material theme settings
-  Material.theme: UITheme.material_theme
-  Material.accent: UITheme.material_accent
-  Material.primary: UITheme.material_primary
-
-  // TODO reset after done with dev
-  minimumWidth: 350//640
-  minimumHeight: 200//480
+  minimumWidth: 640
+  minimumHeight: 480
   width: 960
   height: 540
   visible: true

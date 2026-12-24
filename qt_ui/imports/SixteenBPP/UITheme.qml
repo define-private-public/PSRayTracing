@@ -1,7 +1,6 @@
 pragma Singleton
 
 import QtQuick
-import QtQuick.Window
 
 
 // These are themeing constants that are used throughout the app.
@@ -27,16 +26,9 @@ QtObject {
   readonly property color accent_color: is_dark_mode ? '#4CAF50' : '#2E7D32'
   readonly property color divider_color: is_dark_mode ? '#333333' : '#E0E0E0'
 
-  // Material-specific theme constants (if using Material style)
-  readonly property int material_theme: is_dark_mode ? 1 /*Material.Dark*/ : 0 /*Material.Light*/
-  readonly property color material_accent: '#4CAF50'
-  readonly property color material_primary: is_dark_mode ? '#222222' : '#FFFFFF'
-
-  // Original colors kept for compatibility or specific uses
-  readonly property color white_color:                         '#FFFFFF'
+  // Original colors kept for specific uses
   readonly property color black_color:                         '#000000'
   readonly property color render_display_background_color:     is_dark_mode ? '#222222' : '#CCCCCC'
-  readonly property color scrollbar_color:                     is_dark_mode ? '#888888' : '#565656'
   readonly property color pan_zoom_controls_background_color:  is_dark_mode ? '#000000' : '#222222'
   readonly property color pan_zoom_controls_border_color:      is_dark_mode ? '#444444' : '#CCCCCC'
 
