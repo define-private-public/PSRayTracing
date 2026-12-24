@@ -240,7 +240,7 @@ Item {
         RowLayout {
           Layout.fillWidth: true
           Label { text: Messages.deep_copy_per_thread; color: UITheme.main_text_color; Layout.fillWidth: true }
-          Switch {
+          ModernSwitch {
             id: deep_copy_per_thread_field
             checked: true
           }

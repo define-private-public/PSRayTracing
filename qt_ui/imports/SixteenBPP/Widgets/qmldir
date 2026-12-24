@@ -3,5 +3,6 @@ module SixteenBPP.Widgets
 IntegerOnlyTextField 1.0 IntegerOnlyTextField.qml
 ModernButton 1.0 ModernButton.qml
 ModernComboBox 1.0 ModernComboBox.qml
+ModernSwitch 1.0 ModernSwitch.qml
 PanZoom 1.0 PanZoom.qml
 RenderDisplay 1.0 RenderDisplay.qml
