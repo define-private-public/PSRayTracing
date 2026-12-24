@@ -8,7 +8,7 @@ import SixteenBPP 1.0
 Button {
     id: control
 
-    property int cornerRadius: 6
+    property int cornerRadius: UITheme.corner_radius_default
     property bool showElevation: true
     property bool bold: false
 
@@ -20,7 +20,7 @@ Button {
     background: Rectangle {
         id: bg
         implicitWidth: 100
-        implicitHeight: 40
+        implicitHeight: UITheme.control_height
         readonly property color baseColor: !control.enabled ? UITheme.divider_color :
                                            (control.down ? UITheme.divider_color :
                                            (control.hovered ? UITheme.secondary_background_color : UITheme.main_background_color))
@@ -28,18 +28,18 @@ Button {
             GradientStop {
                 position: 0.0
                 color: !control.enabled ? bg.baseColor :
-                       (control.down ? Qt.darker(bg.baseColor, 1.06) :
-                       (UITheme.is_dark_mode ? Qt.tint(bg.baseColor, '#10FFFFFF') : bg.baseColor))
+                       (control.down ? Qt.darker(bg.baseColor, UITheme.button_gradient_shade_factor) :
+                       (UITheme.is_dark_mode ? Qt.tint(bg.baseColor, UITheme.button_dark_highlight_tint) : bg.baseColor))
             }
             GradientStop {
                 position: 1.0
                 color: !control.enabled ? bg.baseColor :
                        (control.down ? bg.baseColor :
-                       (UITheme.is_dark_mode ? bg.baseColor : Qt.darker(bg.baseColor, 1.06)))
+                       (UITheme.is_dark_mode ? bg.baseColor : Qt.darker(bg.baseColor, UITheme.button_gradient_shade_factor)))
             }
         }
         border.color: UITheme.divider_color
-        border.width: 1
+        border.width: UITheme.border_width
         radius: control.cornerRadius
 
         // Dimensional elevation effect
@@ -48,7 +48,7 @@ Button {
             anchors.bottomMargin: -1
             z: -1
             color: UITheme.divider_color
-            opacity: control.enabled ? 0.3 : 0.0
+            opacity: control.enabled ? UITheme.button_elevation_opacity : 0.0
             radius: control.cornerRadius
             visible: control.showElevation && !control.down
         }

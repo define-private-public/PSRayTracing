@@ -121,7 +121,7 @@ Item {
         Label {
           text: Messages.render_size
           color: UITheme.secondary_text_color
-          font.pixelSize: 12
+          font.pixelSize: UITheme.form_label_font_size_px
           font.bold: true
         }
 
@@ -182,7 +182,7 @@ Item {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
 
-        Label { text: Messages.samples_per_pixel; color: UITheme.secondary_text_color; font.pixelSize: 12; font.bold: true }
+        Label { text: Messages.samples_per_pixel; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         IntegerOnlyTextField {
           id: samples_per_pixel_field
           Layout.fillWidth: true
@@ -193,7 +193,7 @@ Item {
           Keys.onReturnPressed: Qt.inputMethod.hide();
         }
 
-        Label { text: Messages.max_ray_depth; color: UITheme.secondary_text_color; font.pixelSize: 12; font.bold: true }
+        Label { text: Messages.max_ray_depth; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         IntegerOnlyTextField {
           id: max_depth_field
           Layout.fillWidth: true
@@ -206,7 +206,7 @@ Item {
 
         Rectangle { Layout.fillWidth: true; height: 1; color: UITheme.divider_color; Layout.topMargin: 5; Layout.bottomMargin: 5 }
 
-        Label { text: Messages.number_of_threads; color: UITheme.secondary_text_color; font.pixelSize: 12; font.bold: true }
+        Label { text: Messages.number_of_threads; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         ColumnLayout {
           Layout.fillWidth: true
           spacing: 8
@@ -229,7 +229,7 @@ Item {
           }
         }
 
-        Label { text: Messages.random_seed; color: UITheme.secondary_text_color; font.pixelSize: 12; font.bold: true }
+        Label { text: Messages.random_seed; color: UITheme.secondary_text_color; font.pixelSize: UITheme.form_label_font_size_px; font.bold: true }
         TextField {
           id: seed_str_field
           Layout.fillWidth: true
@@ -252,7 +252,7 @@ Item {
           id: undo_changes_button
           Layout.fillWidth: true
           text: Messages.undo_changes
-          cornerRadius: 4
+          cornerRadius: UITheme.corner_radius_small
           showElevation: false
 
           // Reloads from g_settings; does not undo "Reset To Default" since reset persists immediately
@@ -263,7 +263,7 @@ Item {
           id: reset_to_default_button
           Layout.fillWidth: true
           text: Messages.reset_to_default
-          cornerRadius: 4
+          cornerRadius: UITheme.corner_radius_small
           showElevation: false // Match original flat-ish look for reset
 
           onClicked: {
@@ -306,11 +306,11 @@ Item {
     anchors.bottom: parent.bottom
     anchors.margins: __p.padding_amount_2x
 
-    height: 54
+    height: UITheme.primary_button_height
     text: Messages.save_settings
-    cornerRadius: 8
+    cornerRadius: UITheme.corner_radius_medium
     bold: true
-    font.pointSize: 14
+    font.pointSize: UITheme.primary_button_font_size_pt
 
     enabled: ok_button.is_input_valid
 

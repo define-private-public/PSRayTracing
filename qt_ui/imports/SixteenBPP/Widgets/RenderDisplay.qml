@@ -49,7 +49,7 @@ Rectangle {
 
         text: Messages.instructions
         horizontalAlignment: Text.AlignHCenter
-        font.pointSize: (Qt.platform.os === 'android' ? 18 : 14)
+        font.pointSize: UITheme.display_msg_font_size_pt
         color: UITheme.main_text_color
       }
     }

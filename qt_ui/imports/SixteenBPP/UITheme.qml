@@ -40,10 +40,47 @@ QtObject {
   readonly property color pan_zoom_controls_background_color:  is_dark_mode ? '#000000' : '#222222'
   readonly property color pan_zoom_controls_border_color:      is_dark_mode ? '#444444' : '#CCCCCC'
 
+  // Control shading, gradients, and switch knob colors
+  readonly property color button_dark_highlight_tint:          '#10FFFFFF'
+  readonly property real  button_gradient_shade_factor:        1.06
+  readonly property real  switch_track_border_shade_factor:    1.15
+  readonly property color switch_knob_top_color:               '#FFFFFF'
+  readonly property color switch_knob_bottom_color:            '#E2E2E2'
+  readonly property color switch_knob_pressed_top_color:       '#E8E8E8'
+  readonly property color switch_knob_pressed_bottom_color:    '#D4D4D4'
+  readonly property color switch_knob_border_color:            Qt.rgba(0, 0, 0, 0.15)
+
+  // Corner radii (shared scale across buttons, surfaces, and dropdowns)
+  readonly property int corner_radius_small:                   4
+  readonly property int corner_radius_default:                 6
+  readonly property int corner_radius_medium:                  8
+  readonly property int corner_radius_large:                   12
+
+  // Borders, elevation, and opacities
+  readonly property int  border_width:                         1
+  readonly property real button_elevation_opacity:             0.3
+  readonly property real switch_knob_shadow_opacity:           0.2
+  readonly property real controls_bar_opacity:                 0.95
+  readonly property real pan_zoom_controls_idle_opacity:       0.3
+  readonly property real pan_zoom_controls_active_opacity:     0.8
+
+  // Animation and timer durations (milliseconds)
+  readonly property int pan_zoom_controls_fade_ms:             100
+  readonly property int pan_zoom_wheel_idle_ms:                500
+  readonly property int switch_toggle_anim_ms:                 120
+
+  // Standard control sizing
+  readonly property int control_height:                        40
+  readonly property int primary_button_height:                 54
+  readonly property int button_icon_size:                      24
+
   // Font sizes increased slightly for better visibility on high-DPI mobile devices
   // Especially on Android where users reported it feeling small.
-  readonly property real title_font_size_pt: (Qt.platform.os === 'android' ? 22 : 18)
-  readonly property real about_font_size_pt: _about_font_size_base
+  readonly property real title_font_size_pt:                   (Qt.platform.os === 'android' ? 22 : 18)
+  readonly property real display_msg_font_size_pt:             (Qt.platform.os === 'android' ? 18 : 14)
+  readonly property real primary_button_font_size_pt:          14
+  readonly property int  form_label_font_size_px:              12
+  readonly property real about_font_size_pt:                   _about_font_size_base
 
   // Padding/Margins that can be adjusted for rounded corners
   readonly property real screen_padding: (Qt.platform.os === 'android' ? 16 : 10)

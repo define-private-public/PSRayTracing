@@ -46,17 +46,17 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: UITheme.secondary_background_color
-        radius: 8
-        opacity: 0.95
+        radius: UITheme.corner_radius_medium
+        opacity: UITheme.controls_bar_opacity
         border.color: UITheme.divider_color
-        border.width: 1
+        border.width: UITheme.border_width
         z: -1
     }
 
     // These are used for determinine the height for this layout
     //   It actually needs to bubble up to the main container (yes, I know this is a tad bit odd)
     readonly property real height_for_root: (state == 'normal_width') ? _normal_height : _small_width_height
-    readonly property real _normal_height: 40
+    readonly property real _normal_height: UITheme.control_height
     readonly property real _small_width_height: 2 * _normal_height
 
     // Settings button to change, well, the render settings
@@ -65,13 +65,13 @@ Item {
 
       anchors.left: parent.left
       anchors.bottom: parent.bottom
-      width: 40
-      height: 40
-      cornerRadius: 4
+      width: UITheme.control_height
+      height: UITheme.control_height
+      cornerRadius: UITheme.corner_radius_small
 
       icon.source: UITheme.settings_icon
-      icon.width:  24
-      icon.height: 24
+      icon.width:  UITheme.button_icon_size
+      icon.height: UITheme.button_icon_size
       icon.color: UITheme.main_text_color
 
       onClicked: root.open_render_settings_clicked()
@@ -143,12 +143,12 @@ Item {
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       width: 120
-      height: 40
+      height: UITheme.control_height
 
       text: (g_renderer.status == PSRayTracingRenderer.Status.InProgress) ? Messages.stop : Messages.render
       icon.source: (g_renderer.status == PSRayTracingRenderer.Status.InProgress) ? UITheme.stop_icon : UITheme.start_icon
-      icon.width:  24
-      icon.height: 24
+      icon.width:  UITheme.button_icon_size
+      icon.height: UITheme.button_icon_size
       icon.color: UITheme.main_text_color
       display: AbstractButton.TextBesideIcon
 

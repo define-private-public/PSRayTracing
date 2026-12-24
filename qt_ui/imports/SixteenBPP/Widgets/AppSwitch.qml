@@ -16,7 +16,7 @@ Switch {
         y: parent.height / 2 - height / 2
         radius: height / 2
         color: control.checked ? UITheme.accent_color : UITheme.divider_color
-        border.color: Qt.darker(color, 1.15)
+        border.color: Qt.darker(color, UITheme.switch_track_border_shade_factor)
 
         // Light-toned knob stays legible on both light and dark themes
         Rectangle {
@@ -24,13 +24,13 @@ Switch {
             anchors.verticalCenter: parent.verticalCenter
             width: 22
             height: 22
-            radius: 11
-            border.color: Qt.rgba(0, 0, 0, 0.15)
+            radius: height / 2
+            border.color: UITheme.switch_knob_border_color
 
             // Subtle top-lit shading for tactile depth
             gradient: Gradient {
-                GradientStop { position: 0.0; color: control.down ? '#E8E8E8' : '#FFFFFF' }
-                GradientStop { position: 1.0; color: control.down ? '#D4D4D4' : '#E2E2E2' }
+                GradientStop { position: 0.0; color: control.down ? UITheme.switch_knob_pressed_top_color : UITheme.switch_knob_top_color }
+                GradientStop { position: 1.0; color: control.down ? UITheme.switch_knob_pressed_bottom_color : UITheme.switch_knob_bottom_color }
             }
 
             // Soft drop shadow to lift the knob off the track
@@ -40,14 +40,14 @@ Switch {
                 anchors.bottomMargin: -1
                 z: -1
                 radius: parent.radius
-                color: '#000000'
-                opacity: 0.2
+                color: UITheme.black_color
+                opacity: UITheme.switch_knob_shadow_opacity
             }
 
             // Animate taps smoothly without adding lag to touch drags
             Behavior on x {
                 enabled: !control.down
-                NumberAnimation { duration: 120; easing.type: Easing.InOutQuad }
+                NumberAnimation { duration: UITheme.switch_toggle_anim_ms; easing.type: Easing.InOutQuad }
             }
         }
     }

@@ -35,11 +35,11 @@ ComboBox {
 
     background: Rectangle {
         implicitWidth: 120
-        implicitHeight: 40
+        implicitHeight: UITheme.control_height
         color: UITheme.main_background_color
         border.color: UITheme.divider_color
-        border.width: 1
-        radius: 12
+        border.width: UITheme.border_width
+        radius: UITheme.corner_radius_large
     }
 
     popup: Popup {
@@ -60,7 +60,7 @@ ComboBox {
         background: Rectangle {
             color: UITheme.secondary_background_color
             border.color: UITheme.divider_color
-            radius: 12
+            radius: UITheme.corner_radius_large
         }
     }
 }

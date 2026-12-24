@@ -119,7 +119,7 @@ Item {
 
     text: Messages.close
     width: 100
-    height: 40
+    height: UITheme.control_height
 
     anchors.margins: UITheme.screen_padding
     anchors.rightMargin: (__p.place_close_button_bellow_scroller ? 0 : UITheme.screen_padding)

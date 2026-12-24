@@ -129,7 +129,7 @@ Item {
 
     color: UITheme.pan_zoom_controls_background_color
     border.color: UITheme.pan_zoom_controls_border_color
-    border.width: 1
+    border.width: UITheme.border_width
     radius: zoom_to_fit_button.cornerRadius
 
     ColumnLayout {
@@ -206,7 +206,7 @@ Item {
       State {
         name: 'normal'
         when: !controls._show_controls
-        PropertyChanges { target: controls;         opacity: 0.3; }
+        PropertyChanges { target: controls;         opacity: UITheme.pan_zoom_controls_idle_opacity; }
         PropertyChanges { target: controls_layout;  opacity: 0.0; }
       },
 
@@ -214,7 +214,7 @@ Item {
       State {
         name: 'show_controls'
         when: controls._show_controls
-        PropertyChanges { target: controls;         opacity: 0.8; }
+        PropertyChanges { target: controls;         opacity: UITheme.pan_zoom_controls_active_opacity; }
         PropertyChanges { target: controls_layout;  opacity: 1.0; }
       }
     ]
@@ -223,7 +223,7 @@ Item {
       PropertyAnimation {
         properties: 'opacity'
         easing.type: Easing.InOutQuad
-        duration: 100
+        duration: UITheme.pan_zoom_controls_fade_ms
       }
     }
   }
@@ -299,7 +299,7 @@ Item {
         Timer {
           id: zooming_reset_timer
 
-          interval: 500   // 1/2th of a second
+          interval: UITheme.pan_zoom_wheel_idle_ms
           onTriggered: { mouse_wheel_handler._zooming = false; }
         }
 
