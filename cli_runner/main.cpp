@@ -4,8 +4,8 @@
 #include <thread>
 #include "Misc.hpp"
 #include "ProgressBar.hpp"
-#include "../third_party/cxxopts.hpp"
-#include "../third_party/stb_image_write.h"
+#include <cxxopts.hpp>
+#include <stb_image_write.h>
 #include "../render_library/render.hpp"
 
 using namespace std;
