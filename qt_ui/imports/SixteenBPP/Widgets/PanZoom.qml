@@ -130,7 +130,7 @@ Item {
     color: UITheme.pan_zoom_controls_background_color
     border.color: UITheme.pan_zoom_controls_border_color
     border.width: 1
-    radius: (controls._spacing / 2)
+    radius: zoom_to_fit_button.cornerRadius
 
     ColumnLayout {
       id: controls_layout
@@ -139,7 +139,7 @@ Item {
       spacing: controls._spacing
 
       // When clicked, this will adjust the zoom to the "fit" ratio
-      Button {
+      ModernButton {
         id: zoom_to_fit_button
 
         Layout.fillWidth: true
@@ -150,7 +150,7 @@ Item {
       }
 
       // When clicked, this should zoom the image to 100% (weather it fits or not)
-      Button {
+      ModernButton {
         id: zoom_to_100_button
 
         Layout.fillWidth: true
@@ -158,6 +158,20 @@ Item {
         text: Messages.zoom_to_100
 
         onClicked: { root.set_zoom(1); }
+      }
+
+      // Exits the pan/zoom view back to the main view (same toggle as double-tapping)
+      ModernButton {
+        id: exit_zoom_button
+
+        Layout.fillWidth: true
+
+        text: Messages.exit_zoom
+
+        onClicked: {
+          if (root.pan_zoom_enabled)
+            root.double_tapped();
+        }
       }
     }
 
@@ -192,18 +206,16 @@ Item {
       State {
         name: 'normal'
         when: !controls._show_controls
-        PropertyChanges { target: controls;            opacity: 0.3; }
-        PropertyChanges { target: zoom_to_fit_button;  opacity: 0.0; }
-        PropertyChanges { target: zoom_to_100_button;  opacity: 0.0; }
+        PropertyChanges { target: controls;         opacity: 0.3; }
+        PropertyChanges { target: controls_layout;  opacity: 0.0; }
       },
 
       // When the mouse is over, the controls widgets, it should be very visible
       State {
         name: 'show_controls'
         when: controls._show_controls
-        PropertyChanges { target: controls;            opacity: 0.8; }
-        PropertyChanges { target: zoom_to_fit_button;  opacity: 1.0; }
-        PropertyChanges { target: zoom_to_100_button;  opacity: 1.0; }
+        PropertyChanges { target: controls;         opacity: 0.8; }
+        PropertyChanges { target: controls_layout;  opacity: 1.0; }
       }
     ]
 

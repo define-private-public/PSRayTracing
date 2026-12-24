@@ -43,6 +43,7 @@ QtObject {
   // PanZoom Control
   readonly property string zoom_to_fit:  qsTr('Zoom to Fit')
   readonly property string zoom_to_100:  qsTr('Zoom to 100%')
+  readonly property string exit_zoom:    qsTr('Exit Zoom')
 
   // About View
   readonly property string close:           qsTr('Close')
