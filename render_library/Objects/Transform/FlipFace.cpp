@@ -9,7 +9,9 @@ shared_ptr<IHittable> FlipFace::deep_copy() const NOEXCEPT {
 
 bool FlipFace::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT {
     if (!m_obj->hit(rng, r, t_min, t_max, rec))
+    {
         return false;
+    }
 
     rec.front_face = !rec.front_face;
     return true;

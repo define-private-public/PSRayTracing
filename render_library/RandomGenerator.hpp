@@ -72,7 +72,9 @@ public:
         while (true) {
             const Vec3 p = get_vec3(-1, 1);
             if (p.length_squared() >= 1)
+            {
                 continue;
+            }
 
             return p;
         }
@@ -110,7 +112,9 @@ public:
         while (true) {
             const Vec3 p(get_real(-1, 1), get_real(-1, 1), 0);
             if (p.xy_length_squared() >= 1)
+            {
                 continue;
+            }
 
             return p;
         }
@@ -170,7 +174,9 @@ public:
 
         // Pick out the characters
         for (auto &s : str)
+        {
             s = m_RandomStringChars[static_cast<size_t>(get_int(0, max))];
+        }
 
         return str;
     }

@@ -57,7 +57,9 @@ Vec3 DiffuseLight::emitted(
     {
         // Book 3
         if (h_rec.front_face)
+        {
             emission = m_emit->value(u, v, p);
+        }
     }
 
     return emission;

@@ -107,7 +107,9 @@ public:
     inline void stop_and_try_join() NOEXCEPT {
         request_stop();
         if (m_thread.joinable())
+        {
             m_thread.join();
+        }
     }
 
 private:

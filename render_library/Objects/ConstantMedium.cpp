@@ -39,16 +39,22 @@ bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, 
     HitRecord rec1, rec2;
 
     if (!m_boundary->hit(rng, r, -Infinity, Infinity, rec1))
+    {
         return false;
+    }
 
     if (!m_boundary->hit(rng, r, rec1.t + static_cast<rreal>(0.0001), Infinity, rec2))
+    {
         return false;
+    }
 
     rec1.t = max(rec1.t, t_min);
     rec2.t = min(rec2.t, t_max);
 
     if (rec1.t >= rec2.t)
+    {
         return false;
+    }
 
     rec1.t = max(rec1.t, static_cast<rreal>(0));
 
@@ -57,7 +63,9 @@ bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, 
     const rreal hit_distance = m_neg_inv_intensity * log(rng.get_real());
 
     if (hit_distance > distance_inside_boundary)
+    {
         return false;
+    }
 
     rec.t = rec1.t + (hit_distance / ray_length);
     rec.p = r.at(rec.t);

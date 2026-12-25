@@ -86,7 +86,9 @@ bool RenderThread::retrive_result(Result &result) NOEXCEPT {
 
     // Nothing?
     if (m_result_queue.empty())
+    {
         return false;
+    }
 
     // Else, got something, grab it and place it
     result = m_result_queue.front();
@@ -104,7 +106,9 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
         m_r_ctx.scene = m_r_ctx.scene->deep_copy();
 
         if (m_r_ctx.lights)
+        {
             m_r_ctx.lights = m_r_ctx.lights->deep_copy();
+        }
     }
 
     Task task;
@@ -116,9 +120,13 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
 
             got_task = _get_next_task(task);
             if (got_task)
+            {
                 _store_result(task.scanline, _render_scanline(task));
+            }
             else
+            {
                 this_thread::sleep_for(chrono::milliseconds(10));   // Take a short nap
+            }
 
         } catch (...) {
             // No errors leave thread
@@ -149,7 +157,9 @@ bool RenderThread::_get_next_task(Task &task) NOEXCEPT {
 
     // Nothing?
     if (m_task_queue.empty())
+    {
         return false;
+    }
 
     // There's something, grab it and place it
     task = m_task_queue.front();
@@ -182,14 +192,18 @@ Vec3 ray_color(const RenderContext &r_ctx, RandomGenerator &rng, const Ray &r, c
 
     // If we've exceeded the ray bounce limit, no more light is gathered
     if (depth <= 0)
+    {
         return Vec3(0);
+    }
 
     HitRecord h_rec{};
 
     // Anything?
     const bool hit_something = r_ctx.scene->hit(rng, r, static_cast<rreal>(0.001), Infinity, h_rec);
     if (!hit_something)
+    {
         return r_ctx.background;
+    }
 
     // Hit something...
     ScatterRecord s_rec;
@@ -198,7 +212,9 @@ Vec3 ray_color(const RenderContext &r_ctx, RandomGenerator &rng, const Ray &r, c
 
     // If hit a an emmsive material (they don't scatter rays), then only emit that one's light
     if (!rays_scattered)
+    {
         return emitted;
+    }
 
     // Chose a render method (for a non-emissive material)
     if (r_method == RenderMethod::Books1And2)
@@ -208,7 +224,9 @@ Vec3 ray_color(const RenderContext &r_ctx, RandomGenerator &rng, const Ray &r, c
     else
     {
         if (s_rec.is_specular)
+        {
             return s_rec.attenuation * ray_color(r_ctx, rng, s_rec.ray, depth - 1);
+        }
 
         #ifdef USE_BOOK_PDF_MANAGEMENT
             const auto light_pdf = make_shared<HittablePDF>(r_ctx.lights, h_rec.p);
@@ -240,11 +258,15 @@ const IPDF *maybe_get_pdf_ptr(const PDFVariant &pdf) NOEXCEPT
 {
     auto *ptr = static_cast<const IPDF *>(get_if<CosinePDF>(&pdf));
     if (ptr)
+    {
         return ptr;
+    }
 
     ptr = static_cast<const IPDF *>(get_if<HittablePDF>(&pdf));
     if (ptr)
+    {
         return ptr;
+    }
 
     // This is the final option (will either return a Mixture PDF or nullptr)
     ptr = static_cast<const IPDF *>(get_if<MixturePDF>(&pdf));
@@ -307,11 +329,17 @@ ColorRGBA _pixel_color(const RenderContext &r_ctx, RandomGenerator &rng, const u
     //   Note that this is not found in books 1 & 2, but having this for all shouldn't cause any harm.
 #ifdef USE_BOOK_COMPUTE_PIXEL_COLOR
     if (pixel.r != pixel.r)
+    {
         pixel.r = 0;
+    }
     if (pixel.g != pixel.g)
+    {
         pixel.g = 0;
+    }
     if (pixel.b != pixel.b)
+    {
         pixel.b = 0;
+    }
 //    if (pixel.a != pixel.a)
 //        pixel.a = 0;
 #else

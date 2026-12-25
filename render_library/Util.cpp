@@ -62,10 +62,15 @@ rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT {
             t_offset.n_val |= ty_sign.n_val & sign_flip;
             return t_offset.f_val - ((n1 + n2 * z * z) * z);
         }
-    } else if (y > 0)
+    }
+    else if (y > 0)
+    {
         return HalfPi;
+    }
     else if (y < 0)
+    {
         return -HalfPi;
+    }
 
     return 0;
 }
@@ -273,7 +278,9 @@ rreal _sqrt_approx_private(const rreal x) NOEXCEPT {
 
     // Babylonian steps (more steps=more precision)
     for (int i = 0; i < 4; ++i)
+    {
         v.f_val = 0.5f * (v.f_val + f_x / v.f_val);
+    }
 
     return static_cast<rreal>(v.f_val);
 }

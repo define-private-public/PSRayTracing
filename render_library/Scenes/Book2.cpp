@@ -117,8 +117,11 @@ SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_
     if (use_bvh_node) {
         RandomGenerator bvhRNG(DefaultRNGSeed);
         sd.scene = make_shared<BVHNode_Implementation>(bvhRNG, world, 0, 1);
-    } else
+    }
+    else
+    {
         sd.scene = make_shared<HittableList>(world);
+    }
 
     return sd;
 }
@@ -168,7 +171,9 @@ SceneDescriptor perlin_sphere(const rreal aspect_ratio, const PerlinReal::Interp
     // There are kind of a few perlin noise scenes, this one uses the `PerlinReal` varaiant
     rreal noise_scale = 1;
     if (interp_type == PerlinReal::InterpolationType::TriLinearHermiteCubic)
+    {
         noise_scale = 4;                    // Noise was bumped up in scale later on
+    }
 
     RandomGenerator perlin_rng(DefaultRNGSeed);
 
@@ -215,7 +220,9 @@ SceneDescriptor simple_light(const rreal aspect_ratio, const bool overhead_spher
     world.add(make_shared<XYRect>(3, 5, 1, 3, -2, diff_light));
 
     if (overhead_sphere_light)
+    {
         world.add(make_shared<Sphere>(Vec3(0,  7, 0), 2, diff_light));
+    }
 
     SceneDescriptor sd{};   // Used default black screen
     sd.scene = make_shared<HittableList>(world);
@@ -277,9 +284,13 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
     world.add(make_shared<YZRect>(  0, 555,   0, 555, 555, green));     // Left
     world.add(make_shared<YZRect>(  0, 555,   0, 555,   0, red));       // Right
     if (config == CornellBoxConfiguration::TwoSmokeBoxes)                // Light
+    {
         world.add(make_shared<XZRect>(113, 443, 127, 432, 554, light));
+    }
     else
+    {
         world.add(make_shared<XZRect>(213, 343, 227, 332, 554, light));
+    }
     world.add(make_shared<XZRect>(  0, 555,   0, 555,   0, white));     // Floor
     world.add(make_shared<XZRect>(  0, 555,   0, 555, 555, white));     // Roof
     world.add(make_shared<XYRect>(  0, 555,   0, 555, 555, white));     // Back
@@ -409,7 +420,9 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
     const auto white = make_shared<Lambertian>(Vec3(static_cast<rreal>(0.73)));
     int ns = 1000;
     for (int j = 0; j < ns; j++)
+    {
         boxes2.add(make_shared<Sphere>(scene_rng.get_vec3(0, 165), 10, white));
+    }
 
     objects.add(make_shared<Translate>(
         make_shared<RotateY>(

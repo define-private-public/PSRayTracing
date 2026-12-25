@@ -71,7 +71,9 @@ bool RotateY::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const r
 
     // Hit check
     if (!m_obj->hit(rng, r_rotated, t_min, t_max, rec))
+    {
         return false;
+    }
 
     // Now need to rotate the hit record
     Vec3 p_prime(

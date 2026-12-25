@@ -18,7 +18,9 @@ Vec3 MixturePDF::generate(RandomGenerator &rng) const NOEXCEPT {
     const bool use_a = (rng.get_real() < 0.5);
 
     if (use_a)
+    {
         return m_a ? m_a->generate(rng) : Vec3(1, 0, 0);
+    }
 
     return m_b ? m_b->generate(rng) : Vec3(1, 0, 0);
 }

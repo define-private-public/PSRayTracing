@@ -31,7 +31,11 @@ Vec3 CheckerTexture::value(const rreal u, const rreal v, const Vec3 &p) const NO
                       * util::sin(y_frequency * p.y)
                       * util::sin(z_frequency * p.z);
     if (sines < 0)
+    {
         return m_odd->value(u, v, p);
+    }
     else
+    {
         return m_even->value(u, v, p);
+    }
 }

@@ -33,7 +33,9 @@ shared_ptr<ImageTexture> ImageTexture::load_from_file(const char *filename) {
     // Load image data
     uint8_t *tmp = stbi_load(filename, &width, &height, &num_channels, num_channels);
     if (!tmp)
+    {
         throw std::runtime_error("Error, couldn't load texture image from file");
+    }
 
     // Create texture
     auto texture = make_shared<ImageTexture>(tmp, width, height, num_channels);
@@ -52,7 +54,9 @@ shared_ptr<ImageTexture> ImageTexture::load_from_memory_buffer(const uint8_t *da
     // Load image data
     uint8_t *tmp = stbi_load_from_memory(data, data_length, &width, &height, &num_channels, num_channels);
     if (!tmp)
+    {
         throw std::runtime_error("Error, couldn't load texture image from memory buffer");
+    }
 
     // Create texture
     auto texture = make_shared<ImageTexture>(tmp, width, height, num_channels);

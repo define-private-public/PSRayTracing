@@ -51,7 +51,9 @@ int main(int argc, char *argv[]) {
     {
         cout << "Available Scenes:" << endl;
         for (const string &s_id: all_scene_ids())
+        {
             cout << "  " << s_id << endl;
+        }
         return 0;
     }
 
@@ -88,7 +90,9 @@ int main(int argc, char *argv[]) {
 
     // If we're in test mode, there's going to be no progress bar
     if (run_in_testing_mode)
+    {
         show_progress = false;
+    }
 
     // Print some info
     if (!run_in_testing_mode)
@@ -106,7 +110,9 @@ int main(int argc, char *argv[]) {
     // Progress bar
     ProgressBar prog_bar(100, 50, "Rendering:");
     if (show_progress)
+    {
         prog_bar.start();
+    }
 
     // Do the render!
     future<Render> render_task = do_render(job);
@@ -127,7 +133,9 @@ int main(int argc, char *argv[]) {
     while (progress < 1.0f);
 
     if (show_progress)
+    {
         prog_bar.done(cout);
+    }
 
     // Retrive the result of the render
     render_task.wait();

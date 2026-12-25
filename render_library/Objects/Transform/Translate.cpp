@@ -25,7 +25,9 @@ bool Translate::hit(
 ) const NOEXCEPT {
     const Ray moved_r(r.origin - m_offset, r.direction, r.time);
     if (!m_obj->hit(rng, moved_r, t_min, t_max, rec))
+    {
         return false;
+    }
 
     rec.p += m_offset;
     rec.set_face_normal(moved_r, rec.normal);
@@ -35,7 +37,9 @@ bool Translate::hit(
 
 bool Translate::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
     if (!m_obj->bounding_box(t0, t1, output_box))
+    {
         return false;
+    }
 
     output_box = AABB(
         output_box.min + m_offset,

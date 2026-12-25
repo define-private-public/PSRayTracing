@@ -20,7 +20,9 @@ inline rreal _rect_pdf(
     const bool did_hit = rect->hit(rng, Ray(origin, v), 0.001, Infinity, rec);
 
     if (!did_hit)
+    {
         return 0;
+    }
 
     const rreal area = (a1 - a0) * (b1 - b0);
     const rreal distance_squared = rec.t * rec.t * v.length_squared();
@@ -78,12 +80,16 @@ bool XYRect::hit(
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.z) / r.direction.z;
     if ((t < t_min) || (t > t_max))
+    {
         return false;
+    }
 
     const rreal x = r.origin.x + (t * r.direction.x);
     const rreal y = r.origin.y + (t * r.direction.y);
     if ((x < m_x0) || (x > m_x1) || (y < m_y0) || (y > m_y1))
+    {
         return false;
+    }
 
     rec.u = (x - m_x0) / (m_x1 - m_x0);
     rec.v = (y - m_y0) / (m_y1 - m_y0);
@@ -102,7 +108,9 @@ bool XYRect::hit(
     const Vec3 p = r.at(t);
 
     if (((t < t_min) || (t > t_max)) || ((x < m_x0) || (x > m_x1) || (y < m_y0) || (y > m_y1)))
+    {
         return false;
+    }
 
     rec.u = u;
     rec.v = v;
@@ -173,12 +181,16 @@ bool XZRect::hit(
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.y) / r.direction.y;
     if ((t < t_min) || (t > t_max))
+    {
         return false;
+    }
 
     const rreal x = r.origin.x + (t * r.direction.x);
     const rreal z = r.origin.z + (t * r.direction.z);
     if ((x < m_x0) || (x > m_x1) || (z < m_z0) || (z > m_z1))
+    {
         return false;
+    }
 
     rec.u = (x - m_x0) / (m_x1 - m_x0);
     rec.v = (z - m_z0) / (m_z1 - m_z0);
@@ -195,7 +207,9 @@ bool XZRect::hit(
     const Vec3 p = r.at(t);
 
     if (((t < t_min) || (t > t_max)) || ((x < m_x0) || (x > m_x1) || (z < m_z0) || (z > m_z1)))
+    {
         return false;
+    }
 
     rec.u = u;
     rec.v = v;
@@ -266,12 +280,16 @@ bool YZRect::hit(
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.x) / r.direction.x;
     if ((t < t_min) || (t > t_max))
+    {
         return false;
+    }
 
     const rreal y = r.origin.y + (t * r.direction.y);
     const rreal z = r.origin.z + (t * r.direction.z);
     if ((y < m_y0) || (y > m_y1) || (z < m_z0) || (z > m_z1))
+    {
         return false;
+    }
 
     rec.u = (y - m_y0) / (m_y1 - m_y0);
     rec.v = (z - m_z0) / (m_z1 - m_z0);
@@ -288,7 +306,9 @@ bool YZRect::hit(
     const Vec3 p = r.at(t);
 
     if (((t < t_min) || (t > t_max)) || ((y < m_y0) || (y > m_y1) || (z < m_z0) || (z > m_z1)))
+    {
         return false;
+    }
 
     rec.u = u;
     rec.v = v;

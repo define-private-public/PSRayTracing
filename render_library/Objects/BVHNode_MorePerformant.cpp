@@ -78,7 +78,9 @@ shared_ptr<IHittable> BVHNode_MorePerformant::deep_copy() const NOEXCEPT {
     // Need to clear out the list and then do a deep copy on all objects
     node->m_objects.clear();
     for (const auto &obj : m_objects)
+    {
         node->m_objects.emplace_back(obj->deep_copy());
+    }
 
     return node;
 }
@@ -117,7 +119,9 @@ bool BVHNode_MorePerformant::hit(
                 );
 
                 if (hit_object)
+                {
                     cur_t_max = rec.t;
+                }
             } else {
                 // Need to check the children next, pop on their indices
                 m_to_visit.emplace_back(node->child_a_index);
@@ -159,7 +163,9 @@ size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_Indexed
 
     // One object? Put the box (and the index) into the tree-list
     if (object_span == 1)
+    {
         return _Node::add_object_to_tree(this, boxes[start]);
+    }
 
     // Only two? Put make two object notes and stuff it into the tree-list
     if (object_span == 2) {

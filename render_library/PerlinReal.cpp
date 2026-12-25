@@ -15,7 +15,9 @@ PerlinReal::PerlinReal(RandomGenerator &rng, const InterpolationType interpMetho
     #ifdef USE_BOOK_PERLIN
         m_ranreal = new rreal[_PerlinRealPointCount];
         for (int i = 0; i < _PerlinRealPointCount; ++i)
+        {
             m_ranreal[i] = rng.get_real();
+        }
 
         m_perm_x = _perlin_generate_perm(rng);
         m_perm_y = _perlin_generate_perm(rng);
@@ -48,7 +50,9 @@ int *PerlinReal::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT {
     auto p = new int[_PerlinRealPointCount];
 
     for (int i = 0; i < _PerlinRealPointCount; i++)
+    {
         p[i] = i;
+    }
 
     _permute(rng, p, _PerlinRealPointCount);
 

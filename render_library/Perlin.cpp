@@ -9,7 +9,9 @@ Perlin::Perlin(RandomGenerator &rng) NOEXCEPT {
     #ifdef USE_BOOK_PERLIN
         m_ranvec = new Vec3[_PerlinPointCount];
         for (int i = 0; i < _PerlinPointCount; ++i)
+        {
             m_ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
+        }
 
         m_perm_x = _perlin_generate_perm(rng);
         m_perm_y = _perlin_generate_perm(rng);
@@ -42,7 +44,9 @@ int *Perlin::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT {
     auto p = new int[_PerlinPointCount];
 
     for (int i = 0; i < _PerlinPointCount; i++)
+    {
         p[i] = i;
+    }
 
     _permute(rng, p, _PerlinPointCount);
 

@@ -67,7 +67,9 @@ void ProgressBar::display(ostream &out)
 
     // First test that the output is different from the cache
     if (m_cache.compare(buffer) == 0)
+    {
         return;     // It's the same, nothing new to print
+    }
 
     // Different! cache  it and write out
     m_cache = buffer;
@@ -89,7 +91,9 @@ size_t ProgressBar::_get_line_width(const string &time_str) const
 {
     size_t prefix_width = 0;
     if (!m_prefix.empty())
+    {
         prefix_width = m_prefix.length() + 1;        // +1 for padding
+    }
 
     const size_t middle = static_cast<size_t>(
         1 +                 // left bracket

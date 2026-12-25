@@ -12,7 +12,9 @@ bool try_parse_size_string(const string &s, uint16_t &x, uint16_t &y)
         // Check if capital `X` was provided
         pivot = s.find('X');
         if (pivot == string::npos)
+        {
             return false;
+        }
     }
 
     // split

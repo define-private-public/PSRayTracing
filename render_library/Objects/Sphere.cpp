@@ -130,7 +130,9 @@ rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v)
     const bool did_hit = hit(rng, Ray(origin, v), 0.001, Infinity, rec);
 
     if (!did_hit)
+    {
         return 0;
+    }
 
     const rreal dist_sq = (m_center - origin).length_squared();
     const rreal cos_theta_max = util::sqrt(1.0 - (m_radius * m_radius / dist_sq));

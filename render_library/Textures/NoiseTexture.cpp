@@ -31,9 +31,13 @@ shared_ptr<ITexture> NoiseTexture::deep_copy() const NOEXCEPT {
     // TODO: if using the Book's perlin implementation, I think this would fail since there is no compiler
     //       implemented copy constructors, test it!
     if (m_noise)
+    {
         nt->m_noise = make_shared<Perlin>(*m_noise);
+    }
     if (m_noise_real)
+    {
         nt->m_noise_real = make_shared<PerlinReal>(*m_noise_real);
+    }
 
     return nt;
 }

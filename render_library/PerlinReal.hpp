@@ -68,9 +68,13 @@ public:
     inline rreal noise(const Vec3 &p) const NOEXCEPT {
         // Figure out which interpolation method should be used
         if (m_interp_method == InterpolationType::TriLinear)
+        {
             return _noise_trilinear_interp(p);
+        }
         else if (m_interp_method == InterpolationType::TriLinearHermiteCubic)
+        {
             return _noise_trilinear_interp_smooth(p);
+        }
 
         return _noise_no_interp(p);     // Default do no interpolation
     }

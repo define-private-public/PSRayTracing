@@ -46,7 +46,9 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
     // default Material of the left item should be white (else, a mirror)
     shared_ptr<IMaterial> left_mat = white;
     if ((config == CornellBoxConfiguration::TwoBoxesOneMirror) || (config == CornellBoxConfiguration::OneMirrorBoxOneGlassSphere))
+    {
         left_mat = aluminium;
+    }
 
     // Left item is always a box
     shared_ptr<IHittable> left_item = make_shared<Box>(Vec3(0), Vec3(165, 330, 165), left_mat);

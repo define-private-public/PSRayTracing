@@ -38,33 +38,45 @@ bool AABB::hit(const Ray &r, rreal tmin, rreal tmax) const NOEXCEPT {
     t0 = (min.x - r.origin.x) * inv_d;
     t1 = (max.x - r.origin.x) * inv_d;
     if (inv_d < 0)
+    {
         std::swap(t0, t1);
+    }
     tmin = (t0 > tmin) ? t0 : tmin;
     tmax = (t1 < tmax) ? t1 : tmax;
     if (tmax <= tmin)
+    {
         return false;
+    }
 
     // Y-axis
     inv_d = static_cast<rreal>(1) / r.direction.y;
     t0 = (min.y - r.origin.y) * inv_d;
     t1 = (max.y - r.origin.y) * inv_d;
     if (inv_d < 0)
+    {
         std::swap(t0, t1);
+    }
     tmin = (t0 > tmin) ? t0 : tmin;
     tmax = (t1 < tmax) ? t1 : tmax;
     if (tmax <= tmin)
+    {
         return false;
+    }
 
     // Z-axis
     inv_d = static_cast<rreal>(1) / r.direction.z;
     t0 = (min.z - r.origin.z) * inv_d;
     t1 = (max.z - r.origin.z) * inv_d;
     if (inv_d < 0)
+    {
         std::swap(t0, t1);
+    }
     tmin = (t0 > tmin) ? t0 : tmin;
     tmax = (t1 < tmax) ? t1 : tmax;
     if (tmax <= tmin)
+    {
         return false;
+    }
 
     return true;
 #else

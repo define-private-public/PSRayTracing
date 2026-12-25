@@ -66,7 +66,9 @@ bool Box::hit(
     // - More cache friendly
     // - SIMD/Vectorized instructions
     if (!m_aabb.hit(r, t_min, t_max))
+    {
         return false;
+    }
 
     // The `k` values that are used for `Rect` construction
     const rreal k[6] {
@@ -126,7 +128,9 @@ bool Box::hit(
     // First see if any of them hit
     const bool any_hit = did_hit[Back] || did_hit[Front] || did_hit[Top] || did_hit[Bottom] || did_hit[Left] || did_hit[Right];
     if (!any_hit)
+    {
         return false;
+    }
 
     // Create an array,  If that side was hit, use it's `t` if not, set that to Infinity.
     //   then we use `std::min()` to find the miniumum `t` (i.e. closest) value.

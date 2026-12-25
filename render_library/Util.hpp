@@ -15,9 +15,13 @@ namespace util {
     inline rreal clamp(const rreal x, const rreal lower, const rreal upper) NOEXCEPT {
         #ifdef USE_BOOK_CLAMP
             if (x < lower)
+            {
                 return lower;
+            }
             if (x > upper)
+            {
                 return upper;
+            }
 
             return x;
         #else

@@ -53,7 +53,9 @@ future<Render> do_render(const RenderJob &job)
 
     // If there's already a render in progress, don't let another one start
     if (g_render_in_progress.load())
+    {
         throw runtime_error("Render already in progress; cannot start a second one");
+    }
 
     // Reset some state
     g_progress.store(0);
