@@ -13,7 +13,8 @@ Camera::Camera(
     const rreal vfov, const rreal aspect_ratio,
     const rreal aperature,
     const rreal focus_dist
-) NOEXCEPT {
+) NOEXCEPT
+{
     const rreal theta = degrees_to_radians(vfov);
     const rreal h = std::tan(theta / 2);
     const rreal viewport_height = 2 * h;
@@ -31,11 +32,13 @@ Camera::Camera(
     m_lens_radius = aperature / 2;
 }
 
-shared_ptr<ICamera> Camera::deep_copy() const NOEXCEPT {
+shared_ptr<ICamera> Camera::deep_copy() const NOEXCEPT
+{
     return make_shared<Camera>(*this);
 }
 
-Ray Camera::get_ray(RandomGenerator &rng, const rreal s, const rreal t) const NOEXCEPT {
+Ray Camera::get_ray(RandomGenerator &rng, const rreal s, const rreal t) const NOEXCEPT
+{
     const Vec3 rd = m_lens_radius * rng.get_in_unit_disk();
     const Vec3 offset = (m_u * rd.x) + (m_v * rd.y);
 

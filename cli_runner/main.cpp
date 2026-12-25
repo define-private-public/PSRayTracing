@@ -13,7 +13,8 @@ namespace co = cxxopts;
 using namespace psrt;
 
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
     // Build the (machine specific) help message for number of threads`
     const int num_recommended_threads = num_concurrent_threads_supported();
     stringstream num_threads_msg;

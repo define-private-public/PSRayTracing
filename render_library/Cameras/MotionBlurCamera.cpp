@@ -18,11 +18,13 @@ MotionBlurCamera::MotionBlurCamera(
     m_time0(t0), m_time1(t1)
 { }
 
-std::shared_ptr<ICamera> MotionBlurCamera::deep_copy() const NOEXCEPT  {
+std::shared_ptr<ICamera> MotionBlurCamera::deep_copy() const NOEXCEPT
+{
     return std::make_shared<MotionBlurCamera>(*this);
 }
 
-Ray MotionBlurCamera::get_ray(RandomGenerator &rng, const rreal s, const rreal t) const NOEXCEPT {
+Ray MotionBlurCamera::get_ray(RandomGenerator &rng, const rreal s, const rreal t) const NOEXCEPT
+{
     const Vec3 rd = m_lens_radius * rng.get_in_unit_disk();
     const Vec3 offset = (m_u * rd.x) + (m_v * rd.y);
 

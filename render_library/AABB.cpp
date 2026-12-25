@@ -10,7 +10,8 @@ AABB::AABB(const Vec3 &a, const Vec3 &b) NOEXCEPT  :
     max(b)
 { }
 
-AABB AABB::surrounding(const AABB &box0, const AABB &box1) NOEXCEPT  {
+AABB AABB::surrounding(const AABB &box0, const AABB &box1) NOEXCEPT
+{
     const Vec3 small(
         std::min(box0.min.x, box1.min.x),
         std::min(box0.min.y, box1.min.y),
@@ -26,7 +27,8 @@ AABB AABB::surrounding(const AABB &box0, const AABB &box1) NOEXCEPT  {
     return AABB(small, big);
 }
 
-bool AABB::hit(const Ray &r, rreal tmin, rreal tmax) const NOEXCEPT {
+bool AABB::hit(const Ray &r, rreal tmin, rreal tmax) const NOEXCEPT
+{
 #ifdef USE_BOOK_AABB_HIT
     // Becuase of how I built my Vec3 object, I need to write out
     // each axis...

@@ -13,7 +13,8 @@ Dielectric::Dielectric(const rreal refractive_index) NOEXCEPT :
     _refractive_index(refractive_index)
 { }
 
-shared_ptr<IMaterial> Dielectric::deep_copy() const NOEXCEPT {
+shared_ptr<IMaterial> Dielectric::deep_copy() const NOEXCEPT
+{
     return make_shared<Dielectric>(*this);
 }
 
@@ -23,7 +24,8 @@ bool Dielectric::scatter(
     const HitRecord &h_rec,
     ScatterRecord &s_rec,
     const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     s_rec.attenuation = Vec3(1.0);
 
     if (method == RenderMethod::Book3)
@@ -43,7 +45,8 @@ bool Dielectric::scatter(
     const rreal sin_theta = util::sqrt(1 - (cos_theta * cos_theta));
 
 #ifdef USE_BOOK_DIELECTRIC_SCATTER
-    if ((etai_over_etat * sin_theta) > 1) {
+    if ((etai_over_etat * sin_theta) > 1)
+    {
         // Must reflect
         s_rec.ray = Ray(h_rec.p, unit_direction.reflect(h_rec.normal), r_in.time);
         return true;
@@ -51,7 +54,8 @@ bool Dielectric::scatter(
 
     // Check case for when at an angle a dielectric becomes mirrorlike
     const rreal reflect_probe = util::schlick(cos_theta, etai_over_etat);
-    if (rng.get_real() < reflect_probe) {
+    if (rng.get_real() < reflect_probe)
+    {
         s_rec.ray = Ray(h_rec.p, unit_direction.reflect(h_rec.normal), r_in.time);
         return true;
     }
@@ -84,7 +88,9 @@ rreal Dielectric::scattering_pdf(
     [[maybe_unused]] const HitRecord &h_rec,
     [[maybe_unused]] const Ray &scattered
 ) const NOEXCEPT
-    { return 0; }
+{
+    return 0;
+}
 
 Vec3 Dielectric::emitted(
     [[maybe_unused]] const Ray &r_in,
@@ -93,6 +99,7 @@ Vec3 Dielectric::emitted(
     [[maybe_unused]] const rreal v,
     [[maybe_unused]] const Vec3 &p,
     [[maybe_unused]] const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     return Vec3(0);
 }

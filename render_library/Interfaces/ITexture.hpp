@@ -3,7 +3,8 @@
 #include "Vec3.hpp"
 #include "Interfaces/IDeepCopyable.hpp"
 
-class ITexture : public IDeepCopyable<ITexture> {
+class ITexture : public IDeepCopyable<ITexture>
+{
 public:
     virtual ~ITexture() NOEXCEPT = default;
 

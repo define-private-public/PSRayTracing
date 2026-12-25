@@ -3,7 +3,8 @@
 #include "Interfaces/IHittable.hpp"
 
 
-class Sphere FINAL : public IHittable {
+class Sphere FINAL : public IHittable
+{
 private:
     // Data
     Vec3 m_center = Vec3();

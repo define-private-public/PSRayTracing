@@ -6,7 +6,8 @@
 class HittableList;
 
 
-class BVHNode FINAL : public IHittable {
+class BVHNode FINAL : public IHittable
+{
 private:
     // Data
     std::shared_ptr<IHittable> m_left = nullptr;
@@ -34,14 +35,16 @@ public:
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin,
         [[maybe_unused]] const Vec3 &v
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return 0;
     }
 
     Vec3 random(
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return Vec3(1, 0, 0);
     }
 };
@@ -49,14 +52,17 @@ public:
 // Box comparisons
 bool box_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b, const Vec3::Axis &axis);
 
-inline bool box_x_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b) {
+inline bool box_x_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b)
+{
     return box_compare(a, b, Vec3::Axis::X);
 }
 
-inline bool box_y_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b) {
+inline bool box_y_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b)
+{
     return box_compare(a, b, Vec3::Axis::Y);
 }
 
-inline bool box_z_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b) {
+inline bool box_z_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b)
+{
     return box_compare(a, b, Vec3::Axis::Z);
 }

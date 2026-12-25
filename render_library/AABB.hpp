@@ -7,7 +7,8 @@ class Ray;
 
 
 // An axis-aligned bounding box
-class AABB {
+class AABB
+{
 public:
     // Data
     Vec3 min;
@@ -20,7 +21,8 @@ public:
 
     bool hit(const Ray &r, rreal tmin, rreal tmax) const NOEXCEPT ;
 
-    std::string str() const {
+    std::string str() const
+    {
         return "AABB(min=" + min.str() +
                   ", max=" + max.str() + ")";
     }

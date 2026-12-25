@@ -4,7 +4,8 @@
 #include "Interfaces/IHittable.hpp"
 
 
-class HittablePDF FINAL : public IPDF {
+class HittablePDF FINAL : public IPDF
+{
 private:
     // Data
     Vec3 m_origin;

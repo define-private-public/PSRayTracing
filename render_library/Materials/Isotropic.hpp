@@ -5,7 +5,8 @@
 class ITexture;
 
 
-class Isotropic FINAL : public IMaterial {
+class Isotropic FINAL : public IMaterial
+{
 private:
     // Data
     std::shared_ptr<ITexture> m_albedo;

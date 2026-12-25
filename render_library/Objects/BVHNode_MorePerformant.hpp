@@ -21,19 +21,22 @@
  * It's a bit complicated, and I didn't want to clutter it together with the Book's BVHNode code, so I put
  * it in it's own class.
  */
-class BVHNode_MorePerformant FINAL : public IHittable {
+class BVHNode_MorePerformant FINAL : public IHittable
+{
 private:
     /*== Class Internal Stuff ==*/
 
     // This is a small data structure, that ties an AABB, with the index of a hittable object (in a list)
-    struct _IndexedAABB {
+    struct _IndexedAABB
+    {
         size_t object_index;    // Index of the object from `_objects`
         AABB box;               // AABB of the object
     };
 
     // Node in our logical tree
     // It simply stores boxes, and Ids
-    struct _Node {
+    struct _Node
+    {
         AABB box;                           // The surrounding AABB, used for hit detection
 
         // If we have child nodes, these should be their indices in the list of nodes
@@ -42,17 +45,20 @@ private:
         size_t child_b_index = std::numeric_limits<size_t>::max();
 
         // If both indices are the same, then we consider that this node's contained indices actually point to an object index
-        inline bool contains_object() const NOEXCEPT {
+        inline bool contains_object() const NOEXCEPT
+        {
             return (child_a_index == child_b_index);
         }
 
         // Small helper, which gets the index of the object ot hit, (i.e. draw)
-        size_t inline object_index() const NOEXCEPT {
+        size_t inline object_index() const NOEXCEPT
+        {
             return child_a_index;
         }
 
         // Similar helper to above
-        inline void set_object_index(const size_t index) NOEXCEPT {
+        inline void set_object_index(const size_t index) NOEXCEPT
+        {
             child_a_index = index;
             child_b_index = index;
         }
@@ -66,15 +72,18 @@ private:
      *
      * These compare the min point of two boxes, and sees if the first box's is less than the second.
      */
-    static inline bool _box_x_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT {
+    static inline bool _box_x_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT
+    {
         return (box_a.box.min.x < box_b.box.min.x);
     }
 
-    static inline bool _box_y_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT {
+    static inline bool _box_y_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT
+    {
         return (box_a.box.min.y < box_b.box.min.y);
     }
 
-    static inline bool _box_z_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT {
+    static inline bool _box_z_compare(const _IndexedAABB &box_a, const _IndexedAABB &box_b) NOEXCEPT
+    {
         return (box_a.box.min.z < box_b.box.min.z);
     }
     /*== Class Internal Stuff ==*/
@@ -100,14 +109,16 @@ public:
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin,
         [[maybe_unused]] const Vec3 &v
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return 0;
     }
 
     Vec3 random(
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return Vec3(1, 0, 0);
     }
 

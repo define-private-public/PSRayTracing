@@ -13,7 +13,8 @@ using namespace std;
 /**
  * Add a node, that contains a hittable object, to the BVH Tree
  */
-size_t BVHNode_MorePerformant::_Node::add_object_to_tree(BVHNode_MorePerformant *bvh_tree, const _IndexedAABB &iaabb) {
+size_t BVHNode_MorePerformant::_Node::add_object_to_tree(BVHNode_MorePerformant *bvh_tree, const _IndexedAABB &iaabb)
+{
     // We have a single object that needs to be put into a node
     _Node node;
     node.box = iaabb.box;
@@ -29,7 +30,8 @@ size_t BVHNode_MorePerformant::_Node::add_object_to_tree(BVHNode_MorePerformant 
 /**
  * Add a node, that contains nothing, to the BVH Tree.
  */
-size_t BVHNode_MorePerformant::_Node::add_empty_node_to_tree(BVHNode_MorePerformant *bvh_tree) {
+size_t BVHNode_MorePerformant::_Node::add_empty_node_to_tree(BVHNode_MorePerformant *bvh_tree)
+{
     // This node will be used to have children, so it's a "box node"
     _Node node;
 
@@ -51,7 +53,8 @@ BVHNode_MorePerformant::BVHNode_MorePerformant(RandomGenerator &rng, const Hitta
     vector<_IndexedAABB> all_boxes;
     all_boxes.reserve(num_objs);
 
-    for (size_t i = 0; i < num_objs; i++) {
+    for (size_t i = 0; i < num_objs; i++)
+    {
         // Create the AABB (with object index)
         _IndexedAABB iaabb;
         iaabb.object_index = i;
@@ -71,7 +74,8 @@ BVHNode_MorePerformant::BVHNode_MorePerformant(RandomGenerator &rng, const Hitta
     m_to_visit.reserve(m_tree.size());
 }
 
-shared_ptr<IHittable> BVHNode_MorePerformant::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> BVHNode_MorePerformant::deep_copy() const NOEXCEPT
+{
     // First use the copy constructor to copy some things automatically for us (e.g. the built BVH tree-list)
     auto node = make_shared<BVHNode_MorePerformant>(*this);
 
@@ -91,7 +95,8 @@ bool BVHNode_MorePerformant::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     bool hit_object = false;
     rreal cur_t_max = t_max;
 
@@ -100,15 +105,18 @@ bool BVHNode_MorePerformant::hit(
     m_to_visit.emplace_back(0);      // Pop on the root of the tree to first visit it.
 
     // Traverse the "tree-list"
-    while (m_to_visit.size() > 0) {
+    while (m_to_visit.size() > 0)
+    {
         // Pop of the last most
         const size_t n = m_to_visit.back();
         m_to_visit.pop_back();
         const _Node *node = &m_tree[n];
 
-        if (node->box.hit(r, t_min, cur_t_max)) {
+        if (node->box.hit(r, t_min, cur_t_max))
+        {
             // Does the node contain an object?
-            if (node->contains_object()) {
+            if (node->contains_object())
+            {
                 // Found an object to do a hit test
                 hit_object |= m_objects[node->object_index()]->hit(
                     rng,
@@ -122,7 +130,9 @@ bool BVHNode_MorePerformant::hit(
                 {
                     cur_t_max = rec.t;
                 }
-            } else {
+            }
+            else
+            {
                 // Need to check the children next, pop on their indices
                 m_to_visit.emplace_back(node->child_a_index);
                 m_to_visit.emplace_back(node->child_b_index);
@@ -137,7 +147,8 @@ bool BVHNode_MorePerformant::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = m_tree[0].box;
     return true;
 }
@@ -153,7 +164,8 @@ bool BVHNode_MorePerformant::bounding_box(
  *
  * If this confuses you, I'd suggest doing a run through of this code with about 4 or 5 `boxes`.
  */
-size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_IndexedAABB> boxes, const size_t start, const size_t end) {
+size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_IndexedAABB> boxes, const size_t start, const size_t end)
+{
     // Compare along a random axis
     const int compare_axis = rng.get_int(0, 2);
     auto comparator_func =  (compare_axis == 0) ? _box_x_compare :
@@ -168,7 +180,8 @@ size_t BVHNode_MorePerformant::_build_tree(RandomGenerator &rng, vector<_Indexed
     }
 
     // Only two? Put make two object notes and stuff it into the tree-list
-    if (object_span == 2) {
+    if (object_span == 2)
+    {
         // The Boxes
         const _IndexedAABB box_a = boxes[start];
         const _IndexedAABB box_b = boxes[start + 1];

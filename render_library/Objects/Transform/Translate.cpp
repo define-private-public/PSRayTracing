@@ -9,7 +9,8 @@ Translate::Translate(const shared_ptr<IHittable> &obj, const Vec3 &displacement)
     m_offset(displacement)
 { }
 
-std::shared_ptr<IHittable> Translate::deep_copy() const NOEXCEPT {
+std::shared_ptr<IHittable> Translate::deep_copy() const NOEXCEPT
+{
     auto trans = make_shared<Translate>(*this);
     trans->m_obj = m_obj->deep_copy();
 
@@ -22,7 +23,8 @@ bool Translate::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Ray moved_r(r.origin - m_offset, r.direction, r.time);
     if (!m_obj->hit(rng, moved_r, t_min, t_max, rec))
     {
@@ -35,7 +37,8 @@ bool Translate::hit(
     return true;
 }
 
-bool Translate::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
+bool Translate::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT
+{
     if (!m_obj->bounding_box(t0, t1, output_box))
     {
         return false;

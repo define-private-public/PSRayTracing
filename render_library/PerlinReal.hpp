@@ -14,9 +14,11 @@ constexpr int _PerlinRealPointCount = 256;
 //   while to use
 
 // A simple perlin noise generator, using our `rreal` type
-class PerlinReal {
+class PerlinReal
+{
 public:
-    enum class InterpolationType {
+    enum class InterpolationType
+    {
         None,
         TriLinear,
         TriLinearHermiteCubic
@@ -56,16 +58,19 @@ private:
     rreal _noise_no_interp(const Vec3 &p) const NOEXCEPT;
     rreal _noise_trilinear_interp(const Vec3 &p, const bool hermitian_smoothing) const NOEXCEPT;
 
-    inline rreal _noise_trilinear_interp(const Vec3 &p) const NOEXCEPT {
+    inline rreal _noise_trilinear_interp(const Vec3 &p) const NOEXCEPT
+    {
         return _noise_trilinear_interp(p, false);
     }
 
-    inline rreal _noise_trilinear_interp_smooth(const Vec3 &p) const NOEXCEPT {
+    inline rreal _noise_trilinear_interp_smooth(const Vec3 &p) const NOEXCEPT
+    {
         return _noise_trilinear_interp(p, true);
     }
 
 public:
-    inline rreal noise(const Vec3 &p) const NOEXCEPT {
+    inline rreal noise(const Vec3 &p) const NOEXCEPT
+    {
         // Figure out which interpolation method should be used
         if (m_interp_method == InterpolationType::TriLinear)
         {

@@ -12,7 +12,8 @@ Metal::Metal(const Vec3 &albedo, const rreal fuzz) NOEXCEPT :
     _fuzz(std::min(fuzz, static_cast<rreal>(1)))
 { }
 
-shared_ptr<IMaterial> Metal::deep_copy() const NOEXCEPT {
+shared_ptr<IMaterial> Metal::deep_copy() const NOEXCEPT
+{
     return make_shared<Metal>(*this);
 }
 
@@ -22,7 +23,8 @@ bool Metal::scatter(
     const HitRecord &h_rec,
     ScatterRecord &s_rec,
     const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Vec3 reflected = r_in.direction.unit_vector().reflect(h_rec.normal);
     s_rec.ray = Ray(h_rec.p, reflected + (_fuzz * rng.get_in_unit_sphere()), r_in.time);
     s_rec.attenuation = _albedo;
@@ -54,7 +56,9 @@ rreal Metal::scattering_pdf(
     [[maybe_unused]] const HitRecord &h_rec,
     [[maybe_unused]] const Ray &scattered
 ) const NOEXCEPT
-    { return 0; }
+{
+    return 0;
+}
 
 Vec3 Metal::emitted(
     [[maybe_unused]] const Ray &r_in,
@@ -63,6 +67,7 @@ Vec3 Metal::emitted(
     [[maybe_unused]] const rreal v,
     [[maybe_unused]] const Vec3 &p,
     [[maybe_unused]] const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     return Vec3(0);
 }

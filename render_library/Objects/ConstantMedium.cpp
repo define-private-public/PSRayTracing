@@ -27,7 +27,8 @@ ConstantMedium::ConstantMedium(
     m_neg_inv_intensity(static_cast<rreal>(-1) / density)
 { }
 
-std::shared_ptr<IHittable> ConstantMedium::deep_copy() const NOEXCEPT {
+std::shared_ptr<IHittable> ConstantMedium::deep_copy() const NOEXCEPT
+{
     auto cm = make_shared<ConstantMedium>(*this);
     cm->m_boundary = m_boundary->deep_copy();
     cm->m_phase_function = m_phase_function->deep_copy();
@@ -35,7 +36,8 @@ std::shared_ptr<IHittable> ConstantMedium::deep_copy() const NOEXCEPT {
     return cm;
 }
 
-bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT {
+bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT
+{
     HitRecord rec1, rec2;
 
     if (!m_boundary->hit(rng, r, -Infinity, Infinity, rec1))
@@ -77,6 +79,7 @@ bool ConstantMedium::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, 
     return true;
 }
 
-bool ConstantMedium::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
+bool ConstantMedium::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT
+{
     return m_boundary->bounding_box(t0, t1, output_box);
 }

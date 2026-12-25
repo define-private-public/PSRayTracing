@@ -26,7 +26,8 @@ ImageTexture::ImageTexture(const uint8_t *image_data, const int width, const int
 //       best to leave them like that for simplicty's scake
 
 
-shared_ptr<ImageTexture> ImageTexture::load_from_file(const char *filename) {
+shared_ptr<ImageTexture> ImageTexture::load_from_file(const char *filename)
+{
     int num_channels = BytesPerPixel;
     int width, height;
 
@@ -47,7 +48,8 @@ shared_ptr<ImageTexture> ImageTexture::load_from_file(const char *filename) {
 }
 
 
-shared_ptr<ImageTexture> ImageTexture::load_from_memory_buffer(const uint8_t *data, const int data_length) {
+shared_ptr<ImageTexture> ImageTexture::load_from_memory_buffer(const uint8_t *data, const int data_length)
+{
     int num_channels = BytesPerPixel;
     int width, height;
 
@@ -68,7 +70,8 @@ shared_ptr<ImageTexture> ImageTexture::load_from_memory_buffer(const uint8_t *da
 }
 
 
-shared_ptr<ITexture> ImageTexture::deep_copy() const NOEXCEPT {
+shared_ptr<ITexture> ImageTexture::deep_copy() const NOEXCEPT
+{
     return make_shared<ImageTexture>(*this);
 }
 
@@ -76,7 +79,8 @@ Vec3 ImageTexture::value(
     const rreal u,
     const rreal v,
     [[maybe_unused]] const Vec3 &p
-) const NOEXCEPT {
+) const NOEXCEPT
+{
 
     // Clamp input texture coordinates to [0,1] x [1,0]
     const rreal u2 = util::clamp(u, 0, 1);

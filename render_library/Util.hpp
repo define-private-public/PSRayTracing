@@ -7,12 +7,15 @@
 
 
 // A small set of utility functions
-namespace util {
-    inline rreal degrees_to_radians(const rreal degrees) NOEXCEPT {
+namespace util
+{
+    inline rreal degrees_to_radians(const rreal degrees) NOEXCEPT
+    {
         return degrees * Pi / static_cast<rreal>(180);
     }
 
-    inline rreal clamp(const rreal x, const rreal lower, const rreal upper) NOEXCEPT {
+    inline rreal clamp(const rreal x, const rreal lower, const rreal upper) NOEXCEPT
+    {
         #ifdef USE_BOOK_CLAMP
             if (x < lower)
             {
@@ -34,7 +37,8 @@ namespace util {
 
     // Note, this is actually an approximation by Christophine Schlick for determine when a material
     // becomes mirrorlike at an angle
-    inline rreal schlick(const rreal cosine, const rreal refractive_index) NOEXCEPT {
+    inline rreal schlick(const rreal cosine, const rreal refractive_index) NOEXCEPT
+    {
         #ifdef USE_BOOK_SCHLICK
             rreal r0 = (1 - refractive_index) / (1 + refractive_index);
             r0 = r0 * r0;
@@ -58,7 +62,8 @@ namespace util {
         rreal _cos_approx_private(rreal x) NOEXCEPT;
     #endif
 
-    inline rreal cos(const rreal x) NOEXCEPT {
+    inline rreal cos(const rreal x) NOEXCEPT
+    {
         #ifdef USE_BOOK_SIN_COS
             return std::cos(x);
         #else
@@ -66,7 +71,8 @@ namespace util {
         #endif
     }
 
-    inline rreal sin(const rreal x) NOEXCEPT {
+    inline rreal sin(const rreal x) NOEXCEPT
+    {
         #ifdef USE_BOOK_SIN_COS
             return std::sin(x);
         #else
@@ -80,7 +86,8 @@ namespace util {
         rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT;
     #endif
 
-    inline rreal atan2(const rreal y, const rreal x) NOEXCEPT {
+    inline rreal atan2(const rreal y, const rreal x) NOEXCEPT
+    {
         #ifdef USE_BOOK_ATAN2
             return std::atan2(y, x);
         #else
@@ -94,7 +101,8 @@ namespace util {
         rreal _asin_approx_private(const rreal x) NOEXCEPT;
     #endif
 
-    inline rreal asin(const rreal x) NOEXCEPT {
+    inline rreal asin(const rreal x) NOEXCEPT
+    {
         #ifdef USE_BOOK_ASIN
             return std::asin(x);
         #else
@@ -107,7 +115,8 @@ namespace util {
         rreal _sqrt_approx_private(const rreal x) NOEXCEPT;
     #endif
 
-    inline rreal sqrt(const rreal x) NOEXCEPT {
+    inline rreal sqrt(const rreal x) NOEXCEPT
+    {
         #ifdef USE_BOOK_SQRT
             return std::sqrt(x);
         #else

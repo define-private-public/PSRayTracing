@@ -5,7 +5,8 @@
 #include <memory>
 
 
-class DiffuseLight FINAL : public IMaterial {
+class DiffuseLight FINAL : public IMaterial
+{
 private:
     // Data
     std::shared_ptr<ITexture> m_emit;

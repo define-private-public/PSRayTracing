@@ -15,7 +15,8 @@ inline rreal _rect_pdf(
     const Vec3 &v,
     const rreal a0, const rreal a1,
     const rreal b0, const rreal b1
-) NOEXCEPT {
+) NOEXCEPT
+{
     HitRecord rec;
     const bool did_hit = rect->hit(rng, Ray(origin, v), 0.001, Infinity, rec);
 
@@ -38,7 +39,8 @@ inline Vec3 _rect_random(
     const rreal a0, const rreal a1,
     const rreal b0, const rreal b1,
     const rreal k
-) NOEXCEPT {
+) NOEXCEPT
+{
     const Vec3 random_point(rng.get_real(a0, a1), k, rng.get_real(b0, b1));
     return random_point - origin;
 }
@@ -63,7 +65,8 @@ XYRect::XYRect(
     m_mat_ptr(mat)
 { }
 
-shared_ptr<IHittable> XYRect::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> XYRect::deep_copy() const NOEXCEPT
+{
     auto r = make_shared<XYRect>(*this);
     r->m_mat_ptr = m_mat_ptr->deep_copy();
 
@@ -76,7 +79,8 @@ bool XYRect::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.z) / r.direction.z;
     if ((t < t_min) || (t > t_max))
@@ -128,7 +132,8 @@ bool XYRect::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = AABB(
         Vec3(m_x0, m_y0, m_k - ThinPadding),
         Vec3(m_x1, m_y1, m_k + ThinPadding)
@@ -136,11 +141,13 @@ bool XYRect::bounding_box(
     return true;
 }
 
-rreal XYRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT {
+rreal XYRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT
+{
     return _rect_pdf(this, rng, origin, v, m_x0, m_x1, m_y0, m_y1);
 }
 
-Vec3 XYRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT {
+Vec3 XYRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
+{
     return _rect_random(rng, origin, m_x0, m_x1, m_y0, m_y1, m_k);
 }
 
@@ -164,7 +171,8 @@ XZRect::XZRect(
     m_mat_ptr(mat)
 { }
 
-shared_ptr<IHittable> XZRect::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> XZRect::deep_copy() const NOEXCEPT
+{
     auto r = make_shared<XZRect>(*this);
     r->m_mat_ptr = m_mat_ptr->deep_copy();
 
@@ -177,7 +185,8 @@ bool XZRect::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.y) / r.direction.y;
     if ((t < t_min) || (t > t_max))
@@ -227,7 +236,8 @@ bool XZRect::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = AABB(
         Vec3(m_x0, m_k - ThinPadding, m_z0),
         Vec3(m_x1, m_k + ThinPadding, m_z1)
@@ -235,11 +245,13 @@ bool XZRect::bounding_box(
     return true;
 }
 
-rreal XZRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT {
+rreal XZRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT
+{
     return _rect_pdf(this, rng, origin, v, m_x0, m_x1, m_z0, m_z1);
 }
 
-Vec3 XZRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT {
+Vec3 XZRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
+{
     return _rect_random(rng, origin, m_x0, m_x1, m_z0, m_z1, m_k);
 }
 
@@ -263,7 +275,8 @@ YZRect::YZRect(
     m_mat_ptr(mat)
 { }
 
-shared_ptr<IHittable> YZRect::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> YZRect::deep_copy() const NOEXCEPT
+{
     auto r = make_shared<YZRect>(*this);
     r->m_mat_ptr = m_mat_ptr->deep_copy();
 
@@ -276,7 +289,8 @@ bool YZRect::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
 #ifdef USE_BOOK_RECT_HIT
     const rreal t = (m_k - r.origin.x) / r.direction.x;
     if ((t < t_min) || (t > t_max))
@@ -326,7 +340,8 @@ bool YZRect::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = AABB(
         Vec3(m_k - ThinPadding, m_y0, m_z0),
         Vec3(m_k + ThinPadding, m_y1, m_z1)
@@ -334,10 +349,12 @@ bool YZRect::bounding_box(
     return true;
 }
 
-rreal YZRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT {
+rreal YZRect::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT
+{
     return _rect_pdf(this, rng, origin, v, m_y0, m_y1, m_z0, m_z1);
 }
 
-Vec3 YZRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT {
+Vec3 YZRect::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
+{
     return _rect_random(rng, origin, m_y0, m_y1, m_z0, m_z1, m_k);
 }

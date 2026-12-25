@@ -6,7 +6,8 @@
 #include "Interfaces/IHittable.hpp"
 
 
-class HittableList FINAL : public IHittable {
+class HittableList FINAL : public IHittable
+{
 public:
     // Data
     std::vector<std::shared_ptr<IHittable>> _objects;

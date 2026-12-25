@@ -9,7 +9,8 @@ using namespace std;
 
 
 // Get the UV coordinates of a point on a sphere
-inline void sphere_get_uv(const Vec3 &p, rreal &u, rreal &v) NOEXCEPT {
+inline void sphere_get_uv(const Vec3 &p, rreal &u, rreal &v) NOEXCEPT
+{
     const rreal phi = util::atan2(p.z, p.x);
     const rreal theta = util::asin(p.y);
 
@@ -24,7 +25,8 @@ Sphere::Sphere(const Vec3 &cen, const rreal r, const shared_ptr<IMaterial> &mat)
     m_mat_ptr(mat)
 { }
 
-shared_ptr<IHittable> Sphere::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> Sphere::deep_copy() const NOEXCEPT
+{
     auto s = make_shared<Sphere>(*this);
     s->m_mat_ptr = m_mat_ptr->deep_copy();
 
@@ -37,7 +39,8 @@ bool Sphere::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Vec3 oc = r.origin - m_center;
     const Vec3 ray_dir = r.direction;
     const rreal a = ray_dir.length_squared();
@@ -46,11 +49,13 @@ bool Sphere::hit(
     const rreal discriminant = (half_b * half_b) - (a * c);
 
 #ifdef USE_BOOK_SPHERE_HIT
-    if (discriminant > 0) {
+    if (discriminant > 0)
+    {
         const rreal root = util::sqrt(discriminant);
 
         rreal temp = (-half_b - root) / a;
-        if ((temp < t_max) && (temp > t_min)) {
+        if ((temp < t_max) && (temp > t_min))
+        {
             rec.t = temp;
             rec.p = r.at(rec.t);
             const Vec3 outward_normal = (rec.p - m_center) / m_radius;
@@ -61,7 +66,8 @@ bool Sphere::hit(
         }
 
         temp = (-half_b + root) / a;
-        if ((temp < t_max) && (temp > t_min)) {
+        if ((temp < t_max) && (temp > t_min))
+        {
             rec.t = temp;
             rec.p = r.at(rec.t);
             const Vec3 outward_normal = (rec.p - m_center) / m_radius;
@@ -79,14 +85,16 @@ bool Sphere::hit(
 
     // This one has a slight advantage over the book code since it's able to be
     // vectorized by the compiler,
-    if (discriminant > 0) {
+    if (discriminant > 0)
+    {
         const rreal root = util::sqrt(discriminant);
         const rreal temp1 = (-half_b - root) / a;
         const rreal temp2 = (-half_b + root) / a;
         const bool hit1 = (temp1 < t_max) && (temp1 > t_min);
         const bool hit2 = (temp2 < t_max) && (temp2 > t_min);
 
-        if (hit1) {
+        if (hit1)
+        {
             const Vec3 p1 = r.at(temp1);
             const Vec3 on1 = (p1 - m_center) / m_radius;      // on = outward normal
             sphere_get_uv(on1, rec.u, rec.v);
@@ -98,7 +106,8 @@ bool Sphere::hit(
             return true;
         }
 
-        if (hit2) {
+        if (hit2)
+        {
             const Vec3 p2 = r.at(temp2);
             const Vec3 on2 = (p2 - m_center) / m_radius;
             sphere_get_uv(on2, rec.u, rec.v);
@@ -119,13 +128,15 @@ bool Sphere::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Vec3 r(abs(m_radius));
     output_box = AABB(m_center - r, m_center + r);
     return true;
 }
 
-rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT {
+rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v) const NOEXCEPT
+{
     HitRecord rec;
     const bool did_hit = hit(rng, Ray(origin, v), 0.001, Infinity, rec);
 
@@ -141,7 +152,8 @@ rreal Sphere::pdf_value(RandomGenerator &rng, const Vec3 &origin, const Vec3 &v)
     return 1.0 / solid_angle;
 }
 
-Vec3 Sphere::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT {
+Vec3 Sphere::random(RandomGenerator &rng, const Vec3 &origin) const NOEXCEPT
+{
     ONB uvw;
     const Vec3 direction = m_center - origin;
     const rreal dist_sq = direction.length_squared();

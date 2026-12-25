@@ -15,9 +15,12 @@ RotateY::RotateY(const shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT :
     Vec3 lower(Infinity);
     Vec3 upper(-Infinity);
 
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < 2; j++) {
-            for (int k = 0; k < 2; k++) {
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            for (int k = 0; k < 2; k++)
+            {
                 const auto ri = static_cast<rreal>(i);
                 const auto rj = static_cast<rreal>(j);
                 const auto rk = static_cast<rreal>(k);
@@ -45,14 +48,16 @@ RotateY::RotateY(const shared_ptr<IHittable> &obj, const rreal angle) NOEXCEPT :
     m_bbox = AABB(lower, upper);
 }
 
-std::shared_ptr<IHittable> RotateY::deep_copy() const NOEXCEPT {
+std::shared_ptr<IHittable> RotateY::deep_copy() const NOEXCEPT
+{
     auto trans = make_shared<RotateY>(*this);
     trans->m_obj = m_obj->deep_copy();
 
     return trans;
 }
 
-bool RotateY::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT {
+bool RotateY::hit(RandomGenerator &rng, const Ray &r, const rreal t_min, const rreal t_max, HitRecord &rec) const NOEXCEPT
+{
     // Need to modify the direction and orientation of the ray
 
     Vec3 o_prime(
@@ -98,7 +103,8 @@ bool RotateY::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = m_bbox;
     return m_has_box;
 }

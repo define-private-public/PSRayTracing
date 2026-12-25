@@ -8,7 +8,8 @@
 #include <future>
 
 
-namespace psrt {
+namespace psrt
+{
 
 
 /** A descriptor of how a render should be performed */
@@ -36,7 +37,9 @@ struct Render
     std::chrono::milliseconds render_time_in_milliseconds;
 
     bool was_succesful() const
-        { return !image_data.empty(); }
+    {
+        return !image_data.empty();
+    }
 };
 
 

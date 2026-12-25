@@ -4,13 +4,15 @@
 #include "ONB.hpp"
 
 
-class CosinePDF FINAL : public IPDF {
+class CosinePDF FINAL : public IPDF
+{
 private:
     // Data
     ONB m_uvw;
 
 public:
-    explicit CosinePDF(const Vec3 &w) NOEXCEPT {
+    explicit CosinePDF(const Vec3 &w) NOEXCEPT
+    {
         m_uvw.build_from_w(w);
     }
 

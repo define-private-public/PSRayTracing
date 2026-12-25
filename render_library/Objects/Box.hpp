@@ -7,7 +7,8 @@ class BVHNode;
 class RandomGenerator;
 
 
-class Box FINAL : public IHittable {
+class Box FINAL : public IHittable
+{
 private:
     // Data
     Vec3 m_box_min = Vec3(0);
@@ -34,14 +35,16 @@ public:
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin,
         [[maybe_unused]] const Vec3 &v
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return 0;
     }
 
     Vec3 random(
         [[maybe_unused]] RandomGenerator &rng,
         [[maybe_unused]] const Vec3 &origin
-    ) const NOEXCEPT override {
+    ) const NOEXCEPT override
+    {
         return Vec3(1, 0, 0);
     }
 };

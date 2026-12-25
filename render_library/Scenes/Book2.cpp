@@ -35,7 +35,10 @@ using namespace std;
 #endif
 
 
-namespace Scenes { namespace Book2 {
+namespace Scenes
+{
+namespace Book2
+{
 
 //==== Scene setup helpers ====
 // (avoid that duplicate code)
@@ -45,7 +48,8 @@ const auto _green_white_checkered_mat = make_shared<Lambertian>(make_shared<Chec
     Vec3(static_cast<rreal>(0.9))
 ));
 
-shared_ptr<MotionBlurCamera> _common_camera(const rreal aspect_ratio, const rreal aperture) {
+shared_ptr<MotionBlurCamera> _common_camera(const rreal aspect_ratio, const rreal aperture)
+{
     const Vec3 look_from(13, 2, 3);
     const Vec3 look_at(0, 0, 0);
     const Vec3 v_up(0, 1, 0);
@@ -53,7 +57,8 @@ shared_ptr<MotionBlurCamera> _common_camera(const rreal aspect_ratio, const rrea
     return make_shared<MotionBlurCamera>(look_from, look_at, v_up, 20, aspect_ratio, aperture, dist_to_focus, 0, 1);
 }
 
-SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_ptr<IMaterial> &ground_mat, const bool use_bvh_node) {
+SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_ptr<IMaterial> &ground_mat, const bool use_bvh_node)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
 
@@ -70,8 +75,10 @@ SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_
     // We don't use `rreal` here since we want the generated scene to be the same regardless of `rreal`'s precision
     _GeneralizedRandomGenerator<uniform_real_distribution, double, mt19937> rng(DefaultRNGSeed);
 
-    for (int a = -11; a < 11; a++) {
-        for (int b = -11; b < 11; b++) {
+    for (int a = -11; a < 11; a++)
+    {
+        for (int b = -11; b < 11; b++)
+        {
             const rreal choose_mat = rng.get_real();
             const Vec3 center(
                 static_cast<rreal>(a) + (static_cast<rreal>(0.9) * rng.get_real()),
@@ -80,22 +87,28 @@ SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_
             );
             const rreal len = (center - Vec3(4, static_cast<rreal>(0.2), 0)).length();
 
-            if (len > 0.8) {
+            if (len > 0.8)
+            {
                 shared_ptr<IMaterial> sphere_material = nullptr;
 
-                if (choose_mat < 0.8) {
+                if (choose_mat < 0.8)
+                {
                     // Diffuse
                     const Vec3 albedo = rng.get_vec3() * rng.get_vec3();
                     sphere_material = make_shared<Lambertian>(albedo);
                     const Vec3 center2 = center + Vec3(0, rng.get_real(0, 0.5), 0);
                     world.add(make_shared<MovingSphere>(center, center2, 0, 1, static_cast<rreal>(0.2), sphere_material));
-                } else if (choose_mat < 0.95) {
+                }
+                else if (choose_mat < 0.95)
+                {
                     // Metal
                     const Vec3 albedo = rng.get_vec3(0.5, 1);
                     const rreal fuzz = rng.get_real(0, 0.5);
                     sphere_material = make_shared<Metal>(albedo, fuzz);
                     world.add(make_shared<Sphere>(center, 0.2, sphere_material));
-                } else {
+                }
+                else
+                {
                     // Glass
                     sphere_material = make_shared<Dielectric>(1.5);
                     world.add(make_shared<Sphere>(center, 0.2, sphere_material));
@@ -114,7 +127,8 @@ SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_
     auto material3 = make_shared<Metal>(Vec3(static_cast<rreal>(0.7), static_cast<rreal>(0.6), static_cast<rreal>(0.5)), 0);
     world.add(make_shared<Sphere>(Vec3(4, 1, 0), 1, material3));
 
-    if (use_bvh_node) {
+    if (use_bvh_node)
+    {
         RandomGenerator bvhRNG(DefaultRNGSeed);
         sd.scene = make_shared<BVHNode_Implementation>(bvhRNG, world, 0, 1);
     }
@@ -126,7 +140,8 @@ SceneDescriptor _bouncing_spheres_common(const rreal aspect_ratio, const shared_
     return sd;
 }
 
-SceneDescriptor _perlin_sphere_common(const rreal aspect_ratio, const shared_ptr<NoiseTexture> &noise_tex) {
+SceneDescriptor _perlin_sphere_common(const rreal aspect_ratio, const shared_ptr<NoiseTexture> &noise_tex)
+{
     // The world (and objects)
     const auto perlin_mat = make_shared<Lambertian>(noise_tex);
     auto objs = make_shared<HittableList>();
@@ -143,15 +158,18 @@ SceneDescriptor _perlin_sphere_common(const rreal aspect_ratio, const shared_ptr
 
 
 //====  Actual Scene code ====
-SceneDescriptor bouncing_spheres(const rreal aspect_ratio, bool use_bvh_node) {
+SceneDescriptor bouncing_spheres(const rreal aspect_ratio, bool use_bvh_node)
+{
     return _bouncing_spheres_common(aspect_ratio, make_shared<Lambertian>(Vec3(0.5)), use_bvh_node);
 }
 
-SceneDescriptor bouncing_spheres_checkered_floor(const rreal aspect_ratio, bool use_bvh_node) {
+SceneDescriptor bouncing_spheres_checkered_floor(const rreal aspect_ratio, bool use_bvh_node)
+{
     return _bouncing_spheres_common(aspect_ratio, _green_white_checkered_mat, use_bvh_node);
 }
 
-SceneDescriptor two_checkered_spheres(const rreal aspect_ratio) {
+SceneDescriptor two_checkered_spheres(const rreal aspect_ratio)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
 
@@ -167,7 +185,8 @@ SceneDescriptor two_checkered_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor perlin_sphere(const rreal aspect_ratio, const PerlinReal::InterpolationType interp_type) {
+SceneDescriptor perlin_sphere(const rreal aspect_ratio, const PerlinReal::InterpolationType interp_type)
+{
     // There are kind of a few perlin noise scenes, this one uses the `PerlinReal` varaiant
     rreal noise_scale = 1;
     if (interp_type == PerlinReal::InterpolationType::TriLinearHermiteCubic)
@@ -181,7 +200,8 @@ SceneDescriptor perlin_sphere(const rreal aspect_ratio, const PerlinReal::Interp
     return _perlin_sphere_common(aspect_ratio, noise_tex);
 }
 
-SceneDescriptor perlin_sphere(const rreal aspect_ratio, const NoiseTexture::NoiseStyle noise_style) {
+SceneDescriptor perlin_sphere(const rreal aspect_ratio, const NoiseTexture::NoiseStyle noise_style)
+{
     // There are kind of a few perlin noise scenes, this one uses the `PerlinVec` varaiant, which is the final one of the book
 
     RandomGenerator perlin_rng(DefaultRNGSeed);
@@ -191,7 +211,8 @@ SceneDescriptor perlin_sphere(const rreal aspect_ratio, const NoiseTexture::Nois
     return _perlin_sphere_common(aspect_ratio, noise_tex);
 }
 
-SceneDescriptor earth(const rreal aspect_ratio) {
+SceneDescriptor earth(const rreal aspect_ratio)
+{
     // The world (quite literlaly)
 //    const shared_ptr<ImageTexture> earth_texture = ImageTexture::load_from_file("assets/earthmap.jpg");
     const shared_ptr<ImageTexture> earth_texture = ImageTexture::load_from_memory_buffer(earthmap_jpg, earthmap_jpg_len);
@@ -205,7 +226,8 @@ SceneDescriptor earth(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor simple_light(const rreal aspect_ratio, const bool overhead_sphere_light) {
+SceneDescriptor simple_light(const rreal aspect_ratio, const bool overhead_sphere_light)
+{
     RandomGenerator perlin_rng(DefaultRNGSeed);
 
     // The world (and objects)
@@ -271,7 +293,8 @@ SceneDescriptor quads(const rreal aspect_ratio)
 }
 
 
-SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfiguration config) {
+SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfiguration config)
+{
     const rreal light_intensity = (config == CornellBoxConfiguration::TwoSmokeBoxes) ? 7 : 15;
 
     const auto red = make_shared<Lambertian>(Vec3(static_cast<rreal>(0.65), static_cast<rreal>(0.05), static_cast<rreal>(0.05)));
@@ -295,10 +318,13 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
     world.add(make_shared<XZRect>(  0, 555,   0, 555, 555, white));     // Roof
     world.add(make_shared<XYRect>(  0, 555,   0, 555, 555, white));     // Back
 
-    if (config == CornellBoxConfiguration::TwoBoxes) {
+    if (config == CornellBoxConfiguration::TwoBoxes)
+    {
         world.add(make_shared<Box>(Vec3(130, 0,  64), Vec3(295, 165, 240), white));     // Left box
         world.add(make_shared<Box>(Vec3(265, 0, 295), Vec3(430, 330, 460), white));     // Right box
-    } else if ((config == CornellBoxConfiguration::TwoRotatedBoxes) || (config == CornellBoxConfiguration::TwoSmokeBoxes)) {
+    }
+    else if ((config == CornellBoxConfiguration::TwoRotatedBoxes) || (config == CornellBoxConfiguration::TwoSmokeBoxes))
+    {
         shared_ptr<IHittable> left_box = make_shared<Box>(Vec3(0), Vec3(165, 330, 165), white);
         left_box = make_shared<RotateY>(left_box, 15);
         left_box = make_shared<Translate>(left_box, Vec3(265, 0, 295));
@@ -307,10 +333,13 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
         right_box = make_shared<RotateY>(right_box, -18);
         right_box = make_shared<Translate>(right_box, Vec3(130, 0, 65));
 
-        if (config == CornellBoxConfiguration::TwoSmokeBoxes) {
+        if (config == CornellBoxConfiguration::TwoSmokeBoxes)
+        {
             world.add(make_shared<ConstantMedium>(left_box, static_cast<rreal>(0.01), Vec3(0)));
             world.add(make_shared<ConstantMedium>(right_box, static_cast<rreal>(0.01), Vec3(1)));
-        } else {
+        }
+        else
+        {
             world.add(left_box);
             world.add(right_box);
         }
@@ -329,7 +358,8 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
     return sd;
 }
 
-SceneDescriptor final_scene(const rreal aspect_ratio) {
+SceneDescriptor final_scene(const rreal aspect_ratio)
+{
     // The RNG that's used to setup the scene
     // We don't use `rreal` here since we want the generated scene to be the same regardless of `rreal`'s precision
     _GeneralizedRandomGenerator<uniform_real_distribution, double, mt19937> scene_rng(DefaultRNGSeed);
@@ -348,8 +378,10 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
     ));
 
     const int boxes_per_side = 20;
-    for (int i = 0; i < boxes_per_side; i++) {
-        for (int j = 0; j < boxes_per_side; j++) {
+    for (int i = 0; i < boxes_per_side; i++)
+    {
+        for (int j = 0; j < boxes_per_side; j++)
+        {
             const rreal w = 100;
             const rreal x0 = -1000 + (static_cast<rreal>(i) * w);
             const rreal z0 = -1000 + (static_cast<rreal>(j) * w);
@@ -446,4 +478,5 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
     return sd;
 }
 
-}}  // Scenes::Book2
+}
+}  // Scenes::Book2

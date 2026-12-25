@@ -23,7 +23,8 @@ MovingSphere::MovingSphere(
     m_mat_ptr(mat_ptr)
 { }
 
-std::shared_ptr<IHittable> MovingSphere::deep_copy() const NOEXCEPT {
+std::shared_ptr<IHittable> MovingSphere::deep_copy() const NOEXCEPT
+{
     auto ms = make_shared<MovingSphere>(*this);
     ms->m_mat_ptr = m_mat_ptr->deep_copy();
 
@@ -36,7 +37,8 @@ bool MovingSphere::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Vec3 oc = r.origin - center(r.time);
     const Vec3 ray_dir = r.direction;
     const rreal a = ray_dir.length_squared();
@@ -45,11 +47,13 @@ bool MovingSphere::hit(
     const rreal discriminant = (half_b * half_b) - (a * c);
 
 #ifdef USE_BOOK_SPHERE_HIT
-    if (discriminant > 0) {
+    if (discriminant > 0)
+    {
         const rreal root = util::sqrt(discriminant);
 
         rreal temp = (-half_b - root) / a;
-        if ((temp < t_max) && (temp > t_min)) {
+        if ((temp < t_max) && (temp > t_min))
+        {
             rec.t = temp;
             rec.p = r.at(rec.t);
             const Vec3 outward_normal = (rec.p - center(r.time)) / m_radius;
@@ -59,7 +63,8 @@ bool MovingSphere::hit(
         }
 
         temp = (-half_b + root) / a;
-        if ((temp < t_max) && (temp > t_min)) {
+        if ((temp < t_max) && (temp > t_min))
+        {
             rec.t = temp;
             rec.p = r.at(rec.t);
             const Vec3 outward_normal = (rec.p - center(r.time)) / m_radius;
@@ -69,14 +74,16 @@ bool MovingSphere::hit(
         }
     }
 #else
-    if (discriminant > 0) {
+    if (discriminant > 0)
+    {
         const rreal root = util::sqrt(discriminant);
         const rreal temp1 = (-half_b - root) / a;
         const rreal temp2 = (-half_b + root) / a;
         const bool hit1 = (temp1 < t_max) && (temp1 > t_min);
         const bool hit2 = (temp2 < t_max) && (temp2 > t_min);
 
-        if (hit1) {
+        if (hit1)
+        {
             const Vec3 p1 = r.at(temp1);
             const Vec3 on1 = (p1 - center(r.time)) / m_radius;      // on = outward normal
 //            sphere_get_uv(on1, rec.u, rec.v);
@@ -88,7 +95,8 @@ bool MovingSphere::hit(
             return true;
         }
 
-        if (hit2) {
+        if (hit2)
+        {
             const Vec3 p2 = r.at(temp2);
             const Vec3 on2 = (p2 - center(r.time)) / m_radius;
  //           sphere_get_uv(on2, rec.u, rec.v);
@@ -105,7 +113,8 @@ bool MovingSphere::hit(
     return false;
 }
 
-bool MovingSphere::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT {
+bool MovingSphere::bounding_box(const rreal t0, const rreal t1, AABB &output_box) const NOEXCEPT
+{
     const Vec3 r(abs(m_radius));
     const Vec3 c0 = center(t0);
     const Vec3 c1 = center(t1);
@@ -117,6 +126,7 @@ bool MovingSphere::bounding_box(const rreal t0, const rreal t1, AABB &output_box
     return true;
 }
 
-Vec3 MovingSphere::center(const rreal time) const NOEXCEPT {
+Vec3 MovingSphere::center(const rreal time) const NOEXCEPT
+{
     return m_center0 + (((time - m_time0) / (m_time1 - m_time0)) * (m_center1 - m_center0));
 }

@@ -24,7 +24,8 @@ NoiseTexture::NoiseTexture(const std::shared_ptr<PerlinReal> &noise, const rreal
     m_noise_real(noise)
 { }
 
-shared_ptr<ITexture> NoiseTexture::deep_copy() const NOEXCEPT {
+shared_ptr<ITexture> NoiseTexture::deep_copy() const NOEXCEPT
+{
     // Deep copy all shared pointers
     auto nt = make_shared<NoiseTexture>(*this);
 
@@ -46,10 +47,13 @@ Vec3 NoiseTexture::value(
         [[maybe_unused]] const rreal u,
         [[maybe_unused]] const rreal v,
         const Vec3 &p
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     // First default to using the vector based perlin noise
-    if (m_noise) {
-        switch (style) {
+    if (m_noise)
+    {
+        switch (style)
+        {
             case NoiseStyle::Normal:            return Vec3(0.5) * (1 + m_noise->noise(m_scale * p));    // Non-turbulent
             case NoiseStyle::Turbulent:         return Vec3(m_noise->turb(m_scale * p));
             case NoiseStyle::Marble:            return Vec3(0.5) * (1 + util::sin((m_scale * p.z) + (10 * m_noise->turb(p))));

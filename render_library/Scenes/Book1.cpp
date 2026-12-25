@@ -16,7 +16,10 @@ using namespace std;
 //==== Scene setup helpers ====
 // (avoid that duplicate code)
 
-namespace Scenes { namespace Book1 {
+namespace Scenes
+{
+namespace Book1
+{
 
 const Vec3 _ground_yellow(static_cast<rreal>(0.8), static_cast<rreal>(0.8), static_cast<rreal>(0));
 const Vec3 _gold(static_cast<rreal>(0.8), static_cast<rreal>(0.6), static_cast<rreal>(0.2));
@@ -27,7 +30,8 @@ const auto _zero_aperature = 0;     // Everything is in focus due to super tiny 
 
 
 // Get's a common "everything is in focus camera" that's used for most of the early scenes
-shared_ptr<ICamera>_center_looking_focused_camera(const rreal aspect_ratio) {
+shared_ptr<ICamera>_center_looking_focused_camera(const rreal aspect_ratio)
+{
     const Vec3 look_from(0, 0.25, 2.5);
     const Vec3 look_at(0, 0, -1);
     const Vec3 v_up(0, 1, 0);
@@ -36,7 +40,8 @@ shared_ptr<ICamera>_center_looking_focused_camera(const rreal aspect_ratio) {
     return make_shared<Camera>(look_from, look_at, v_up, 25, aspect_ratio, _zero_aperature, dist_to_focus);
 }
 
-shared_ptr<IHittable> _single_sphere(const shared_ptr<IMaterial> &sphere_mat, const shared_ptr<IMaterial> &ground_mat) {
+shared_ptr<IHittable> _single_sphere(const shared_ptr<IMaterial> &sphere_mat, const shared_ptr<IMaterial> &ground_mat)
+{
     HittableList world;
     world.add(make_shared<Sphere>(Vec3( 0,      0, -1),  0.5f, sphere_mat));   // Little boi
     world.add(make_shared<Sphere>(Vec3( 0, -100.5, -1),   100, ground_mat));   // The ground (Big boi)
@@ -49,7 +54,8 @@ shared_ptr<IHittable> _tripple_spheres(
     const shared_ptr<IMaterial> &center_mat,
     const shared_ptr<IMaterial> &right_mat,
     const shared_ptr<IMaterial> &ground_mat
-) {
+)
+{
     HittableList world;
     world.add(make_shared<Sphere>(Vec3(-1,      0, -1), 0.5, left_mat));
     world.add(make_shared<Sphere>(Vec3( 0,      0, -1), 0.5, center_mat));
@@ -59,7 +65,8 @@ shared_ptr<IHittable> _tripple_spheres(
     return make_shared<HittableList>(world);
 }
 
-shared_ptr<IHittable> _metal_spheres(const rreal leftmost_fuzz, const rreal rightmost_fuzz) {
+shared_ptr<IHittable> _metal_spheres(const rreal leftmost_fuzz, const rreal rightmost_fuzz)
+{
     const Vec3 light_grey(static_cast<rreal>(0.8));
     const Vec3 soft_red(static_cast<rreal>(0.7), static_cast<rreal>(0.3), static_cast<rreal>(0.3));
 
@@ -73,7 +80,8 @@ shared_ptr<IHittable> _metal_spheres(const rreal leftmost_fuzz, const rreal righ
 
 
 //====  Actual Scene code ====
-SceneDescriptor surface_normal_sphere(const rreal aspect_ratio) {
+SceneDescriptor surface_normal_sphere(const rreal aspect_ratio)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
     sd.cameras.push_back(_center_looking_focused_camera(aspect_ratio));
@@ -87,7 +95,8 @@ SceneDescriptor surface_normal_sphere(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor grey_sphere(const rreal aspect_ratio) {
+SceneDescriptor grey_sphere(const rreal aspect_ratio)
+{
     auto grey_mat = make_shared<Lambertian>(Vec3(0.5));
 
     SceneDescriptor sd{};
@@ -98,7 +107,8 @@ SceneDescriptor grey_sphere(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor shiny_metal_spheres(const rreal aspect_ratio) {
+SceneDescriptor shiny_metal_spheres(const rreal aspect_ratio)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
     sd.cameras.push_back(_center_looking_focused_camera(aspect_ratio));
@@ -107,7 +117,8 @@ SceneDescriptor shiny_metal_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor fuzzy_metal_spheres(const rreal aspect_ratio) {
+SceneDescriptor fuzzy_metal_spheres(const rreal aspect_ratio)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
     sd.cameras.push_back(_center_looking_focused_camera(aspect_ratio));
@@ -116,7 +127,8 @@ SceneDescriptor fuzzy_metal_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor two_glass_one_metal_spheres(const rreal aspect_ratio) {
+SceneDescriptor two_glass_one_metal_spheres(const rreal aspect_ratio)
+{
     const auto ground_mat = make_shared<Lambertian>(_ground_yellow);
     const auto glass_mat = make_shared<Dielectric>(_glass_refractive_index);
     const auto right_mat  = make_shared<Metal>(_gold, _rightmost_fuzz);
@@ -129,7 +141,8 @@ SceneDescriptor two_glass_one_metal_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor glass_blue_metal_spheres(const rreal aspect_ratio) {
+SceneDescriptor glass_blue_metal_spheres(const rreal aspect_ratio)
+{
     const auto ground_mat = make_shared<Lambertian>(_ground_yellow);
     const auto left_mat   = make_shared<Dielectric>(_glass_refractive_index);
     const auto center_mat = make_shared<Lambertian>(_blue);
@@ -143,7 +156,8 @@ SceneDescriptor glass_blue_metal_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor blue_red_spheres(const rreal aspect_ratio) {
+SceneDescriptor blue_red_spheres(const rreal aspect_ratio)
+{
     // TODO there is a bug if the origin=(0, 0, -1) and the lookat=(0, 0, 0)
     // Setup a focused wide-angle camera  (that `90` part)
     const Vec3 look_from(0, 0, static_cast<rreal>(0.0005));
@@ -170,7 +184,8 @@ SceneDescriptor blue_red_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor hollow_glass_blue_metal_spheres(const rreal aspect_ratio) {
+SceneDescriptor hollow_glass_blue_metal_spheres(const rreal aspect_ratio)
+{
     const auto ground_mat = make_shared<Lambertian>(_ground_yellow);
     const auto left_mat   = make_shared<Dielectric>(_glass_refractive_index);
     const auto center_mat = make_shared<Lambertian>(_blue);
@@ -206,7 +221,8 @@ SceneDescriptor hollow_glass_blue_metal_spheres(const rreal aspect_ratio) {
 }
 
 // The final scene with all the spheres
-SceneDescriptor final_scene(const rreal aspect_ratio) {
+SceneDescriptor final_scene(const rreal aspect_ratio)
+{
     SceneDescriptor sd{};
     sd.background = sky_blue;
 
@@ -229,8 +245,10 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
     // We don't use `rreal` here since we want the generated scene to be the same regardless of `rreal`'s precision
     _GeneralizedRandomGenerator<uniform_real_distribution, double, mt19937> rng(DefaultRNGSeed);
 
-    for (int a = -11; a < 11; a++) {
-        for (int b = -11; b < 11; b++) {
+    for (int a = -11; a < 11; a++)
+    {
+        for (int b = -11; b < 11; b++)
+        {
             const rreal choose_mat = rng.get_real();
             const Vec3 center(
                 static_cast<rreal>(a) + (static_cast<rreal>(0.9) * rng.get_real()),
@@ -239,19 +257,25 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
             );
             const rreal len = (center - Vec3(4, static_cast<rreal>(0.2), 0)).length();
 
-            if (len > 0.8) {
+            if (len > 0.8)
+            {
                 shared_ptr<IMaterial> sphere_material = nullptr;
 
-                if (choose_mat < 0.8) {
+                if (choose_mat < 0.8)
+                {
                     // Diffuse
                     const Vec3 albedo = rng.get_vec3() * rng.get_vec3();
                     sphere_material = make_shared<Lambertian>(albedo);
-                } else if (choose_mat < 0.95) {
+                }
+                else if (choose_mat < 0.95)
+                {
                     // Metal
                     const Vec3 albedo = rng.get_vec3(0.5, 1);
                     const rreal fuzz = rng.get_real(0, 0.5);
                     sphere_material = make_shared<Metal>(albedo, fuzz);
-                } else {
+                }
+                else
+                {
                     // Glass
                     sphere_material = make_shared<Dielectric>(1.5);
                 }
@@ -275,4 +299,5 @@ SceneDescriptor final_scene(const rreal aspect_ratio) {
     return sd;
 }
 
-}}  // Scenes::Book1
+}
+}  // Scenes::Book1

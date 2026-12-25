@@ -34,7 +34,8 @@ Box::Box(const Vec3 &point_min, const Vec3 &point_max, const shared_ptr<IMateria
 #endif  // USE_BOOK_BOX
 }
 
-shared_ptr<IHittable> Box::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> Box::deep_copy() const NOEXCEPT
+{
     auto box = make_shared<Box>(*this);
 
 #ifdef USE_BOOK_BOX
@@ -54,7 +55,8 @@ bool Box::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
 #ifdef USE_BOOK_BOX
     // Book code uses the `HittableList` for hit detection (slower)
     return m_sides.hit(rng, r, t_min, t_max, rec);
@@ -143,7 +145,10 @@ bool Box::hit(
             make_pair((did_hit[Left]   ? t[Left]   : Infinity), Left),
             make_pair((did_hit[Right]  ? t[Right]  : Infinity), Right)
         },
-        [] (const IndexedHit &a, const IndexedHit &b) { return a.first < b.first; }
+        [] (const IndexedHit &a, const IndexedHit &b)
+        {
+            return a.first < b.first;
+        }
     );
 
     const rreal nearest_t = nearest.first;
@@ -190,7 +195,8 @@ bool Box::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = AABB(m_box_min, m_box_max);
     return true;
 }

@@ -5,7 +5,8 @@ class RandomGenerator;
 
 
 // Interface for defining a Probabily Distribution Function
-class IPDF {
+class IPDF
+{
 public:
     virtual ~IPDF() NOEXCEPT = default;
 

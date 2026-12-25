@@ -14,13 +14,17 @@
 using namespace std;
 
 
-namespace Scenes { namespace Book3 {
+namespace Scenes
+{
+namespace Book3
+{
 
 //==== Scene setup helpers ====
 // (avoid that duplicate code)
 
 
-SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfiguration config) {
+SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfiguration config)
+{
     const rreal light_intensity = 15;
 
     const auto red = make_shared<Lambertian>(Vec3(static_cast<rreal>(0.65), static_cast<rreal>(0.05), static_cast<rreal>(0.05)));
@@ -57,12 +61,15 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
 
     // Right item is either a box or a sphere
     shared_ptr<IHittable> right_item;
-    if ((config == CornellBoxConfiguration::TwoBoxes) || (config == CornellBoxConfiguration::TwoBoxesOneMirror)) {
+    if ((config == CornellBoxConfiguration::TwoBoxes) || (config == CornellBoxConfiguration::TwoBoxesOneMirror))
+    {
         // default right item should be a box
         right_item = make_shared<Box>(Vec3(0), Vec3(165), white);
         right_item = make_shared<RotateY>(right_item, -18);
         right_item = make_shared<Translate>(right_item, Vec3(130, 0, 65));
-    } else {
+    }
+    else
+    {
         // Else, it 's a (glass) sphere
         const auto glass = make_shared<Dielectric>(1.5);
         const Vec3 loc(190, 90, 190);
@@ -91,4 +98,5 @@ SceneDescriptor cornell_box(const rreal aspect_ratio, const CornellBoxConfigurat
     return sd;
 }
 
-}}  // Scenes::Book3
+}
+}  // Scenes::Book3

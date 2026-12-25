@@ -11,7 +11,8 @@
 
 
 // A complete configuration for a scene to render, and which camera to use
-struct SceneCameraPair {
+struct SceneCameraPair
+{
     SceneDescriptor scene;
     size_t camera_number = 0;         // By default, all scenes must have one camera, (and most only have one)
 };
@@ -110,214 +111,374 @@ const std::array<std::string, 40> AllSceneIds = {
 // A map for a scene Id to a function that spits out that scene configuration
 const std::unordered_map<std::string, std::function<SceneCameraPair(rreal)>> AvailableScenes {
     /*== Book 1 ==*/
-    {Book1_SurfaceNormalSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::surface_normal_sphere(aspect_ratio);
-        return scp;
-    }},
-    {Book1_GreySphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::grey_sphere(aspect_ratio);
-        return scp;
-    }},
-    {Book1_ShinyMetalSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::shiny_metal_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book1_FuzzyMetalSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::fuzzy_metal_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book1_TwoGlassOneMetalSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::two_glass_one_metal_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book1_GlassBlueMetalSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::glass_blue_metal_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book1_RedBlueSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::blue_red_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book1_HollowGlassBlueMetalSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
-        scp.camera_number = 0;
-        return scp;
-    }},
-    {Book1_HollowGlassBlueMetalSpheres_Far, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
-        scp.camera_number = 1;
-        return scp;
-    }},
-    {Book1_HollowGlassBlueMetalSpheres_Close, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
-        scp.camera_number = 2;
-        return scp;
-    }},
-    {Book1_HollowGlassBlueMetalSpheres_CloseFuzzy, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
-        scp.camera_number = 3;
-        return scp;
-    }},
-    {Book1_FinalScene, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book1::final_scene(aspect_ratio);
-        return scp;
-    }},
+    {
+        Book1_SurfaceNormalSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::surface_normal_sphere(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_GreySphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::grey_sphere(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_ShinyMetalSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::shiny_metal_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_FuzzyMetalSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::fuzzy_metal_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_TwoGlassOneMetalSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::two_glass_one_metal_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_GlassBlueMetalSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::glass_blue_metal_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_RedBlueSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::blue_red_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book1_HollowGlassBlueMetalSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
+            scp.camera_number = 0;
+            return scp;
+        }
+    },
+    {
+        Book1_HollowGlassBlueMetalSpheres_Far,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
+            scp.camera_number = 1;
+            return scp;
+        }
+    },
+    {
+        Book1_HollowGlassBlueMetalSpheres_Close,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
+            scp.camera_number = 2;
+            return scp;
+        }
+    },
+    {
+        Book1_HollowGlassBlueMetalSpheres_CloseFuzzy,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::hollow_glass_blue_metal_spheres(aspect_ratio);
+            scp.camera_number = 3;
+            return scp;
+        }
+    },
+    {
+        Book1_FinalScene,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book1::final_scene(aspect_ratio);
+            return scp;
+        }
+    },
 
     /*== Book 2 ==*/
-    {Book2_BouncingSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::bouncing_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book2_BouncingSpheres_WithBVH, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::bouncing_spheres(aspect_ratio, true);
-        return scp;
-    }},
-    {Book2_BouncingSpheresCheckeredFloor, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::bouncing_spheres_checkered_floor(aspect_ratio);
-        return scp;
-    }},
-    {Book2_BouncingSpheresCheckeredFloor_WithBVH, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::bouncing_spheres_checkered_floor(aspect_ratio, true);
-        return scp;
-    }},
-    {Book2_TwoCheckeredSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::two_checkered_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Book2_PerlinSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::None);
-        return scp;
-    }},
-    {Book2_PerlinSphere_Trilinear, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::TriLinear);
-        return scp;
-    }},
-    {Book2_PerlinSphere_TrilinearHermiteCubic, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::TriLinearHermiteCubic);
-        return scp;
-    }},
-    {Book2_PerlinSphere_NormalNoise, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Normal);
-        return scp;
-    }},
-    {Book2_PerlinSphere_TurbulentNoise, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Turbulent);
-        return scp;
-    }},
-    {Book2_PerlinSphere_MarbleNoise, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Marble);
-        return scp;
-    }},
-    {Book2_Earth, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::earth(aspect_ratio);
-        return scp;
-    }},
-    {Book2_Quads, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::quads(aspect_ratio);
-        return scp;
-    }},
-    {Book2_SimpleLight, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::simple_light(aspect_ratio);
-        return scp;
-    }},
-    {Book2_SimpleLight_WithOverheadLight, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::simple_light(aspect_ratio, true);
-        return scp;
-    }},
-    {Book2_CornellBox_Empty, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::Empty);
-        return scp;
-    }},
-    {Book2_CornellBox_TwoBoxes, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoBoxes);
-        return scp;
-    }},
-    {Book2_CornellBox_TwoRotatedBoxes, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoRotatedBoxes);
-        return scp;
-    }},
-    {Book2_CornellBox_TwoSmokeBoxes, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoSmokeBoxes);
-        return scp;
-    }},
-    {Book2_FinalScene, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book2::final_scene(aspect_ratio);
-        return scp;
-    }},
+    {
+        Book2_BouncingSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::bouncing_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_BouncingSpheres_WithBVH,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::bouncing_spheres(aspect_ratio, true);
+            return scp;
+        }
+    },
+    {
+        Book2_BouncingSpheresCheckeredFloor,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::bouncing_spheres_checkered_floor(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_BouncingSpheresCheckeredFloor_WithBVH,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::bouncing_spheres_checkered_floor(aspect_ratio, true);
+            return scp;
+        }
+    },
+    {
+        Book2_TwoCheckeredSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::two_checkered_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::None);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere_Trilinear,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::TriLinear);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere_TrilinearHermiteCubic,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, PerlinReal::InterpolationType::TriLinearHermiteCubic);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere_NormalNoise,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Normal);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere_TurbulentNoise,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Turbulent);
+            return scp;
+        }
+    },
+    {
+        Book2_PerlinSphere_MarbleNoise,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::perlin_sphere(aspect_ratio, NoiseTexture::NoiseStyle::Marble);
+            return scp;
+        }
+    },
+    {
+        Book2_Earth,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::earth(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_Quads,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::quads(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_SimpleLight,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::simple_light(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Book2_SimpleLight_WithOverheadLight,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::simple_light(aspect_ratio, true);
+            return scp;
+        }
+    },
+    {
+        Book2_CornellBox_Empty,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::Empty);
+            return scp;
+        }
+    },
+    {
+        Book2_CornellBox_TwoBoxes,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoBoxes);
+            return scp;
+        }
+    },
+    {
+        Book2_CornellBox_TwoRotatedBoxes,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoRotatedBoxes);
+            return scp;
+        }
+    },
+    {
+        Book2_CornellBox_TwoSmokeBoxes,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::cornell_box(aspect_ratio, Scenes::Book2::CornellBoxConfiguration::TwoSmokeBoxes);
+            return scp;
+        }
+    },
+    {
+        Book2_FinalScene,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book2::final_scene(aspect_ratio);
+            return scp;
+        }
+    },
 
     /*== Book 3 ==*/
-    {Book3_CornellBox_TwoBoxes, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::TwoBoxes);
-        return scp;
-    }},
-    {Book3_CornellBox_TwoBoxesOneMirror, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::TwoBoxesOneMirror);
-        return scp;
-    }},
-    {Book3_CornellBox_OneBoxOneGlassSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::OneBoxOneGlassSphere);
-        return scp;
-    }},
-    {Book3_CornellBox_OneMirrorBoxOneGlassSphere, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::OneMirrorBoxOneGlassSphere);
-        return scp;
-    }},
+    {
+        Book3_CornellBox_TwoBoxes,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::TwoBoxes);
+            return scp;
+        }
+    },
+    {
+        Book3_CornellBox_TwoBoxesOneMirror,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::TwoBoxesOneMirror);
+            return scp;
+        }
+    },
+    {
+        Book3_CornellBox_OneBoxOneGlassSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::OneBoxOneGlassSphere);
+            return scp;
+        }
+    },
+    {
+        Book3_CornellBox_OneMirrorBoxOneGlassSphere,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Book3::cornell_box(aspect_ratio, Scenes::Book3::CornellBoxConfiguration::OneMirrorBoxOneGlassSphere);
+            return scp;
+        }
+    },
 
     /*== Fun ==*/
-    {Fun_ThreeSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Fun::three_spheres(aspect_ratio);
-        return scp;
-    }},
-    {Fun_Whitted1980, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Fun::whitted_1980(aspect_ratio);
-        return scp;
-    }},
-    {Fun_CornellGlassBoxes, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Fun::cornell_glass_boxes(aspect_ratio);
-        return scp;
-    }},
-    {Fun_WaveOfSpheres, [](const rreal aspect_ratio) {
-        SceneCameraPair scp;
-        scp.scene = Scenes::Fun::wave_of_spheres(aspect_ratio);
-        return scp;
-    }},
+    {
+        Fun_ThreeSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Fun::three_spheres(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Fun_Whitted1980,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Fun::whitted_1980(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Fun_CornellGlassBoxes,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Fun::cornell_glass_boxes(aspect_ratio);
+            return scp;
+        }
+    },
+    {
+        Fun_WaveOfSpheres,
+        [](const rreal aspect_ratio)
+        {
+            SceneCameraPair scp;
+            scp.scene = Scenes::Fun::wave_of_spheres(aspect_ratio);
+            return scp;
+        }
+    },
 };

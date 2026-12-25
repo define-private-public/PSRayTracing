@@ -10,7 +10,8 @@ struct ColorRGBA;
 // Small description of the image render
 // TODO [refeactoring] maybe have this hold the pixel data as well?
 //     then we could abstract away the stbi stuffs
-struct RenderOutput {
+struct RenderOutput
+{
     const uint16_t width;
     const uint16_t height;
     const uint8_t num_channels;

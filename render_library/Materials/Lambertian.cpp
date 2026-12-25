@@ -17,7 +17,8 @@ Lambertian::Lambertian(const shared_ptr<ITexture> &tex) NOEXCEPT :
     m_albedo(tex)
 { }
 
-shared_ptr<IMaterial> Lambertian::deep_copy() const NOEXCEPT {
+shared_ptr<IMaterial> Lambertian::deep_copy() const NOEXCEPT
+{
     // Do deep copy
     auto lamb = make_shared<Lambertian>(*this);
     lamb->m_albedo = m_albedo->deep_copy();
@@ -31,7 +32,8 @@ bool Lambertian::scatter(
     const HitRecord &h_rec,
     ScatterRecord &s_rec,
     const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     if (method == RenderMethod::Books1And2)
     {
         const Vec3 scatter_direction = h_rec.normal + rng.get_unit_vector();
@@ -58,7 +60,8 @@ rreal Lambertian::scattering_pdf(
     [[maybe_unused]] const Ray &r_in,
     const HitRecord &h_rec,
     const Ray &scattered
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const rreal cosine = h_rec.normal.dot(scattered.direction.unit_vector());
     return (cosine < 0) ? 0 : (cosine / Pi);
 }
@@ -70,6 +73,7 @@ Vec3 Lambertian::emitted(
     [[maybe_unused]] const rreal v,
     [[maybe_unused]] const Vec3 &p,
     [[maybe_unused]] const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     return Vec3(0);
 }

@@ -8,8 +8,10 @@
 // Scenes from Book 2 (Ray Tracing the Next Week) of the Peter Shirley Raytracing minioooks
 
 
-namespace Scenes {
-    namespace Book2 {
+namespace Scenes
+{
+    namespace Book2
+    {
         // These have blurry (motion) objects in them
         SceneDescriptor bouncing_spheres(const rreal aspect_ratio, bool use_bvh_node=false);
         SceneDescriptor bouncing_spheres_checkered_floor(const rreal aspect_ratio, bool use_bvh_node=false);
@@ -26,7 +28,8 @@ namespace Scenes {
         SceneDescriptor quads(const rreal aspect_ratio);
 
         // There are a few variations on the cornel box we have, so we need to use an enum to differentaite
-        enum class CornellBoxConfiguration {
+        enum class CornellBoxConfiguration
+        {
             Empty = 0,
             TwoBoxes,
             TwoRotatedBoxes,

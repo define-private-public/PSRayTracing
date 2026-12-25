@@ -30,7 +30,8 @@ void PSRayTracingRenderer::start_render(
     const int num_threads,
     const QString &seed_str,
     const bool deep_copy_per_thread
-) {
+)
+{
     // Guard if we're already doing a render
     if (in_progress())
         return;
@@ -79,7 +80,9 @@ void PSRayTracingRenderer::stop_active_render()
 
 
 bool PSRayTracingRenderer::in_progress() const
-    { return psrt::render_in_progress(); }
+{
+    return psrt::render_in_progress();
+}
 
 
 QString PSRayTracingRenderer::render_progress_str() const
@@ -102,7 +105,9 @@ QStringList PSRayTracingRenderer::available_scene_ids() const
 
 
 int PSRayTracingRenderer::num_concurrent_threads_supported() const
-    { return psrt::num_concurrent_threads_supported(); }
+{
+    return psrt::num_concurrent_threads_supported();
+}
 
 
 void PSRayTracingRenderer::_set_render_progress(const qreal progress)
@@ -221,4 +226,6 @@ void PSRayTracingRenderer::_on_progress_timer_timeout()
 }
 
 void PSRayTracingRenderer::_on_screen_geometry_changed([[maybe_unused]] const QRect &geometry)
-    { _set_screen_resolution(utils::compute_true_screen_resolution()); }
+{
+    _set_screen_resolution(utils::compute_true_screen_resolution());
+}

@@ -5,7 +5,8 @@
 
 
 // A standard postionable camera with focus (and blur)
-class Camera : public ICamera {
+class Camera : public ICamera
+{
 protected:
     // Data
     Vec3 m_origin;

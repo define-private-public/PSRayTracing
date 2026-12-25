@@ -13,7 +13,8 @@ SurfaceNormal::SurfaceNormal(const rreal brightness_, const rreal saturation_) N
     saturation(saturation_)
 { }
 
-shared_ptr<IMaterial> SurfaceNormal::deep_copy() const NOEXCEPT {
+shared_ptr<IMaterial> SurfaceNormal::deep_copy() const NOEXCEPT
+{
     return make_shared<SurfaceNormal>(*this);
 }
 
@@ -23,7 +24,8 @@ bool SurfaceNormal::scatter(
     const HitRecord &h_rec,
     ScatterRecord &s_rec,
     const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const Vec3 scatter_direction = h_rec.normal + rng.get_unit_vector();
     const Vec3 a = (saturation * h_rec.normal) + Vec3(static_cast<rreal>(brightness));
 
@@ -49,7 +51,8 @@ rreal SurfaceNormal::scattering_pdf(
     [[maybe_unused]] const Ray &r_in,
     const HitRecord &h_rec,
     const Ray &scattered
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     // Since this material is very close to a Lambertian, we use a cosine PDF
     const rreal cosine = h_rec.normal.dot(scattered.direction.unit_vector());
     return (cosine < 0) ? 0 : (cosine / Pi);
@@ -62,6 +65,7 @@ Vec3 SurfaceNormal::emitted(
     [[maybe_unused]] const rreal v,
     [[maybe_unused]] const Vec3 &p,
     [[maybe_unused]] const RenderMethod method
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     return Vec3(0);
 }

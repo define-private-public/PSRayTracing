@@ -9,7 +9,8 @@
     produced by the method `deep_copy()`
 */
 template<class T>
-class IDeepCopyable {
+class IDeepCopyable
+{
 public:
     virtual ~IDeepCopyable() NOEXCEPT = default;
 

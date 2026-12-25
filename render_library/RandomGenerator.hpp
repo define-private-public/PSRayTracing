@@ -23,7 +23,8 @@ const std::string DefaultRNGSeed = "ASDF";
  * Use the class `RandomGenerator` instead.
  */
 template<template<class> class Distributor, class Type, class RNG>
-class _GeneralizedRandomGenerator {
+class _GeneralizedRandomGenerator
+{
 private:
     const std::string m_RandomStringChars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -39,26 +40,31 @@ public:
         m_rng(m_seed)
     { }
 
-    inline Type get_real() NOEXCEPT {
+    inline Type get_real() NOEXCEPT
+    {
         return m_rng_distribution(m_rng);
     }
 
-    inline Type get_real(const Type min, const Type max) NOEXCEPT {
+    inline Type get_real(const Type min, const Type max) NOEXCEPT
+    {
         return min + ((max - min) * get_real());
     }
 
-    inline int get_int(const int min, const int max) NOEXCEPT {
+    inline int get_int(const int min, const int max) NOEXCEPT
+    {
         return static_cast<int>(get_real(
             static_cast<Type>(min),
             static_cast<Type>(max + 1)
         ));
     }
 
-    inline Vec3 get_vec3() NOEXCEPT {
+    inline Vec3 get_vec3() NOEXCEPT
+    {
         return Vec3(get_real(), get_real(), get_real());
     }
 
-    inline Vec3 get_vec3(const Type lower, const Type upper) NOEXCEPT {
+    inline Vec3 get_vec3(const Type lower, const Type upper) NOEXCEPT
+    {
         return Vec3(
             get_real(lower, upper),
             get_real(lower, upper),
@@ -66,10 +72,12 @@ public:
         );
     }
 
-    Vec3 get_in_unit_sphere() NOEXCEPT {
+    Vec3 get_in_unit_sphere() NOEXCEPT
+    {
 #ifdef USE_BOOK_RNG_UNIT_SAMPLING
         // Rejection method (loop, with branching, super bad... but it's acutely faster)
-        while (true) {
+        while (true)
+        {
             const Vec3 p = get_vec3(-1, 1);
             if (p.length_squared() >= 1)
             {
@@ -101,15 +109,18 @@ public:
 #endif // USE_BOOK_RNG_UNIT_SAMPLING
     }
 
-    inline Vec3 get_in_unit_hemisphere(const Vec3 &normal) NOEXCEPT {
+    inline Vec3 get_in_unit_hemisphere(const Vec3 &normal) NOEXCEPT
+    {
         const Vec3 in_unit_sphere = get_in_unit_sphere();
         return (in_unit_sphere.dot(normal) > 0) ? in_unit_sphere : -in_unit_sphere;
     }
 
-    Vec3 get_in_unit_disk() NOEXCEPT {
+    Vec3 get_in_unit_disk() NOEXCEPT
+    {
 #ifdef USE_BOOK_RNG_UNIT_SAMPLING
         // Rejection method (loop, with branching, super bad... but it's acutely faster)
-        while (true) {
+        while (true)
+        {
             const Vec3 p(get_real(-1, 1), get_real(-1, 1), 0);
             if (p.xy_length_squared() >= 1)
             {
@@ -131,7 +142,8 @@ public:
 #endif // USE_BOOK_RNG_UNIT_SAMPLING
     }
 
-    inline Vec3 get_unit_vector() NOEXCEPT {
+    inline Vec3 get_unit_vector() NOEXCEPT
+    {
         const Type a = get_real(0, TwoPi);
         const Type z = get_real(-1, 1);
         const rreal r = util::sqrt(1 - (z * z));
@@ -139,7 +151,8 @@ public:
         return Vec3(r * util::cos(a), r * util::sin(a), z);
     }
 
-    Vec3 get_cosine_direction() NOEXCEPT {
+    Vec3 get_cosine_direction() NOEXCEPT
+    {
         const Type r1 = get_real();
         const Type r2 = get_real();
         const rreal phi = 2 * Pi * r1;
@@ -151,7 +164,8 @@ public:
         return Vec3(x, y, z);
     }
 
-    Vec3 get_to_sphere(const Type radius, const Type distance_squared) {
+    Vec3 get_to_sphere(const Type radius, const Type distance_squared)
+    {
         const Type r1 = get_real();
         const Type r2 = get_real();
         const rreal phi = 2 * Pi * r1;
@@ -168,7 +182,8 @@ public:
 
     // Returns a random string (of the requested size)
     // Will be populated with [0-9a-zA-Z]
-    std::string get_random_string(const size_t num) NOEXCEPT {
+    std::string get_random_string(const size_t num) NOEXCEPT
+    {
         std::string str(num, '0');
         const int max = static_cast<int>(m_RandomStringChars.size()) - 1;
 
@@ -195,7 +210,8 @@ public:
 /*!
  * The random generator that should actually be used by the app in general places.
  */
-class RandomGenerator FINAL : public _GeneralizedRandomGenerator<std::uniform_real_distribution, rreal, RNG_ENGINE> {
+class RandomGenerator FINAL : public _GeneralizedRandomGenerator<std::uniform_real_distribution, rreal, RNG_ENGINE>
+{
 public:
     explicit RandomGenerator(const std::string &rng_seed) :
         _GeneralizedRandomGenerator(rng_seed)

@@ -5,8 +5,10 @@
 
 // Just some personal fun scenes, I also use them for testing
 
-namespace Scenes {
-    namespace Fun {
+namespace Scenes
+{
+    namespace Fun
+    {
         // A multi-layered glass sphere with a blue core, a normal surface sphere, and some fuzzy gold glass
         SceneDescriptor three_spheres(const rreal aspect_ratio);
 

@@ -5,7 +5,8 @@
 using namespace std;
 
 
-Perlin::Perlin(RandomGenerator &rng) NOEXCEPT {
+Perlin::Perlin(RandomGenerator &rng) NOEXCEPT
+{
     #ifdef USE_BOOK_PERLIN
         m_ranvec = new Vec3[_PerlinPointCount];
         for (int i = 0; i < _PerlinPointCount; ++i)
@@ -18,7 +19,8 @@ Perlin::Perlin(RandomGenerator &rng) NOEXCEPT {
         m_perm_z = _perlin_generate_perm(rng);
     #else  // USE_BOOK_PERLIN
         // Initilize
-        for (size_t i = 0; i < m_ranvec.size(); i++) {
+        for (size_t i = 0; i < m_ranvec.size(); i++)
+        {
             m_ranvec[i] = rng.get_vec3(-1, 1).unit_vector();
             m_perm_x[i] = static_cast<int>(i);
             m_perm_y[i] = static_cast<int>(i);
@@ -32,7 +34,8 @@ Perlin::Perlin(RandomGenerator &rng) NOEXCEPT {
 }
 
 #ifdef USE_BOOK_PERLIN
-Perlin::~Perlin() NOEXCEPT {
+Perlin::~Perlin() NOEXCEPT
+{
     // Cleanup memory
     delete[] m_ranvec;
     delete[] m_perm_x;
@@ -40,7 +43,8 @@ Perlin::~Perlin() NOEXCEPT {
     delete[] m_perm_y;
 }
 
-int *Perlin::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT {
+int *Perlin::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT
+{
     auto p = new int[_PerlinPointCount];
 
     for (int i = 0; i < _PerlinPointCount; i++)
@@ -54,8 +58,10 @@ int *Perlin::_perlin_generate_perm(RandomGenerator &rng) NOEXCEPT {
 }
 #endif // USE_BOOK_PERLIN
 
-void Perlin::_permute(RandomGenerator &rng, int *p, int n) NOEXCEPT {
-    for (int i = (n - 1); i > 0; i--) {
+void Perlin::_permute(RandomGenerator &rng, int *p, int n) NOEXCEPT
+{
+    for (int i = (n - 1); i > 0; i--)
+    {
         int target = rng.get_int(0, i);
         int tmp = p[i];
         p[i] = p[target];
@@ -63,16 +69,20 @@ void Perlin::_permute(RandomGenerator &rng, int *p, int n) NOEXCEPT {
     }
 }
 
-rreal Perlin::_perlin_interp(const Vec3 c[2][2][2], const rreal u, const rreal v, const rreal w) const NOEXCEPT {
+rreal Perlin::_perlin_interp(const Vec3 c[2][2][2], const rreal u, const rreal v, const rreal w) const NOEXCEPT
+{
     // Hermetic cublic smoothing
     const rreal uu = u * u * (3 - (2 * u));
     const rreal vv = v * v * (3 - (2 * v));
     const rreal ww = w * w * (3 - (2 * w));      // (´・ω・｀)
 
     rreal accum = 0;
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < 2; j++) {
-            for (int k = 0; k < 2; k++) {
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            for (int k = 0; k < 2; k++)
+            {
                 const auto ri = static_cast<rreal>(i);
                 const auto rj = static_cast<rreal>(j);
                 const auto rk = static_cast<rreal>(k);
@@ -90,7 +100,8 @@ rreal Perlin::_perlin_interp(const Vec3 c[2][2][2], const rreal u, const rreal v
     return accum;
 }
 
-rreal Perlin::noise(const Vec3 &p) const NOEXCEPT {
+rreal Perlin::noise(const Vec3 &p) const NOEXCEPT
+{
     const auto i = static_cast<int>(floor(p.x));
     const auto j = static_cast<int>(floor(p.y));
     const auto k = static_cast<int>(floor(p.z));
@@ -99,9 +110,12 @@ rreal Perlin::noise(const Vec3 &p) const NOEXCEPT {
     const rreal w = p.z - static_cast<rreal>(k);
     Vec3 c[2][2][2];
 
-    for (int di = 0; di < 2; di++) {
-        for (int dj = 0; dj < 2; dj++) {
-            for (int dk = 0; dk < 2; dk++) {
+    for (int di = 0; di < 2; di++)
+    {
+        for (int dj = 0; dj < 2; dj++)
+        {
+            for (int dk = 0; dk < 2; dk++)
+            {
                 #ifdef USE_BOOK_PERLIN
                     c[di][dj][dk] =m_ranvec[
                         m_perm_x[(i + di) & 0xFF] ^
@@ -123,11 +137,13 @@ rreal Perlin::noise(const Vec3 &p) const NOEXCEPT {
     return _perlin_interp(c, u, v, w);
 }
 
-rreal Perlin::turb(const Vec3 &p, const uint8_t depth) const NOEXCEPT {
+rreal Perlin::turb(const Vec3 &p, const uint8_t depth) const NOEXCEPT
+{
     rreal accum = 0, weight = 1;
     Vec3 temp_p(p);
 
-    for (uint8_t i = 0; i < depth; ++i) {
+    for (uint8_t i = 0; i < depth; ++i)
+    {
         accum += weight * noise(temp_p);
         weight *= static_cast<rreal>(0.5);
         temp_p *= 2;

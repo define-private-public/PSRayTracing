@@ -12,7 +12,8 @@ class RandomGenerator;
 class IPDF;
 
 
-class IMaterial : public IDeepCopyable<IMaterial> {
+class IMaterial : public IDeepCopyable<IMaterial>
+{
 public:
     virtual ~IMaterial() NOEXCEPT = default;
 

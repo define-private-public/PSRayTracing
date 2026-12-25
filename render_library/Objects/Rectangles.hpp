@@ -7,7 +7,8 @@ class IMaterial;
 
 //*== Three types of axis-aligned rectangles
 
-class XYRect FINAL : public IHittable {
+class XYRect FINAL : public IHittable
+{
 private:
     // Data
     rreal m_x0, m_x1;
@@ -34,7 +35,8 @@ public:
 };
 
 
-class XZRect FINAL : public IHittable {
+class XZRect FINAL : public IHittable
+{
 private:
     // Data
     rreal m_x0, m_x1;
@@ -61,7 +63,8 @@ public:
 };
 
 
-class YZRect FINAL : public IHittable {
+class YZRect FINAL : public IHittable
+{
 private:
     // Data
     rreal m_y0, m_y1;

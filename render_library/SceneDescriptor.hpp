@@ -12,7 +12,8 @@ class ICamera;
 // A Scene descriptor is a simple object that stores the defnition of
 // how a scene should look.  It contains objects as well as camera
 // configurations
-struct SceneDescriptor {
+struct SceneDescriptor
+{
     // Data
     std::shared_ptr<IHittable> scene;
     std::shared_ptr<IHittable> lights;                      ///< This could be a list of lights, or a singular one; note that this is meant for use with book3 style scenes/renders

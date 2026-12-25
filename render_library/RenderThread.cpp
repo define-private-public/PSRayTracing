@@ -53,19 +53,25 @@ RenderThread::RenderThread(RenderThread &&other) NOEXCEPT :
 }
 
 // Returns true if the thread was successfuly created and starts running
-bool RenderThread::run() NOEXCEPT {
-    try {
+bool RenderThread::run() NOEXCEPT
+{
+    try
+    {
         // Create the thread object
         m_thread = thread(&RenderThread::_thread_main_loop, this);
-    } catch (...) {
+    }
+    catch (...)
+    {
         return false;
     }
 
     return true;
 }
 
-bool RenderThread::add_task(const Task &task) NOEXCEPT {
-    try {
+bool RenderThread::add_task(const Task &task) NOEXCEPT
+{
+    try
+    {
         {
             // Put the task on
             lock_guard guard(m_task_queue_mutex);
@@ -76,12 +82,15 @@ bool RenderThread::add_task(const Task &task) NOEXCEPT {
         m_total_queued_pixels.store(m_total_queued_pixels.load() + m_r_ctx.width);
 
         return true;
-    } catch (...) {
+    }
+    catch (...)
+    {
         return false;
     }
 }
 
-bool RenderThread::retrive_result(Result &result) NOEXCEPT {
+bool RenderThread::retrive_result(Result &result) NOEXCEPT
+{
     lock_guard guard(m_result_queue_mutex);
 
     // Nothing?
@@ -96,12 +105,14 @@ bool RenderThread::retrive_result(Result &result) NOEXCEPT {
     return true;
 }
 
-void RenderThread::_thread_main_loop() NOEXCEPT {
+void RenderThread::_thread_main_loop() NOEXCEPT
+{
     m_running.store(true);
     m_stop_requested.store(false);
 
     // Deep copy the scene, that way each thread has it's own local version to use
-    if (m_r_ctx.deep_copy_per_thread) {
+    if (m_r_ctx.deep_copy_per_thread)
+    {
         m_r_ctx.camera = m_r_ctx.camera->deep_copy();
         m_r_ctx.scene = m_r_ctx.scene->deep_copy();
 
@@ -114,8 +125,10 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
     Task task;
     bool got_task = false;
 
-    while (m_stop_requested.load() != true) {
-        try {
+    while (m_stop_requested.load() != true)
+    {
+        try
+        {
             // Do render here
 
             got_task = _get_next_task(task);
@@ -128,7 +141,9 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
                 this_thread::sleep_for(chrono::milliseconds(10));   // Take a short nap
             }
 
-        } catch (...) {
+        }
+        catch (...)
+        {
             // No errors leave thread
         }
     }
@@ -136,12 +151,14 @@ void RenderThread::_thread_main_loop() NOEXCEPT {
     m_running.store(false);
 }
 
-vector<ColorRGBA> RenderThread::_render_scanline(const Task &task) NOEXCEPT {
+vector<ColorRGBA> RenderThread::_render_scanline(const Task &task) NOEXCEPT
+{
     const auto scanline_num = static_cast<rreal>(task.scanline);
     vector<ColorRGBA> scanline(static_cast<size_t>(m_r_ctx.width));
     RandomGenerator rng(task.rng_seed);
 
-    for (uint16_t x = 0; x < m_r_ctx.width; ++x) {
+    for (uint16_t x = 0; x < m_r_ctx.width; ++x)
+    {
         // Put the pixel into the scanline
         scanline[x] = _pixel_color(m_r_ctx, rng, task.samples_per_pixel, x, scanline_num, task.max_ray_depth);
 
@@ -152,7 +169,8 @@ vector<ColorRGBA> RenderThread::_render_scanline(const Task &task) NOEXCEPT {
     return scanline;
 }
 
-bool RenderThread::_get_next_task(Task &task) NOEXCEPT {
+bool RenderThread::_get_next_task(Task &task) NOEXCEPT
+{
     lock_guard guard(m_task_queue_mutex);
 
     // Nothing?
@@ -167,8 +185,10 @@ bool RenderThread::_get_next_task(Task &task) NOEXCEPT {
     return true;
 }
 
-bool RenderThread::_store_result(const uint16_t scanline, const std::vector<ColorRGBA> &data) NOEXCEPT {
-    try {
+bool RenderThread::_store_result(const uint16_t scanline, const std::vector<ColorRGBA> &data) NOEXCEPT
+{
+    try
+    {
         const uint16_t num_completed_now = m_completed_task_count.load() + 1;
         Result rr;
         rr.scanline = scanline;
@@ -180,14 +200,17 @@ bool RenderThread::_store_result(const uint16_t scanline, const std::vector<Colo
         m_completed_task_count.store(num_completed_now);
 
         return true;
-    } catch (...) {
+    }
+    catch (...)
+    {
         return false;
     }
 }
 
 
 
-Vec3 ray_color(const RenderContext &r_ctx, RandomGenerator &rng, const Ray &r, const uint32_t depth) NOEXCEPT {
+Vec3 ray_color(const RenderContext &r_ctx, RandomGenerator &rng, const Ray &r, const uint32_t depth) NOEXCEPT
+{
     const RenderMethod r_method = r_ctx.render_method;
 
     // If we've exceeded the ray bounce limit, no more light is gathered
@@ -275,7 +298,8 @@ const IPDF *maybe_get_pdf_ptr(const PDFVariant &pdf) NOEXCEPT
 
 
 
-ColorRGBA _pixel_color(const RenderContext &r_ctx, RandomGenerator &rng, const uint32_t samples_per_pixel, const rreal x, const rreal y, const uint16_t max_ray_depth) NOEXCEPT {
+ColorRGBA _pixel_color(const RenderContext &r_ctx, RandomGenerator &rng, const uint32_t samples_per_pixel, const rreal x, const rreal y, const uint16_t max_ray_depth) NOEXCEPT
+{
     // The result
     ColorRGBA pixel;
 
@@ -283,7 +307,8 @@ ColorRGBA _pixel_color(const RenderContext &r_ctx, RandomGenerator &rng, const u
     const auto r_spp = static_cast<rreal>(samples_per_pixel);
 
 #ifdef USE_BOOK_COMPUTE_PIXEL_COLOR
-    for (uint32_t s = 0; s < samples_per_pixel; ++s) {
+    for (uint32_t s = 0; s < samples_per_pixel; ++s)
+    {
         const Ray r = r_ctx.camera->get_ray(
             rng,
                  (x + rng.get_real()) / static_cast<rreal>(r_ctx.width - 1),
@@ -300,24 +325,28 @@ ColorRGBA _pixel_color(const RenderContext &r_ctx, RandomGenerator &rng, const u
     // and colours and then doing the averaging after all the ray colors have been computed
     // Pool random offsets
     vector<array<rreal, 2>> uv_pairs(samples_per_pixel);
-    for (auto &uv : uv_pairs) {
+    for (auto &uv : uv_pairs)
+    {
         uv[0] =      (x + rng.get_real()) / static_cast<rreal>(r_ctx.width - 1);
         uv[1] = 1 - ((y + rng.get_real()) / static_cast<rreal>(height_max));
     }
 
     // Pool some rays here
     vector<Ray> rays(samples_per_pixel);
-    for (uint32_t s = 0; s < samples_per_pixel; ++s) {
+    for (uint32_t s = 0; s < samples_per_pixel; ++s)
+    {
         rays[s] = r_ctx.camera->get_ray(rng, uv_pairs[s][0], uv_pairs[s][1]);
     }
 
     vector<Vec3> clrs(samples_per_pixel);
-    for (uint32_t s = 0; s < samples_per_pixel; ++s) {
+    for (uint32_t s = 0; s < samples_per_pixel; ++s)
+    {
         clrs[s] = ray_color(r_ctx, rng, rays[s], max_ray_depth);
     }
 
     // Put the pixel in their accumulator
-    for (const Vec3 &c : clrs) {
+    for (const Vec3 &c : clrs)
+    {
         pixel.r += c.x;
         pixel.g += c.y;
         pixel.b += c.z;

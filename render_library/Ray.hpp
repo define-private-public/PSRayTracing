@@ -4,7 +4,8 @@
 #include "Vec3.hpp"
 
 
-class Ray {
+class Ray
+{
 public:
     // Data
     Vec3 origin;
@@ -19,7 +20,8 @@ public:
         time(time_)
     { }
 
-    inline Vec3 at(const rreal t) const NOEXCEPT {
+    inline Vec3 at(const rreal t) const NOEXCEPT
+    {
         return origin + (t * direction);
     }
 };

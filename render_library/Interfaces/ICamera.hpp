@@ -7,7 +7,8 @@ class Ray;
 class RandomGenerator;
 
 // An interface so we can have multiple types of cameras
-class ICamera : public IDeepCopyable<ICamera> {
+class ICamera : public IDeepCopyable<ICamera>
+{
 public:
     virtual ~ICamera() NOEXCEPT = default;
 

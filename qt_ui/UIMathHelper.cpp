@@ -12,9 +12,11 @@ QRectF UIMathHelper::compute_viewport_for_zoom(
     const QPointF &zoom_focus,
     const qreal zoom_previous,
     const qreal zoom_current
-) {
+)
+{
     // If the zooms are the same, no need to change the offset
-    if (qFuzzyCompare(zoom_previous, zoom_current) || (zoom_previous <= 0)) {
+    if (qFuzzyCompare(zoom_previous, zoom_current) || (zoom_previous <= 0))
+    {
         return viewport_rect;
     }
 

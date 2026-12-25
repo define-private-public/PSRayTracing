@@ -4,7 +4,8 @@
 #include <memory>
 
 
-class CheckerTexture FINAL : public ITexture {
+class CheckerTexture FINAL : public ITexture
+{
 private:
     // Data
     std::shared_ptr<ITexture> m_even = nullptr;

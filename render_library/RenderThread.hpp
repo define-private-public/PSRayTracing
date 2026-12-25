@@ -84,27 +84,33 @@ public:
     // Try to get a result, returns false if no result was placed in `result`
     bool retrive_result(Result &result) NOEXCEPT;
 
-    inline uint16_t num_tasks_completed() const NOEXCEPT {
+    inline uint16_t num_tasks_completed() const NOEXCEPT
+    {
        return m_completed_task_count.load();
     }
 
-    inline uint64_t total_pixel_count() const NOEXCEPT {
+    inline uint64_t total_pixel_count() const NOEXCEPT
+    {
         return m_total_queued_pixels.load();
     }
 
-    inline uint64_t num_pixels_completed() const NOEXCEPT {
+    inline uint64_t num_pixels_completed() const NOEXCEPT
+    {
         return m_pixels_completed.load();
     }
 
-    inline bool running() const NOEXCEPT {
+    inline bool running() const NOEXCEPT
+    {
         return m_running.load();
     }
 
-    inline void request_stop() NOEXCEPT {
+    inline void request_stop() NOEXCEPT
+    {
         m_stop_requested.store(true);
     }
 
-    inline void stop_and_try_join() NOEXCEPT {
+    inline void stop_and_try_join() NOEXCEPT
+    {
         request_stop();
         if (m_thread.joinable())
         {

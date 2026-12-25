@@ -3,7 +3,8 @@
 #include "Interfaces/ITexture.hpp"
 
 
-class SolidColor FINAL : public ITexture {
+class SolidColor FINAL : public ITexture
+{
 private:
     // Data
     Vec3 m_colour_value = Vec3(0);   // Default is black

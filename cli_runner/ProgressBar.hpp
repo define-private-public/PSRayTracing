@@ -15,7 +15,8 @@
 // - maybe postfixing as well
 
 
-class ProgressBar {
+class ProgressBar
+{
 private:
     // Data
     uint64_t m_ticks = 0;
@@ -37,17 +38,20 @@ public:
 
     // Start the process (start time keeping too)
     // Will put  everything on a new line first
-    inline void start() {
+    inline void start()
+    {
         m_start_time = std::chrono::steady_clock::now();
     }
 
     // Increment by `ticks` ticks
-    inline void inc(const uint64_t ticks=1) {
+    inline void inc(const uint64_t ticks=1)
+    {
         m_ticks += ticks;
     }
 
     // Set ticks to specific amount
-    inline void set_to(const uint64_t ticks) {
+    inline void set_to(const uint64_t ticks)
+    {
         m_ticks = ticks;
     }
 

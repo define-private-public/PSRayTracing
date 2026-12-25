@@ -6,7 +6,8 @@ class AABB;
 class RandomGenerator;
 
 
-class IHittable : public IDeepCopyable<IHittable> {
+class IHittable : public IDeepCopyable<IHittable>
+{
 public:
     virtual ~IHittable() NOEXCEPT = default;
 

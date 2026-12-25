@@ -11,7 +11,8 @@ constexpr int _PerlinPointCount = 256;
 
 
 // A simple perlin noise generator, useing our `Vec3` type
-class Perlin {
+class Perlin
+{
 private:
     // Data
     #ifdef USE_BOOK_PERLIN

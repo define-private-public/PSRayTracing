@@ -4,7 +4,8 @@
 
 using namespace std;
 
-namespace util {
+namespace util
+{
 
 
 #ifndef USE_BOOK_ATAN2
@@ -14,20 +15,23 @@ namespace util {
  *
  * But see the cmake configuration file, where you can select the atan2 method you want to use
  */
-rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT {
+rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT
+{
     // Because of how the algorithm works, w/ the union, if we have a double,
     // then we need to use a 64 bit unsigned integer then
     #ifdef USE_SINGLE_PRECISION_REAL
         constexpr int shift_by = 31;
         constexpr uint32_t sign_flip = 0x80000000u;
-        union float_flipper {
+        union float_flipper
+        {
             rreal f_val;
             uint32_t n_val;
         };
     #else
         constexpr int shift_by = 63;
         constexpr uint64_t sign_flip = 0x8000000000000000u;
-        union float_flipper {
+        union float_flipper
+        {
             rreal f_val;
             uint64_t n_val;
         };
@@ -39,11 +43,13 @@ rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT {
     constexpr auto n1 = static_cast<rreal>( 0.97239411);
     constexpr auto n2 = static_cast<rreal>(-0.19194795);
 
-    if (x != 0) {
+    if (x != 0)
+    {
         const float_flipper ty_sign = {y};
         const float_flipper tx_sign = {x};
 
-        if (std::abs(x) >= std::abs(y)) {
+        if (std::abs(x) >= std::abs(y))
+        {
             const rreal z = y / x;
             float_flipper t_offset = {Pi};
 
@@ -53,7 +59,9 @@ rreal _atan2_approx_private(const rreal y, const rreal x) NOEXCEPT {
             // No offset if x is positive, so multiply by 0 or based on x's sign
             t_offset.n_val *= tx_sign.n_val >> shift_by;
             return t_offset.f_val + ((n1 + n2 * z * z) * z);
-        } else {
+        }
+        else
+        {
             // Use atan(y/x) = pi/2 - atan(x/y) if |y/x| > 1
             const rreal z = x / y;
             float_flipper t_offset = {HalfPi};
@@ -171,7 +179,8 @@ rreal _asin_approx_private(const rreal x) NOEXCEPT
 // Adapted from: http://www.ganssle.com/approx.htm
 // NOTE: this function isn't needed unless we have the sine/cosine approximation use
 //       so that's why it's in a `ifdef` block
-inline rreal _cos_73s(const rreal x) NOEXCEPT {
+inline rreal _cos_73s(const rreal x) NOEXCEPT
+{
     // TODO [correctness] See if the ones with more precision are just as efficient
     constexpr auto c1 = static_cast<rreal>( 0.999999953464);
     constexpr auto c2 = static_cast<rreal>(-0.499999053455);
@@ -183,7 +192,8 @@ inline rreal _cos_73s(const rreal x) NOEXCEPT {
 }
 
 // This uses the taylor serires
-rreal _cos_approx_private(rreal x) NOEXCEPT {
+rreal _cos_approx_private(rreal x) NOEXCEPT
+{
     // TODO [performance] This covers (0, 2 * Pi), but because of trig/cos identities, we only should need (0, 0.5 * Pi)
     //                    Instead, we should use thos equvilalencies to reduce the computations
     constexpr auto a = static_cast<rreal>(-1.0 / ( 2.0));
@@ -250,7 +260,8 @@ rreal _cos_approx_private(rreal x) NOEXCEPT {
 // For the instrinsics method
 //#include <x86intrin.h>
 
-rreal _sqrt_approx_private(const rreal x) NOEXCEPT {
+rreal _sqrt_approx_private(const rreal x) NOEXCEPT
+{
 //    // Using x86 intrinsics
 //    const __m128d reg = _mm_set1_pd(x);
 //    return _mm_cvtsd_f64(_mm_sqrt_sd(reg, reg));
@@ -267,7 +278,8 @@ rreal _sqrt_approx_private(const rreal x) NOEXCEPT {
     //        z = 0.5 * (z + (x / z));
     //    return z;
 
-    union twidler {
+    union twidler
+    {
         float f_val;
         uint32_t i_val;
     };

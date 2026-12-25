@@ -18,7 +18,8 @@ BVHNode::BVHNode(
     const size_t end,
     const rreal time0,
     const rreal time1
-) {
+)
+{
     // Compare along a random axis
     const int axis = rng.get_int(0, 2);
     auto comparator = box_x_compare;
@@ -37,17 +38,23 @@ BVHNode::BVHNode(
     {
         m_left = m_right = objects[start];
     }
-    else if (object_span == 2) {
+    else if (object_span == 2)
+    {
         shared_ptr<IHittable> a = objects[start];
         shared_ptr<IHittable> b = objects[start + 1];
-        if (comparator(a, b)) {
+        if (comparator(a, b))
+        {
             m_left = a;
             m_right = b;
-        } else {
+        }
+        else
+        {
             m_left = b;
             m_right = a;
         }
-    } else {
+    }
+    else
+    {
         sort(
             next(objects.begin(), static_cast<int>(start)),
             next(objects.begin(), static_cast<int>(end)),
@@ -71,7 +78,8 @@ BVHNode::BVHNode(
     m_box = AABB::surrounding(box_left, box_right);
 }
 
-shared_ptr<IHittable> BVHNode::deep_copy() const NOEXCEPT {
+shared_ptr<IHittable> BVHNode::deep_copy() const NOEXCEPT
+{
     auto node = make_shared<BVHNode>(*this);
     node->m_left = m_left->deep_copy();
     node->m_right = m_right->deep_copy();
@@ -85,7 +93,8 @@ bool BVHNode::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     // If it didn't hit our box, then it didn't hit any children
     if (!m_box.hit(r, t_min, t_max))
     {
@@ -102,12 +111,14 @@ bool BVHNode::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = m_box;
     return true;
 }
 
-bool box_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b, const Vec3::Axis &axis) {
+bool box_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHittable> &b, const Vec3::Axis &axis)
+{
     AABB box_a, box_b;
 
     // TODO what about time parameters?
@@ -118,7 +129,8 @@ bool box_compare(const std::shared_ptr<IHittable> &a, const std::shared_ptr<IHit
 
     // original implementation used indexing here
     // but that is because of how the Vec3 class was structured
-    switch (axis) {
+    switch (axis)
+    {
         case Vec3::Axis::X: return (box_a.min.x < box_b.min.x);
         case Vec3::Axis::Y: return (box_a.min.y < box_b.min.y);
         case Vec3::Axis::Z: return (box_a.min.z < box_b.min.z);

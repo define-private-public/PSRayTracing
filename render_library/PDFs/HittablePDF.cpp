@@ -1,7 +1,8 @@
 #include "PDFs/HittablePDF.hpp"
 #include "RandomGenerator.hpp"
 
-rreal HittablePDF::value(RandomGenerator &rng, const Vec3 &direction) const NOEXCEPT {
+rreal HittablePDF::value(RandomGenerator &rng, const Vec3 &direction) const NOEXCEPT
+{
     // This is slighty different from the book, to handle a case where a `null` was provided
     if (m_obj)
     {
@@ -11,7 +12,8 @@ rreal HittablePDF::value(RandomGenerator &rng, const Vec3 &direction) const NOEX
     return 0;
 }
 
-Vec3 HittablePDF::generate(RandomGenerator &rng) const NOEXCEPT {
+Vec3 HittablePDF::generate(RandomGenerator &rng) const NOEXCEPT
+{
     // This is slighty different from the book, to handle a case where a `null` was provided
     if (m_obj)
     {

@@ -35,7 +35,8 @@ bool Quad::hit(
     const rreal t_min,
     const rreal t_max,
     HitRecord &rec
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     const rreal denom = m_normal.dot(r.direction);
 
     // No ray hit if it's parallel to the plane
@@ -79,7 +80,8 @@ bool Quad::bounding_box(
     [[maybe_unused]] const rreal t0,
     [[maybe_unused]] const rreal t1,
     AABB &output_box
-) const NOEXCEPT {
+) const NOEXCEPT
+{
     output_box = m_bounding_box;
     return true;
 }

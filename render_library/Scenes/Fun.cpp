@@ -32,9 +32,13 @@ using namespace std;
 constexpr rreal glass_refractive_index = 1.5;
 
 
-namespace Scenes { namespace Fun {
+namespace Scenes
+{
+namespace Fun
+{
 
-SceneDescriptor three_spheres(const rreal aspect_ratio) {
+SceneDescriptor three_spheres(const rreal aspect_ratio)
+{
     const Vec3 ground_yellow(static_cast<rreal>(0.8), static_cast<rreal>(0.8), static_cast<rreal>(0));
     const Vec3 gold(static_cast<rreal>(0.8), static_cast<rreal>(0.6), static_cast<rreal>(0.2));
     const Vec3 blue(static_cast<rreal>(0.1), static_cast<rreal>(0.2), 2);
@@ -72,7 +76,8 @@ SceneDescriptor three_spheres(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor whitted_1980(const rreal aspect_ratio) {
+SceneDescriptor whitted_1980(const rreal aspect_ratio)
+{
     const rreal glass_refractive_index = 1.5;
 
     // Colors need to be squared since they are square rooted at the end of the render
@@ -135,7 +140,8 @@ SceneDescriptor whitted_1980(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor cornell_glass_boxes(const rreal aspect_ratio) {
+SceneDescriptor cornell_glass_boxes(const rreal aspect_ratio)
+{
     constexpr rreal light_intensity = 5;
 
     const auto red   = make_shared<Lambertian>(Vec3(static_cast<rreal>(0.65), static_cast<rreal>(0.05), static_cast<rreal>(0.05)));
@@ -164,9 +170,12 @@ SceneDescriptor cornell_glass_boxes(const rreal aspect_ratio) {
     constexpr rreal box_offset = 45;
 
     // Make the NxN cubs
-    for (int z = 0; z < cube_depth; z++) {
-        for (int y = 0; y < cube_depth; y++) {
-            for (int x = 0; x < cube_depth; x++) {
+    for (int z = 0; z < cube_depth; z++)
+    {
+        for (int y = 0; y < cube_depth; y++)
+        {
+            for (int x = 0; x < cube_depth; x++)
+            {
                 // Figure out a location and orientation
                 const Vec3 loc(
                     box_offset + ((box_size + box_spacing) * x),
@@ -201,7 +210,8 @@ SceneDescriptor cornell_glass_boxes(const rreal aspect_ratio) {
     return sd;
 }
 
-SceneDescriptor wave_of_spheres(const rreal aspect_ratio) {
+SceneDescriptor wave_of_spheres(const rreal aspect_ratio)
+{
     RandomGenerator rng(DefaultRNGSeed);
     HittableList objects;
 
@@ -219,13 +229,16 @@ SceneDescriptor wave_of_spheres(const rreal aspect_ratio) {
     // The spheres
     static constexpr int dim = 50;
 
-    auto compute_loc = [](const rreal percentage) {
+    auto compute_loc = [](const rreal percentage)
+    {
         constexpr rreal dim_val = static_cast<rreal>(dim);
         return (percentage * (dim_val / 2.0) - (dim_val / 2.75));
     };
 
-    for (int i = 0; i < dim; i++) {
-        for (int j = 0; j < dim; j++) {
+    for (int i = 0; i < dim; i++)
+    {
+        for (int j = 0; j < dim; j++)
+        {
 
             // Depedant upon their percentage along, displace them on the Y using trig
             const rreal x_percentage = static_cast<rreal>(i) / static_cast<rreal>(dim - 1);
@@ -264,4 +277,5 @@ SceneDescriptor wave_of_spheres(const rreal aspect_ratio) {
 
 }
 
-}}  // Scenes::Fun
+}
+}  // Scenes::Fun

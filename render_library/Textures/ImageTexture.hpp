@@ -5,7 +5,8 @@
 #include <vector>
 
 
-class ImageTexture FINAL : public ITexture {
+class ImageTexture FINAL : public ITexture
+{
 private:
     // Data
     std::vector<uint8_t> m_img_data;

@@ -100,14 +100,18 @@ public slots:
 
     /** Retrive the progress of a render [0.0, 1.0], or -1 if not started, 1.0 if done */
     qreal render_progress() const
-        { return _render_progress; }
+    {
+        return _render_progress;
+    }
 
     /** Get the render progress as a human friendly string */
     QString render_progress_str() const;
 
     /** Get a human readable string of the time it's been taking to render. */
     QString render_time_str() const
-        { return _render_time_str; }
+    {
+        return _render_time_str;
+    }
 
     /**
      * The path to where the render was saved (on disk) and can be read from.
@@ -115,19 +119,27 @@ public slots:
      * Possibly could be emtpy if there is no render, or the render failed
      */
     QString render_file_path() const
-        { return _render_file_path; }
+    {
+        return _render_file_path;
+    }
 
     /** Retrive the size of the saved render.  Could be invalid if the render failed or there is none */
     QSize render_size() const
-        { return _render_size; }
+    {
+        return _render_size;
+    }
 
     /** Retrive the status of the renderer. */
     Status status() const
-        { return _status; }
+    {
+        return _status;
+    }
 
     /** The true resolution of the main screen of the device this is being run on */
     QSize screen_resolution() const
-        { return _screen_resolution; }
+    {
+        return _screen_resolution;
+    }
 
 
 private slots:

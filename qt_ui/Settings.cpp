@@ -53,49 +53,77 @@ Q_INVOKABLE void Settings::reset_render_settings_to_default()
 
 
 QSize Settings::render_size() const
-    { return _settings_store.value(render_size_key).toSize(); }
+{
+    return _settings_store.value(render_size_key).toSize();
+}
 
 void Settings::set_render_size(const QSize &size)
-    { _settings_store.setValue(render_size_key, size); }
+{
+    _settings_store.setValue(render_size_key, size);
+}
 
 
 int Settings::samples_per_pixel() const
-    { return _settings_store.value(samples_per_pixel_key).toInt(); }
+{
+    return _settings_store.value(samples_per_pixel_key).toInt();
+}
 
 void Settings::set_samples_per_pixel(const int num_samples)
-    { _settings_store.setValue(samples_per_pixel_key, num_samples); }
+{
+    _settings_store.setValue(samples_per_pixel_key, num_samples);
+}
 
 
 int Settings::max_depth() const
-    { return _settings_store.value(max_depth_key).toInt(); }
+{
+    return _settings_store.value(max_depth_key).toInt();
+}
 
 void Settings::set_max_depth(const int depth)
-    { _settings_store.setValue(max_depth_key, depth); }
+{
+    _settings_store.setValue(max_depth_key, depth);
+}
 
 
 int Settings::num_threads() const
-    { return _settings_store.value(num_threads_key).toInt(); }
+{
+    return _settings_store.value(num_threads_key).toInt();
+}
 
 void Settings::set_num_threads(const int thread_count)
-    { _settings_store.setValue(num_threads_key, thread_count); }
+{
+    _settings_store.setValue(num_threads_key, thread_count);
+}
 
 
 QString Settings::seed_str() const
-    { return _settings_store.value(seed_str_key).toString(); }
+{
+    return _settings_store.value(seed_str_key).toString();
+}
 
 void Settings::set_seed_str(const QString &seed)
-    { _settings_store.setValue(seed_str_key, seed); }
+{
+    _settings_store.setValue(seed_str_key, seed);
+}
 
 
 bool Settings::deep_copy_per_thread() const
-    { return _settings_store.value(deep_copy_per_thread_key).toBool(); }
+{
+    return _settings_store.value(deep_copy_per_thread_key).toBool();
+}
 
 void Settings::set_deep_copy_per_thread(const bool do_deep_copy)
-    { _settings_store.setValue(deep_copy_per_thread_key, do_deep_copy); }
+{
+    _settings_store.setValue(deep_copy_per_thread_key, do_deep_copy);
+}
 
 
 QString Settings::scene_id() const
-    { return _settings_store.value(scene_id_key).toString(); }
+{
+    return _settings_store.value(scene_id_key).toString();
+}
 
 void Settings::set_scene_id(const QString &id)
-    { _settings_store.setValue(scene_id_key, id); }
+{
+    _settings_store.setValue(scene_id_key, id);
+}

@@ -22,7 +22,8 @@
     
         // Get the result
         const bool is_valid = dim.isValid();
-        if (is_valid) {
+        if (is_valid)
+        {
             return QSize(
                 dim.getField<jint>("x"),
                 dim.getField<jint>("y")
